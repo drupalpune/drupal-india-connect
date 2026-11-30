@@ -37,6 +37,9 @@
     // Its DrupalEasy training band, linked as
     // /ticket-rates-and-details#drupaleasy-discounts.
     'save on drupaleasy training': 'drupaleasy-discounts',
+    // Its group discount band, linked from the tickets band's footer as
+    // /ticket-rates-and-details#group-discounts.
+    'group discounts': 'group-discounts',
     // Its Academia passes and the ticket terms band (the "Ticket eligibility
     // & registration terms" Canvas pattern), linked as
     // /ticket-rates-and-details#academia and #ticket-terms.
