@@ -145,6 +145,11 @@ props:
       type: string
       title: 'Speaker 1 role'
       description: 'Optional, e.g. "Founder & CEO, Fragmatic".'
+    speaker_1_avatar:
+      $ref: json-schema-definitions://canvas.module/image
+      title: 'Speaker 1 photo'
+      description: 'Optional headshot. Fills the avatar circle; without one the card shows initials.'
+      type: object
     speaker_2_name:
       type: string
       title: 'Speaker 2 name'
@@ -156,6 +161,10 @@ props:
     speaker_2_role:
       type: string
       title: 'Speaker 2 role'
+    speaker_2_avatar:
+      $ref: json-schema-definitions://canvas.module/image
+      title: 'Speaker 2 photo'
+      type: object
     speaker_3_name:
       type: string
       title: 'Speaker 3 name'
@@ -167,6 +176,10 @@ props:
     speaker_3_role:
       type: string
       title: 'Speaker 3 role'
+    speaker_3_avatar:
+      $ref: json-schema-definitions://canvas.module/image
+      title: 'Speaker 3 photo'
+      type: object
 slots:
   moderator:
     title: Moderator
