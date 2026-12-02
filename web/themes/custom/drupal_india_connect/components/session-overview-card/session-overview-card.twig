@@ -28,9 +28,9 @@
 {% endif %}
 
 {% set speakers = [
-  { name: speaker_1_name, url: speaker_1_url, role: speaker_1_role },
-  { name: speaker_2_name, url: speaker_2_url, role: speaker_2_role },
-  { name: speaker_3_name, url: speaker_3_url, role: speaker_3_role },
+  { name: speaker_1_name, url: speaker_1_url, role: speaker_1_role, avatar: speaker_1_avatar },
+  { name: speaker_2_name, url: speaker_2_url, role: speaker_2_role, avatar: speaker_2_avatar },
+  { name: speaker_3_name, url: speaker_3_url, role: speaker_3_role, avatar: speaker_3_avatar },
 ]|filter(speaker => speaker.name is not empty) %}
 
 <div class="session-overview-card{{ is_plenary ? ' session-overview-card--plenary' }}{{ is_social ? ' session-overview-card--social' }}{{ track_class }}">
@@ -150,7 +150,19 @@
                 </p>
               {% endset %}
               <li class="session-overview-card__speaker">
-                <span class="session-overview-card__avatar" aria-hidden="true">{{ initials }}</span>
+                {% if speaker.avatar.src is not empty %}
+                  <span class="session-overview-card__avatar" aria-hidden="true">
+                    {%- include 'canvas:image' ignore missing with {
+                      src: speaker.avatar.src,
+                      alt: '',
+                      class: 'session-overview-card__avatar-image',
+                      width: speaker.avatar.width,
+                      height: speaker.avatar.height,
+                    } only -%}
+                  </span>
+                {% else %}
+                  <span class="session-overview-card__avatar" aria-hidden="true">{{ initials }}</span>
+                {% endif %}
                 {% if speaker.role is not empty %}
                   <div>
                     {{ name_markup }}
