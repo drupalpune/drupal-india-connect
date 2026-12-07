@@ -9,16 +9,19 @@
  * speaker-detail--featured modifier so that page is unchanged.
  *
  * - A full-bleed pale band: photo beside the eyebrow (the badge, e.g.
- *   "Keynote"), the name (h1), designation, profile links and, when there
- *   is a talk, its title linking down to it. Stacked on phones.
- * - The body: the talk (title, day/time/room, abstract, link to the
- *   program) in the main column and the bio beside it from the --lg
- *   breakpoint; the bio alone on the reading measure when there is no talk.
- * - The speaker's sessions as cards, then the closing-cta component as the
- *   page's one call to action (tickets).
+ *   "Keynote"), the name (h1), designation and profile links. When there
+ *   is a talk the band also carries it, so the first screen answers what,
+ *   when and where: the talk title, day/time/room and two actions (tickets,
+ *   the program). Stacked on phones.
+ * - The body: "About the talk" (the abstract on a reading measure) and
+ *   "About the speaker" beside it from the --lg breakpoint; the bio alone
+ *   when there is no talk.
+ * - The speaker's sessions as cards, then the closing-cta component.
  *
- * speaker_links, speaker_bio, speaker_talk and speaker_sessions come from
- * _drupal_india_connect_featured_speaker().
+ * Day, time and room come from the Program page card that links to this
+ * page (_drupal_india_connect_program_slot()); until there is one they show
+ * as TBC. speaker_links, speaker_bio, speaker_talk and speaker_sessions come
+ * from _drupal_india_connect_featured_speaker().
  */
 #}
 {{ attach_library('drupal_india_connect/speaker-detail') }}
@@ -33,103 +36,96 @@
     'speaker-detail--featured',
   ]
 %}
+{% set tickets_url = path('<front>') ~ 'ticket-rates-and-details' %}
 {% set bio = content.body|render ?: speaker_bio|render %}
 {% set has_bio = bio|striptags|trim is not empty %}
+{% set abstract = speaker_talk ? content.field_talk_abstract|render : '' %}
+{% set has_abstract = abstract|striptags|trim is not empty %}
 <article{{ attributes.addClass(classes) }}>
   <div class="speaker-detail__band">
-  <header class="speaker-detail__header">
-    {% set photo = content.field_featured_image|render %}
-    {% if photo|striptags('<img>')|trim is not empty %}
-      <div class="speaker-detail__photo">{{ photo }}</div>
-    {% endif %}
-
-    <div class="speaker-detail__intro">
-      {% if node.field_badge.value %}
-        <p class="eh-eyebrow eh-eyebrow--accent">{{ node.field_badge.value }}</p>
+    <header class="speaker-detail__header">
+      {% set photo = content.field_featured_image|render %}
+      {% if photo|striptags('<img>')|trim is not empty %}
+        <div class="speaker-detail__photo">{{ photo }}</div>
       {% endif %}
 
-      {{ title_prefix }}
-      <h1{{ title_attributes.addClass('speaker-detail__name') }}>{{ label }}</h1>
-      {{ title_suffix }}
-
-      {% if node.field_designation.value %}
-        <p class="speaker-detail__designation">{{ node.field_designation.value }}</p>
-      {% endif %}
-
-      {% include '@drupal_india_connect/includes/speaker-links.html.twig' with { links: speaker_links } only %}
-
-      {% if speaker_talk %}
-        <p class="speaker-detail__talk-teaser">
-          <span class="speaker-detail__talk-teaser-label">{{ speaker_talk.is_keynote ? 'Keynote talk'|t : 'Talk'|t }}</span>
-          <a href="#speaker-talk">{{ speaker_talk.title }}</a>
-        </p>
-      {% endif %}
-    </div>
-  </header>
-  </div>
-
-  <div class="speaker-detail__body{{ speaker_talk and has_bio ? ' speaker-detail__body--split' }}">
-  {#
-    The talk (field_talk_title / field_talk_abstract): headed "Keynote" for
-    a keynote badge. Day, time and room come from the Program page card that
-    links to this page; until there is one they show as TBC.
-  #}
-  {% if speaker_talk %}
-    {% set slot = speaker_talk.slot %}
-    <section id="speaker-talk" class="speaker-detail__talk dac-anchor-target" aria-labelledby="speaker-talk-heading">
-      <h2 id="speaker-talk-heading" class="speaker-detail__sessions-heading">{{ speaker_talk.is_keynote ? 'Keynote'|t : 'Talk'|t }}</h2>
-      <div class="speaker-detail__talk-card">
-        <h3 class="speaker-detail__talk-title">{{ speaker_talk.title }}</h3>
-
-        <ul class="speaker-detail__talk-meta">
-          <li>
-            {% include 'drupal_india_connect:icon' ignore missing with { icon: 'calendar', icon_size: 'extra-small' } only %}
-            {%- if slot.day -%}
-              <span class="visually-hidden">{{ 'Day:'|t }} </span>{{ slot.day }}
-            {%- else -%}
-              {{ 'Day'|t }} {% include 'drupal_india_connect:tbc-tag' ignore missing only %}
-            {%- endif -%}
-          </li>
-          <li>
-            {% include 'drupal_india_connect:icon' ignore missing with { icon: 'clock', icon_size: 'extra-small' } only %}
-            {%- if slot.start and slot.end -%}
-              <span class="visually-hidden">{{ 'Time:'|t }} </span><time{% if slot.date %} datetime="{{ slot.date }}T{{ slot.start }}"{% endif %}>{{ slot.start }}</time>&nbsp;–&nbsp;<time{% if slot.date %} datetime="{{ slot.date }}T{{ slot.end }}"{% endif %}>{{ slot.end }}</time>
-            {%- else -%}
-              {{ 'Time'|t }} {% include 'drupal_india_connect:tbc-tag' ignore missing only %}
-            {%- endif -%}
-          </li>
-          <li>
-            {% include 'drupal_india_connect:icon' ignore missing with { icon: 'map-pin', icon_size: 'extra-small' } only %}
-            {%- if slot.room -%}
-              <span class="visually-hidden">{{ 'Room:'|t }} </span>{{ slot.room }}
-            {%- else -%}
-              {{ 'Room'|t }} {% include 'drupal_india_connect:tbc-tag' ignore missing only %}
-            {%- endif -%}
-          </li>
-        </ul>
-
-        {% set abstract = content.field_talk_abstract|render %}
-        {% if abstract|striptags|trim is not empty %}
-          <div class="speaker-detail__talk-abstract">{{ abstract }}</div>
+      <div class="speaker-detail__intro">
+        {% if node.field_badge.value %}
+          <p class="eh-eyebrow eh-eyebrow--accent">{{ node.field_badge.value }}</p>
         {% endif %}
 
-        {% if speaker_talk.program_url %}
-          <a class="speaker-detail__talk-link dac-arrow-link" href="{{ speaker_talk.program_url }}">
-            {{- 'See the full program'|t -}}
-            {% include 'drupal_india_connect:icon' ignore missing with { icon: 'arrow-right', icon_size: 'extra-small' } only %}
-          </a>
+        {{ title_prefix }}
+        <h1{{ title_attributes.addClass('speaker-detail__name') }}>{{ label }}</h1>
+        {{ title_suffix }}
+
+        {% if node.field_designation.value %}
+          <p class="speaker-detail__designation">{{ node.field_designation.value }}</p>
+        {% endif %}
+
+        {% include '@drupal_india_connect/includes/speaker-links.html.twig' with { links: speaker_links } only %}
+
+        {% if speaker_talk %}
+          {% set slot = speaker_talk.slot %}
+          <div class="speaker-detail__headline">
+            <p class="speaker-detail__headline-label">{{ speaker_talk.is_keynote ? 'Keynote talk'|t : 'Talk'|t }}</p>
+            <p class="speaker-detail__headline-title">{{ speaker_talk.title }}</p>
+
+            <ul class="speaker-detail__talk-meta">
+              <li>
+                {% include 'drupal_india_connect:icon' ignore missing with { icon: 'calendar', icon_size: 'extra-small' } only %}
+                {%- if slot.day -%}
+                  <span class="visually-hidden">{{ 'Day:'|t }} </span>{{ slot.day }}
+                {%- else -%}
+                  {{ 'Day'|t }} {% include 'drupal_india_connect:tbc-tag' ignore missing only %}
+                {%- endif -%}
+              </li>
+              <li>
+                {% include 'drupal_india_connect:icon' ignore missing with { icon: 'clock', icon_size: 'extra-small' } only %}
+                {%- if slot.start and slot.end -%}
+                  <span class="visually-hidden">{{ 'Time:'|t }} </span><time{% if slot.date %} datetime="{{ slot.date }}T{{ slot.start }}"{% endif %}>{{ slot.start }}</time>&nbsp;–&nbsp;<time{% if slot.date %} datetime="{{ slot.date }}T{{ slot.end }}"{% endif %}>{{ slot.end }}</time>
+                {%- else -%}
+                  {{ 'Time'|t }} {% include 'drupal_india_connect:tbc-tag' ignore missing only %}
+                {%- endif -%}
+              </li>
+              <li>
+                {% include 'drupal_india_connect:icon' ignore missing with { icon: 'map-pin', icon_size: 'extra-small' } only %}
+                {%- if slot.room -%}
+                  <span class="visually-hidden">{{ 'Room:'|t }} </span>{{ slot.room }}
+                {%- else -%}
+                  {{ 'Room'|t }} {% include 'drupal_india_connect:tbc-tag' ignore missing only %}
+                {%- endif -%}
+              </li>
+            </ul>
+
+            <div class="speaker-detail__actions">
+              {{ include('event_horizon:button', { variant: 'primary', size: 'large', label: 'Get tickets'|t, href: tickets_url, icon: 'arrow-right' }, with_context = false) }}
+              {% if speaker_talk.program_url %}
+                {{ include('event_horizon:button', { variant: 'secondary', size: 'large', label: 'See the full program'|t, href: speaker_talk.program_url }, with_context = false) }}
+              {% endif %}
+            </div>
+          </div>
         {% endif %}
       </div>
-    </section>
-  {% endif %}
-
-  {% if has_bio %}
-    <section class="speaker-detail__about" aria-labelledby="speaker-about-heading">
-      <h2 id="speaker-about-heading" class="speaker-detail__sessions-heading">{{ 'About the speaker'|t }}</h2>
-      <div class="speaker-detail__bio">{{ bio }}</div>
-    </section>
-  {% endif %}
+    </header>
   </div>
+
+  {% if has_abstract or has_bio %}
+    <div class="speaker-detail__body{{ has_abstract and has_bio ? ' speaker-detail__body--split' }}">
+      {% if has_abstract %}
+        <section id="speaker-talk" class="speaker-detail__talk dac-anchor-target" aria-labelledby="speaker-talk-heading">
+          <h2 id="speaker-talk-heading" class="speaker-detail__sessions-heading">{{ 'About the talk'|t }}</h2>
+          <div class="speaker-detail__talk-abstract">{{ abstract }}</div>
+        </section>
+      {% endif %}
+
+      {% if has_bio %}
+        <section class="speaker-detail__about" aria-labelledby="speaker-about-heading">
+          <h2 id="speaker-about-heading" class="speaker-detail__sessions-heading">{{ 'About the speaker'|t }}</h2>
+          <div class="speaker-detail__bio">{{ bio }}</div>
+        </section>
+      {% endif %}
+    </div>
+  {% endif %}
 
   {% set sessions = speaker_sessions|render %}
   {% if sessions|striptags|trim is not empty %}
@@ -143,6 +139,6 @@
     eyebrow: 'DrupalAsia Connect India 2027'|t,
     heading: 'Hear @name live'|t({ '@name': label|render|striptags|trim }),
     primary_label: 'Get tickets'|t,
-    primary_url: path('<front>') ~ 'ticket-rates-and-details',
+    primary_url: tickets_url,
   }, with_context = false) }}
 </article>
