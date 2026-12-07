@@ -4,13 +4,21 @@
  * Featured Speaker, full view mode: the public speaker profile at
  * /speakers/<name>.
  *
- * Laid out like the session page (node--session--full.html.twig): photo
- * beside the name (h1), designation and profile links, stacked on phones;
- * then the bio, the talk (title, day/time/room, abstract, link to the
- * program) and the speaker's sessions as cards. speaker_links, speaker_bio,
- * speaker_talk and speaker_sessions come from
- * _drupal_india_connect_featured_speaker(). The badge ("Featured Speaker",
- * "Keynote") is shown as the eyebrow above the name.
+ * Shares its base layout and classes with the user profile page
+ * (user--full.html.twig); everything new here sits under the
+ * speaker-detail--featured modifier so that page is unchanged.
+ *
+ * - A full-bleed pale band: photo beside the eyebrow (the badge, e.g.
+ *   "Keynote"), the name (h1), designation, profile links and, when there
+ *   is a talk, its title linking down to it. Stacked on phones.
+ * - The body: the talk (title, day/time/room, abstract, link to the
+ *   program) in the main column and the bio beside it from the --lg
+ *   breakpoint; the bio alone on the reading measure when there is no talk.
+ * - The speaker's sessions as cards, then the closing-cta component as the
+ *   page's one call to action (tickets).
+ *
+ * speaker_links, speaker_bio, speaker_talk and speaker_sessions come from
+ * _drupal_india_connect_featured_speaker().
  */
 #}
 {{ attach_library('drupal_india_connect/speaker-detail') }}
@@ -22,9 +30,13 @@
     not node.isPublished() ? 'node--unpublished',
     'node--view-mode-full',
     'speaker-detail',
+    'speaker-detail--featured',
   ]
 %}
+{% set bio = content.body|render ?: speaker_bio|render %}
+{% set has_bio = bio|striptags|trim is not empty %}
 <article{{ attributes.addClass(classes) }}>
+  <div class="speaker-detail__band">
   <header class="speaker-detail__header">
     {% set photo = content.field_featured_image|render %}
     {% if photo|striptags('<img>')|trim is not empty %}
@@ -45,14 +57,18 @@
       {% endif %}
 
       {% include '@drupal_india_connect/includes/speaker-links.html.twig' with { links: speaker_links } only %}
+
+      {% if speaker_talk %}
+        <p class="speaker-detail__talk-teaser">
+          <span class="speaker-detail__talk-teaser-label">{{ speaker_talk.is_keynote ? 'Keynote talk'|t : 'Talk'|t }}</span>
+          <a href="#speaker-talk">{{ speaker_talk.title }}</a>
+        </p>
+      {% endif %}
     </div>
   </header>
+  </div>
 
-  {% set bio = content.body|render ?: speaker_bio|render %}
-  {% if bio|striptags|trim is not empty %}
-    <div class="speaker-detail__bio">{{ bio }}</div>
-  {% endif %}
-
+  <div class="speaker-detail__body{{ speaker_talk and has_bio ? ' speaker-detail__body--split' }}">
   {#
     The talk (field_talk_title / field_talk_abstract): headed "Keynote" for
     a keynote badge. Day, time and room come from the Program page card that
@@ -60,7 +76,7 @@
   #}
   {% if speaker_talk %}
     {% set slot = speaker_talk.slot %}
-    <section class="speaker-detail__talk" aria-labelledby="speaker-talk-heading">
+    <section id="speaker-talk" class="speaker-detail__talk dac-anchor-target" aria-labelledby="speaker-talk-heading">
       <h2 id="speaker-talk-heading" class="speaker-detail__sessions-heading">{{ speaker_talk.is_keynote ? 'Keynote'|t : 'Talk'|t }}</h2>
       <div class="speaker-detail__talk-card">
         <h3 class="speaker-detail__talk-title">{{ speaker_talk.title }}</h3>
@@ -107,6 +123,14 @@
     </section>
   {% endif %}
 
+  {% if has_bio %}
+    <section class="speaker-detail__about" aria-labelledby="speaker-about-heading">
+      <h2 id="speaker-about-heading" class="speaker-detail__sessions-heading">{{ 'About the speaker'|t }}</h2>
+      <div class="speaker-detail__bio">{{ bio }}</div>
+    </section>
+  {% endif %}
+  </div>
+
   {% set sessions = speaker_sessions|render %}
   {% if sessions|striptags|trim is not empty %}
     <section class="speaker-detail__sessions" aria-labelledby="speaker-sessions-heading">
@@ -114,4 +138,11 @@
       {{ sessions }}
     </section>
   {% endif %}
+
+  {{ include('drupal_india_connect:closing-cta', {
+    eyebrow: 'DrupalAsia Connect India 2027'|t,
+    heading: 'Hear @name live'|t({ '@name': label|render|striptags|trim }),
+    primary_label: 'Get tickets'|t,
+    primary_url: path('<front>') ~ 'ticket-rates-and-details',
+  }, with_context = false) }}
 </article>
