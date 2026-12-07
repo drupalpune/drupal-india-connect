@@ -1,0 +1,14 @@
+uuid: 8192336b-91c7-4a9f-bfc0-9a4b2b01845c
+langcode: en
+status: true
+dependencies:
+  module:
+    - pathauto
+  enforced:
+    module:
+      - user
+id: pathauto_update_alias_user
+label: 'Update URL alias'
+type: user
+plugin: pathauto_update_alias
+configuration: {  }
