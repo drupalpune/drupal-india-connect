@@ -240,3 +240,153 @@
   line-height: 1.2;
   letter-spacing: -0.01em;
 }
+
+/*
+ * Featured Speaker page only (speaker-detail--featured; the user profile
+ * page shares the rules above and none of these).
+ *
+ * The header sits on a full-bleed pale band with a larger photo. The body puts
+ * the talk in the main column and the bio beside it from --lg, so a wide
+ * screen is not one narrow column with the right half empty.
+ */
+.speaker-detail--featured {
+  padding-block: 0;
+}
+
+.speaker-detail__band {
+  padding-block: var(--sp3);
+  /* Paints the band edge to edge while its content stays on the page grid
+     (event_horizon's view-featured-speakers.css does the same), so it also
+     lines up beside the admin sidebar, where a 100vw breakout shifts. */
+  border-image-source: linear-gradient(var(--color--sky-97), var(--color--sky-97));
+  border-image-slice: fill 0;
+  border-image-outset: 0 50vw;
+  background-color: var(--color--sky-97);
+
+  @container style(--md: true) {
+    padding-block: var(--sp4);
+  }
+}
+
+.speaker-detail--featured .speaker-detail__header {
+  @container style(--md: true) {
+    grid-template-columns: 17rem minmax(0, 1fr);
+    gap: var(--sp3);
+  }
+
+  @container style(--lg: true) {
+    grid-template-columns: 20rem minmax(0, 1fr);
+  }
+}
+
+.speaker-detail--featured .speaker-detail__photo {
+  width: 12rem;
+  background-color: var(--color--white);
+
+  @container style(--md: true) {
+    width: 100%;
+  }
+}
+
+.speaker-detail--featured .speaker-detail__name {
+  font-size: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+}
+
+/* The talk title under the links: the page's lede, linking down to it. */
+.speaker-detail__talk-teaser {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp0-25);
+  max-width: 40rem;
+  margin: var(--sp1) 0 0;
+  padding-left: var(--sp1);
+  border-left: solid 3px var(--color--primary-50);
+
+  & a {
+    color: var(--color--night-5);
+    font-weight: 700;
+    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+    line-height: 1.3;
+    text-decoration: none;
+    text-wrap: balance;
+
+    &:hover {
+      text-decoration: underline;
+      text-decoration-color: var(--color--secondary-50);
+      text-underline-offset: 3px;
+    }
+
+    &:focus-visible {
+      outline: solid 2px var(--focus-ring-color);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.speaker-detail__talk-teaser-label {
+  color: var(--color--night-40);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.speaker-detail__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp3);
+  padding-block: var(--sp3) var(--sp5);
+
+  @container style(--lg: true) {
+    &.speaker-detail__body--split {
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+      gap: var(--sp4);
+      align-items: start;
+    }
+  }
+}
+
+/* Inside the body grid the column sets the width, not the old rule-and-gap. */
+.speaker-detail--featured .speaker-detail__talk {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.speaker-detail--featured .speaker-detail__talk-card {
+  max-width: none;
+}
+
+.speaker-detail--featured .speaker-detail__bio {
+  margin-top: 0;
+}
+
+.speaker-detail__body--split .speaker-detail__bio {
+  font-size: 1.0625rem;
+}
+
+/* The sessions list, when there is one, keeps its rule above it. */
+.speaker-detail--featured .speaker-detail__sessions {
+  margin-top: 0;
+  margin-bottom: var(--sp5);
+}
+
+/*
+ * The closing call to action, bled the same way as the band above instead
+ * of the component's 100vw breakout, which shifts beside the admin sidebar
+ * (the editors preview this page there before it is published). Its inner
+ * .container would otherwise be 94% of the already-contained article.
+ */
+.speaker-detail--featured .dac-closing-cta {
+  right: auto;
+  left: auto;
+  width: auto;
+  margin-inline: 0;
+  border-image-source: linear-gradient(var(--neutral-dark), var(--neutral-dark));
+  border-image-slice: fill 0;
+  border-image-outset: 0 50vw;
+
+  & .dac-closing-cta__inner {
+    width: 100%;
+  }
+}
