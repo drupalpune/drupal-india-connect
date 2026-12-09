@@ -8,18 +8,30 @@
   { label: detail_3_label, value: detail_3_value },
   { label: detail_4_label, value: detail_4_value },
 ]|filter(d => d.value is not empty) %}
+{% set perks = [perk_1, perk_2, perk_3]|filter(p => p is not empty) %}
+{% set is_open = style == 'open' %}
+{# The large date replaces the stub; Open never shows the stub. #}
+{% set show_stub = details is not empty and not date_day and not is_open %}
+{% set has_side = show_stub or date_day %}
 {# An absolute link is treated as leaving the site, and says so with its icon. #}
 {% set primary_external = primary_url starts with 'http' %}
 
-<section class="dac-closing-cta{{ details is empty ? ' dac-closing-cta--no-stub' }}">
+<section class="dac-closing-cta{{ not has_side ? ' dac-closing-cta--no-stub' }}{{ is_open ? ' dac-closing-cta--open' }}">
   <div class="dac-closing-cta__inner container">
     <div class="dac-closing-cta__copy">
       {% if eyebrow %}
         <p class="dac-closing-cta__eyebrow">{{ eyebrow }}</p>
       {% endif %}
-      <h2 class="dac-closing-cta__heading">{{ heading }}</h2>
+      <h2 class="dac-closing-cta__heading">{{ heading }}{% if heading_highlight %} <span class="dac-closing-cta__highlight">{{ heading_highlight }}</span>{% endif %}</h2>
       {% if text %}
         <p class="dac-closing-cta__text">{{ text }}</p>
+      {% endif %}
+      {% if perks is not empty %}
+        <ul class="dac-closing-cta__perks">
+          {% for perk in perks %}
+            <li>{% include 'drupal_india_connect:icon' ignore missing with { icon: 'check', icon_size: 'extra-small' } only %}{{ perk }}</li>
+          {% endfor %}
+        </ul>
       {% endif %}
 
       {% if (primary_label and primary_url) or (secondary_label and secondary_url) %}
@@ -40,7 +52,14 @@
       {% endif %}
     </div>
 
-    {% if details is not empty %}
+    {% if date_day %}
+      <p class="dac-closing-cta__date">
+        <span class="dac-closing-cta__date-day">{{ date_day }}</span>
+        {% if date_month or date_note %}
+          <span class="dac-closing-cta__date-text">{{ date_month }}{% if date_note %}<small>{{ date_note }}</small>{% endif %}</span>
+        {% endif %}
+      </p>
+    {% elseif show_stub %}
       <aside class="dac-closing-cta__stub" aria-label="{{ stub_title|default('Event details'|t) }}">
         {% if stub_title %}
           <p class="dac-closing-cta__stub-title">{{ stub_title }}</p>
@@ -57,6 +76,10 @@
           <p class="dac-closing-cta__stub-note">{{ stub_note }}</p>
         {% endif %}
       </aside>
+    {% endif %}
+
+    {% if note %}
+      <p class="dac-closing-cta__note">{{ note }}</p>
     {% endif %}
   </div>
 </section>

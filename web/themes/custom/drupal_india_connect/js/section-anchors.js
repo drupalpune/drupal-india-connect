@@ -73,6 +73,11 @@
     'picture the next drupal project.': 'project',
     'not just what’s coming. what’s changing?': 'questions',
     'meet the conversation': 'panel',
+    // /contribution-innovation-day (Day 3 page)
+    'real problems, solved as drupal tools': 'theme',
+    'get ahead on the api drupal is moving to': 'why',
+    'from kickoff to demo in one day': 'day',
+    'the contribution sprint': 'sprint',
   };
 
   // Views block class => anchor id. Only used as a fallback: landing on the
