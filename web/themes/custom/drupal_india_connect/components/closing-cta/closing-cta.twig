@@ -78,8 +78,14 @@
       </aside>
     {% endif %}
 
-    {% if note %}
-      <p class="dac-closing-cta__note">{{ note }}</p>
+    {% if note or credit %}
+      <p class="dac-closing-cta__note">{{ note }}
+        {%- if credit -%}
+          <span class="dac-closing-cta__credit">{{ credit }}
+            {%- if credit_tbc_label %} {% include 'drupal_india_connect:tbc-tag' with { label: credit_tbc_label } only %}{% endif -%}
+          </span>
+        {%- endif -%}
+      </p>
     {% endif %}
   </div>
 </section>

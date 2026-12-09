@@ -1,0 +1,580 @@
+/*
+ * Day 3 landing page (/contribution-innovation-day), body class dac-day3.
+ *
+ * Brings the built Canvas page to its approved mockup
+ * (docs/day-3/hackathon-page/index.html), which follows the panel pages'
+ * prototype styles (docs/panel-revamp/panel.css). Scoped to this one page
+ * so the Day 2 and AI Summit panel pages keep their current look.
+ *
+ * Sections are targeted by what they contain, since Canvas sections carry
+ * no ids: the hero holds the fact panel, The theme a 5:4 Photo, Why come
+ * the numbered list, A typical day the steps, the sprint the joined cards.
+ *
+ * Accent text keeps the theme's darker AA steps (secondary-40 on white,
+ * -30 on tints) where the prototype used the logo orange.
+ */
+
+.dac-day3 {
+  --d3-body-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --d3-text: var(--color--night-30);
+  --d3-muted: var(--color--night-40);
+  --d3-on-dark-body: hsl(var(--color--primary-hue) 40% 83%);
+  --d3-on-dark-accent: hsl(var(--color--primary-hue) 85% 77%);
+  --d3-rule-dark: rgb(255 255 255 / 0.14);
+  --d3-hairline: hsl(var(--color--primary-hue) 30% 92%);
+  --d3-tint: hsl(var(--color--primary-hue) 92% 96%);
+  --d3-band-pad: clamp(3.5rem, 2rem + 5vw, 5.5rem);
+}
+
+/* ------------------------------------------------------------------ */
+/* One left edge: sections without a background break out to the full */
+/* width like the coloured bands, so every band starts on the same line. */
+/* ------------------------------------------------------------------ */
+.dac-day3.dac-panel-page main .eh-section:not(.eh-section--full-width) {
+  position: relative;
+  right: 50%;
+  left: 50%;
+  width: calc(100vw - var(--scrollbar-width));
+  margin-right: calc((var(--scrollbar-width) / 2) - 50vw);
+  margin-left: calc((var(--scrollbar-width) / 2) - 50vw);
+}
+
+.dac-day3.dac-panel-page main .eh-section:not(.eh-section--full-width) > .eh-section__inner {
+  padding-inline: var(--sp1);
+
+  @container style(--md: true) {
+    padding-inline: var(--sp2);
+  }
+}
+
+/* Band rhythm and colours. */
+.dac-day3 main .eh-section.eh-section--pt-64 {
+  padding-top: var(--d3-band-pad);
+}
+
+.dac-day3 main .eh-section.eh-section--pb-64 {
+  padding-bottom: var(--d3-band-pad);
+}
+
+.dac-day3 main .eh-section--bg-accent {
+  background-color: var(--d3-tint);
+}
+
+.dac-day3 main .eh-section__bg-overlay--accent {
+  background-color: var(--d3-tint);
+}
+
+/* ------------------------------------------------------------------ */
+/* Shared type                                                         */
+/* ------------------------------------------------------------------ */
+.dac-day3 main .eh-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  letter-spacing: 0.15em;
+}
+
+.dac-day3 main .eh-section__grid > .eh-group:not(:has(> .component-grid--panel)) > .eh-eyebrow:first-child,
+.dac-day3 main .dac-closing-cta__eyebrow {
+  margin-top: 0.625rem;
+}
+
+.dac-day3 main .eh-eyebrow::before {
+  width: 1.5rem;
+  height: 2px;
+  background-color: currentColor;
+  content: "";
+}
+
+.dac-day3 main :is(h1, h2, h3).eh-heading {
+  text-wrap: balance;
+}
+
+.dac-day3 main .eh-text p {
+  margin: 0;
+}
+
+.dac-day3 main .eh-text--size-normal {
+  color: var(--d3-text);
+  font-size: var(--d3-body-size);
+  line-height: 1.55;
+}
+
+.dac-day3 main .eh-text--size-lg {
+  color: var(--d3-text);
+  font-size: calc(var(--d3-body-size) * 1.15);
+  line-height: 1.55;
+}
+
+.dac-day3 main .eh-text--size-sm {
+  color: var(--d3-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.dac-day3 main .eh-text--size-sm a {
+  color: var(--color--primary-50);
+}
+
+/* Copy columns: the prototype's spacing between eyebrow, heading and text. */
+.dac-day3 main .eh-section__grid > .eh-group,
+.dac-day3 main .eh-section__header > .eh-group {
+  gap: 0;
+}
+
+.dac-day3 main .eh-group > .eh-heading {
+  margin-top: 0.75rem;
+}
+
+.dac-day3 main .eh-group > .eh-text {
+  margin-top: 1rem;
+}
+
+.dac-day3 main .eh-group > .eh-text--size-lg {
+  max-width: 60ch;
+}
+
+/* Buttons: the prototype's size and weight. */
+.dac-day3 main .eh-button.eh-button--medium {
+  padding: 0.8rem 1.25rem;
+  border-width: 2px;
+  border-radius: var(--radius-sm, 6px);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.55;
+}
+
+.dac-day3 main .eh-button--primary {
+  border-color: transparent;
+}
+
+/* TBC tags: dashed, in the accent colour. */
+.dac-day3 main .tbc-tag {
+  padding: 0.1rem 0.5rem;
+  border: 1px dashed currentColor;
+  color: var(--color--secondary-40);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.dac-day3 main .eh-section--dark-background .tbc-tag {
+  color: var(--color--secondary-60);
+}
+
+/* ------------------------------------------------------------------ */
+/* 1. Hero                                                             */
+/* ------------------------------------------------------------------ */
+.dac-day3 main .eh-section:has(.component-grid--panel) {
+  padding-top: clamp(3rem, 2rem + 4vw, 5rem);
+  padding-bottom: clamp(3rem, 2rem + 3vw, 4rem);
+}
+
+@container style(--lg: true) {
+  .dac-day3 main .eh-section:has(.component-grid--panel) .eh-section__grid--cols-67-33 {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 4rem);
+  }
+}
+
+.dac-day3 main .eh-section:has(.component-grid--panel) h1.eh-heading {
+  margin-top: 1.25rem;
+  font-size: clamp(2.4rem, 1.4rem + 4vw, 4.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+.dac-day3 main .eh-heading__highlight {
+  color: var(--d3-on-dark-accent);
+}
+
+.dac-day3 main .eh-section:has(.component-grid--panel) .eh-text--size-2xl {
+  margin-top: 0.75rem;
+  max-width: none;
+  color: var(--d3-on-dark-accent);
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.dac-day3 main .eh-section:has(.component-grid--panel) .eh-text--size-lg {
+  max-width: 46ch;
+  color: var(--d3-on-dark-body);
+  font-size: calc(var(--d3-body-size) * 1.2);
+}
+
+.dac-day3 main .eh-section:has(.component-grid--panel) .eh-group > .eh-group {
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.dac-day3 main .eh-section:has(.component-grid--panel) .eh-text--size-sm {
+  margin-top: 0.85rem;
+  color: var(--d3-on-dark-accent);
+}
+
+/* At a glance: the label sits inside the panel. */
+.dac-day3 main .eh-group:has(> .component-grid--panel) {
+  align-self: stretch;
+  padding: 1.5rem;
+  border-top: solid 3px var(--color--secondary-50);
+  border-radius: var(--radius-md, 8px);
+  background-color: rgb(255 255 255 / 0.06);
+}
+
+.dac-day3 main .eh-group:has(> .component-grid--panel) > .eh-eyebrow {
+  color: var(--d3-on-dark-accent);
+  line-height: 1;
+}
+
+.dac-day3 main .eh-group:has(> .component-grid--panel) > .eh-eyebrow::before {
+  display: none;
+}
+
+.dac-day3 main .component-grid.component-grid--panel {
+  margin-top: 1rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.dac-day3 main .component-grid--panel > .eh-fact {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  padding: 0.85rem 0;
+  border-top: solid 1px var(--d3-rule-dark);
+}
+
+.dac-day3 main .component-grid--panel .eh-fact__title {
+  color: var(--d3-on-dark-accent);
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.dac-day3 main .component-grid--panel .eh-fact__text {
+  color: var(--color--white);
+  font-size: var(--d3-body-size);
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.dac-day3 main .component-grid--panel .eh-fact__note {
+  margin-top: 0;
+  color: var(--d3-on-dark-body);
+  font-size: 0.85rem;
+  opacity: 1;
+}
+
+/* On this page: a label, then plain white links on a hairline. */
+.dac-day3 main .dac-anchor-nav {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding-top: 1.25rem;
+  border-top: solid 1px var(--d3-rule-dark);
+}
+
+.dac-day3 main .dac-anchor-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.dac-day3 main .dac-anchor-nav__list::before {
+  color: var(--d3-on-dark-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  line-height: 1;
+  text-transform: uppercase;
+  content: "On this page" / "";
+}
+
+.dac-day3 main .eh-section .dac-anchor-nav .dac-anchor-nav__link:is(:link, :visited, :hover, :focus-visible) {
+  border-bottom: solid 1px transparent;
+  color: var(--color--white);
+  font-size: 0.95rem;
+  font-weight: 400;
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+
+.dac-day3 main .eh-section .dac-anchor-nav .dac-anchor-nav__link:is(:hover, :focus-visible) {
+  border-bottom-color: var(--color--secondary-60);
+}
+
+/* ------------------------------------------------------------------ */
+/* 2. The theme                                                        */
+/* ------------------------------------------------------------------ */
+@container style(--lg: true) {
+  .dac-day3 main .eh-section:has(.dac-photo--5-4) .eh-section__grid--cols-50-50 {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+}
+
+.dac-day3 main .eh-section:has(.dac-photo--5-4) .eh-text--size-lg {
+  color: var(--color--night-15);
+}
+
+.dac-day3 main .eh-section:has(.dac-photo--5-4) .eh-section__grid > .eh-group {
+  align-self: center;
+}
+
+/* "What you'll work with": the label, then the tools as chips. */
+.dac-day3 main .eh-section:has(.dac-photo--5-4) .eh-text:has(ul) {
+  margin-top: 1.75rem;
+  max-width: none;
+  line-height: 1;
+}
+
+.dac-day3 main .eh-section:has(.dac-photo--5-4) .eh-text:has(ul) p strong {
+  color: var(--d3-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.dac-day3 main .eh-section:has(.dac-photo--5-4) .eh-text ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dac-day3 main .eh-section:has(.dac-photo--5-4) .eh-text li {
+  margin: 0;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--d3-hairline);
+  border-radius: 999px;
+  color: var(--color--night-5);
+  background-color: var(--color--white);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.dac-day3 main .eh-section:has(.dac-photo--5-4) .eh-text li:nth-child(-n + 2) {
+  border-color: var(--color--primary-50);
+  color: var(--color--primary-40);
+  background-color: var(--color--primary-80);
+}
+
+/* ------------------------------------------------------------------ */
+/* 3. Why come                                                         */
+/* ------------------------------------------------------------------ */
+@container style(--lg: true) {
+  .dac-day3 main .eh-section:has(.component-grid--list) .eh-section__grid--cols-33-67 {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+}
+
+/* Dries's line: a short attributed quote on an orange rule. */
+.dac-day3 main .eh-blockquote {
+  display: block;
+  margin: 1.5rem 0 0;
+  padding: 0 0 0 1rem;
+  border: 0;
+  border-left: solid 3px var(--color--secondary-50);
+  background: none;
+}
+
+.dac-day3 main .eh-blockquote > svg {
+  display: none;
+}
+
+.dac-day3 main .eh-blockquote__body {
+  padding: 0;
+}
+
+.dac-day3 main .eh-blockquote__text {
+  margin: 0;
+  color: var(--color--night-5);
+  font-size: var(--d3-body-size);
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.dac-day3 main .eh-blockquote__text::before {
+  content: "\201C";
+}
+
+.dac-day3 main .eh-blockquote__text::after {
+  content: "\201D";
+}
+
+.dac-day3 main .eh-blockquote__footer {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--d3-muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.dac-day3 main .eh-blockquote__footer :is(strong, cite) {
+  display: inline;
+  color: inherit;
+  font-size: inherit;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.dac-day3 main .eh-blockquote__name::after {
+  content: ", ";
+}
+
+.dac-day3 main .eh-section:has(.component-grid--list) .eh-group > .eh-button {
+  margin-top: 1.75rem;
+}
+
+.dac-day3 main .eh-section:has(.component-grid--list) .eh-group > .eh-text--size-sm {
+  margin-top: 0.85rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* 4. A typical day                                                    */
+/* ------------------------------------------------------------------ */
+.dac-day3 main .eh-section:has(.component-grid--steps) .eh-section__grid > .eh-group {
+  max-width: 34rem;
+}
+
+.dac-day3 main .eh-section:has(.component-grid--steps) .eh-section__grid {
+  row-gap: 0;
+}
+
+.dac-day3 main .eh-section:has(.component-grid--steps) .dac-photo {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.dac-day3 main .eh-section:has(.component-grid--steps) .component-grid--steps {
+  margin-top: clamp(2.5rem, 4vw, 3.5rem);
+}
+
+.dac-day3 main .component-grid--steps .info-card__title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.dac-day3 main .component-grid--steps .info-card__body {
+  color: var(--d3-on-dark-body);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.dac-day3 main .component-grid--steps + .eh-text {
+  max-width: 44.5rem;
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  padding-top: 1.5rem;
+  border-top: solid 1px var(--d3-rule-dark);
+  color: var(--color--white);
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem);
+  line-height: 1.5;
+}
+
+.dac-day3 main .component-grid--steps + .eh-text :is(p, strong) {
+  font-size: inherit;
+  font-weight: 600;
+  line-height: inherit;
+}
+
+/* ------------------------------------------------------------------ */
+/* 5. The contribution sprint                                          */
+/* ------------------------------------------------------------------ */
+@container style(--lg: true) {
+  .dac-day3 main .eh-section:has(.component-grid--joined) .eh-section__grid--cols-50-50 {
+    gap: 1rem 4rem;
+  }
+}
+
+.dac-day3 main .eh-section:has(.component-grid--joined) .component-grid--joined {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.dac-day3 main .component-grid--joined > .info-card {
+  padding: clamp(1.5rem, 3vw, 2rem);
+}
+
+.dac-day3 main .component-grid--joined .info-card__marker {
+  color: var(--d3-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.dac-day3 main .component-grid--joined .info-card__title {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.dac-day3 main .component-grid--joined .info-card__body {
+  font-size: 0.95rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* 6. Closing                                                          */
+/* ------------------------------------------------------------------ */
+.dac-day3 main .dac-closing-cta--open {
+  padding-block: var(--d3-band-pad);
+  background-color: var(--d3-tint);
+}
+
+.dac-day3 main .dac-closing-cta__inner {
+  width: 100%;
+  max-width: var(--layout--max-width);
+  margin-inline: auto;
+  padding-inline: var(--sp1);
+
+  @container style(--md: true) {
+    padding-inline: var(--sp2);
+  }
+}
+
+.dac-day3 main .dac-closing-cta--open .dac-closing-cta__heading {
+  margin-top: -0.5rem;
+}
+
+.dac-day3 main .dac-closing-cta--open .dac-closing-cta__eyebrow {
+  gap: 0.6rem;
+  letter-spacing: 0.15em;
+}
+
+.dac-day3 main .dac-closing-cta--open .dac-closing-cta__eyebrow::before {
+  width: 1.5rem;
+  background-color: currentColor;
+}
+
+.dac-day3 main .dac-closing-cta--open .dac-closing-cta__button {
+  padding: 0.8rem 1.25rem;
+  border-width: 0;
+  border-radius: var(--radius-sm, 6px);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.dac-day3 main .dac-closing-cta--open .dac-closing-cta__button--secondary {
+  padding-inline: 0;
+  font-size: var(--d3-body-size);
+}
+
+.dac-day3 main .dac-closing-cta--open :is(.dac-closing-cta__note, .dac-closing-cta__date) {
+  border-color: var(--color--primary-60);
+}
+
+.dac-day3 main .dac-closing-cta--open .dac-closing-cta__note {
+  line-height: 1.6;
+}

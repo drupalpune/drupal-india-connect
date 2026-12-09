@@ -21,6 +21,18 @@ props:
       type: string
       examples:
         - 'Sessions, workshops and sprints'
+    note:
+      title: 'Note'
+      description: 'Optional small line under the caption, e.g. "Full day". Inline layout only.'
+      type: string
+      examples:
+        - 'Full day'
+    tbc_label:
+      title: 'TBC tag'
+      description: 'Optional. Shows a "to be confirmed" tag after the note with this text, e.g. "Times to be confirmed".'
+      type: string
+      examples:
+        - 'Times to be confirmed'
     accent:
       title: 'Accent rule'
       description: 'Secondary on the last item of a group; primary otherwise.'

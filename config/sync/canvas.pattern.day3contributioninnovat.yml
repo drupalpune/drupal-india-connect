@@ -87,9 +87,10 @@ component_tree:
     slot: group_slot
     uuid: 3a18061d-3ba8-48de-9107-218829931660
     component_id: sdc.event_horizon.heading
-    component_version: 43155e852c0c459f
+    component_version: bf12fc8ca9de5610
     inputs:
-      heading_text: 'Build what Drupal needs next'
+      heading_text: 'Build what Drupal'
+      highlight: 'needs next'
       level: 1
       text_size: heading-responsive-5xl
       text_color: inverted
@@ -219,7 +220,7 @@ component_tree:
     slot: grid_slot
     uuid: 6e83c2c5-04c0-49ae-ac9e-1246c3af819f
     component_id: sdc.drupal_india_connect.fact
-    component_version: 30371a331605036f
+    component_version: 8ef0a2eade382ea6
     inputs:
       title: Format
       text: 'Hackathon and contribution sprint'
@@ -232,10 +233,12 @@ component_tree:
     slot: grid_slot
     uuid: 0913b53f-cdd3-41c0-959e-ce759885a913
     component_id: sdc.drupal_india_connect.fact
-    component_version: 30371a331605036f
+    component_version: 8ef0a2eade382ea6
     inputs:
       title: When
-      text: 'Saturday 30 January 2027, full day'
+      text: 'Saturday 30 January 2027'
+      note: 'Full day'
+      tbc_label: 'Times to be confirmed'
       accent: primary
       layout: inline
       tone: on-dark
@@ -245,7 +248,7 @@ component_tree:
     slot: grid_slot
     uuid: 39e359c5-0717-4893-92ec-3c5bbfa8f11b
     component_id: sdc.drupal_india_connect.fact
-    component_version: 30371a331605036f
+    component_version: 8ef0a2eade382ea6
     inputs:
       title: Where
       text: 'IIT Bombay, Mumbai'
@@ -258,10 +261,11 @@ component_tree:
     slot: grid_slot
     uuid: 188082b2-9d3c-499f-af84-20a02798c721
     component_id: sdc.drupal_india_connect.fact
-    component_version: 30371a331605036f
+    component_version: 8ef0a2eade382ea6
     inputs:
       title: 'Built with'
       text: 'Drupal’s Tool API and AI coding agents'
+      note: 'MCP, ECA, Drupal AI and more'
       accent: primary
       layout: inline
       tone: on-dark
@@ -271,10 +275,11 @@ component_tree:
     slot: grid_slot
     uuid: c380fdbf-d0b3-47ac-a23e-d13bcb17959c
     component_id: sdc.drupal_india_connect.fact
-    component_version: 30371a331605036f
+    component_version: 8ef0a2eade382ea6
     inputs:
       title: Guidance
       text: 'Drupal core and Rosetta contributors, on site'
+      note: 'Talks, mentoring and help all day'
       accent: primary
       layout: inline
       tone: on-dark
@@ -284,10 +289,11 @@ component_tree:
     slot: grid_slot
     uuid: d62d1420-5d92-46b1-acfd-b37db1614c4f
     component_id: sdc.drupal_india_connect.fact
-    component_version: 30371a331605036f
+    component_version: 8ef0a2eade382ea6
     inputs:
       title: Teams
-      text: '1 to 4 people, or find a team on the day'
+      text: '1 to 4 people'
+      note: 'Come with a team or find one on the day'
       accent: primary
       layout: inline
       tone: on-dark
@@ -337,7 +343,7 @@ component_tree:
     slot: group_slot
     uuid: 4e2ed8f7-11e2-4469-bd71-ab47f0fcb2e1
     component_id: sdc.event_horizon.heading
-    component_version: 43155e852c0c459f
+    component_version: bf12fc8ca9de5610
     inputs:
       heading_text: 'Real problems, solved as Drupal tools'
       level: 2
@@ -379,7 +385,7 @@ component_tree:
     component_version: 16c79c28a4108f9b
     inputs:
       text:
-        value: '<p><strong>What you’ll work with:</strong> Tool API · AI coding agents · MCP · Drupal AI · AI agents · ECA · FlowDrop · Drush · Drupal 11 · DDEV · Drupal Forge</p>'
+        value: '<p><strong>What you’ll work with</strong></p><ul><li>Tool API</li><li>AI coding agents</li><li>MCP</li><li>Drupal AI</li><li>AI agents</li><li>ECA</li><li>FlowDrop</li><li>Drush</li><li>Drupal 11</li><li>DDEV</li><li>Drupal Forge</li></ul>'
         format: canvas_html_block
       text_size: normal
       text_color: default
@@ -443,7 +449,7 @@ component_tree:
     slot: group_slot
     uuid: a283485e-66ca-4511-8514-44d3a9762ef6
     component_id: sdc.event_horizon.heading
-    component_version: 43155e852c0c459f
+    component_version: bf12fc8ca9de5610
     inputs:
       heading_text: 'Get ahead on the API Drupal is moving to'
       level: 2
@@ -746,7 +752,7 @@ component_tree:
     slot: group_slot
     uuid: 4f941138-2118-4f05-a711-06003463c1b9
     component_id: sdc.event_horizon.heading
-    component_version: 43155e852c0c459f
+    component_version: bf12fc8ca9de5610
     inputs:
       heading_text: 'From kickoff to demo in one day'
       level: 2
@@ -802,7 +808,7 @@ component_tree:
     component_id: sdc.drupal_india_connect.info-card
     component_version: c5921c9a9525f873
     inputs:
-      marker: '01'
+      marker: 'New to contributing'
       pill: Learn
       title: 'First-time contributor workshop'
       body:
@@ -817,7 +823,7 @@ component_tree:
     component_id: sdc.drupal_india_connect.info-card
     component_version: c5921c9a9525f873
     inputs:
-      marker: '02'
+      marker: 'With a mentor'
       pill: Contribute
       title: 'Mentored contribution'
       body:
@@ -832,7 +838,7 @@ component_tree:
     component_id: sdc.drupal_india_connect.info-card
     component_version: c5921c9a9525f873
     inputs:
-      marker: '03'
+      marker: Experienced
       pill: Sprint
       title: 'Core and contributed projects'
       body:
@@ -867,7 +873,7 @@ component_tree:
     slot: group_slot
     uuid: 9c8eb474-e368-4252-82ed-d158693691db
     component_id: sdc.event_horizon.heading
-    component_version: 43155e852c0c459f
+    component_version: bf12fc8ca9de5610
     inputs:
       heading_text: 'The contribution sprint'
       level: 2
@@ -922,7 +928,7 @@ component_tree:
     slot: main_slot
     uuid: db95ecc7-08b1-4e9d-a33c-8b7f5cf38d6b
     component_id: sdc.drupal_india_connect.closing-cta
-    component_version: d90b2df00ea47b7a
+    component_version: e16cd353555ea3cb
     inputs:
       eyebrow: 'Day 3 · Contribution & Innovation Day'
       heading: 'Come build what Drupal'
@@ -938,5 +944,7 @@ component_tree:
       date_day: '30'
       date_month: 'January 2027'
       date_note: 'Saturday · IIT Bombay, Mumbai'
-      note: 'Included in every ticket that covers the conference. Photos from a DrupalCon contribution day.'
+      note: 'Included in every ticket that covers the conference.'
+      credit: 'Photos from a DrupalCon contribution day.'
+      credit_tbc_label: 'Credit to be confirmed'
     label: 'Closing CTA - Come build what Drupal needs next'

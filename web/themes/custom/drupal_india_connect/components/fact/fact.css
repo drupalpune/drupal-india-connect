@@ -62,3 +62,16 @@
   font-size: 1.0625rem;
   line-height: 1.45;
 }
+
+/* Optional note under the caption, e.g. "Full day". */
+.eh-fact__note {
+  display: block;
+  margin-top: var(--sp0-25);
+  font-size: 0.85rem;
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+.eh-fact__note .tbc-tag {
+  margin-left: var(--sp0-25);
+}

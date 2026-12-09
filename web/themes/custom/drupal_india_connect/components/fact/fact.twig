@@ -8,6 +8,12 @@
 <div{{ attributes.addClass(classes) }}>
   <span class="eh-fact__title">{{ title }}</span>
   {% if text %}
-    <span class="eh-fact__text">{{ text }}</span>
+    <span class="eh-fact__text">{{ text }}
+      {%- if note or tbc_label -%}
+        <small class="eh-fact__note">{{ note }}
+          {%- if tbc_label %} {% include 'drupal_india_connect:tbc-tag' with { label: tbc_label } only %}{% endif -%}
+        </small>
+      {%- endif -%}
+    </span>
   {% endif %}
 </div>

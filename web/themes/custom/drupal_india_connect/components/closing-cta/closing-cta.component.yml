@@ -149,3 +149,15 @@ props:
       type: string
       examples:
         - 'Included in every ticket that covers the conference.'
+    credit:
+      title: 'Credit line'
+      description: 'Optional second line under the closing note, e.g. a photo credit.'
+      type: string
+      examples:
+        - 'Photos from a DrupalCon contribution day.'
+    credit_tbc_label:
+      title: 'Credit TBC tag'
+      description: 'Optional. Shows a "to be confirmed" tag after the credit line with this text.'
+      type: string
+      examples:
+        - 'Credit to be confirmed'
