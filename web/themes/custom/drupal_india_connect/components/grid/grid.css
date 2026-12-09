@@ -492,6 +492,22 @@
   }
 }
 
+/* Five or six steps on a tablet: three per row, the line broken at each row
+   end, instead of every step squeezed into one row. */
+@container style(--md: true) and style(--lg: false) {
+  .component-grid.component-grid--steps.component-grid--columns-5,
+  .component-grid.component-grid--steps.component-grid--columns-6 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-flow: row;
+    row-gap: var(--sp2);
+  }
+
+  .component-grid--steps.component-grid--columns-5 > .info-card:nth-child(3n)::after,
+  .component-grid--steps.component-grid--columns-6 > .info-card:nth-child(3n)::after {
+    display: none;
+  }
+}
+
 /* A closing line placed after the steps, e.g. "Those are not separate
    questions…", sits under a hairline rather than against the last row. */
 .component-grid--steps + * {
