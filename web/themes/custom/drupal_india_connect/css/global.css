@@ -442,12 +442,14 @@ h2.eh-heading,
 /*
  * Panel pages on tablets (below --lg). event_horizon applies a section's
  * 67-33 / 33-67 split from --md, which squeezes the "At a glance" fact panel
- * and the numbered-list intro into a narrow column. Stack those two cases
- * until there is room; other split sections are unchanged.
+ * and the numbered-list intro into a narrow column, and a 50-50 split
+ * shrinks a Photo until its tag covers it. Stack those cases until there
+ * is room; other split sections are unchanged.
  */
 @container style(--lg: false) {
   .dac-panel-page main .eh-section__grid--cols-67-33:has(.component-grid--panel),
-  .dac-panel-page main .eh-section__grid--cols-33-67:has(.component-grid--list) {
+  .dac-panel-page main .eh-section__grid--cols-33-67:has(.component-grid--list),
+  .dac-panel-page main .eh-section__grid--cols-50-50:has(.dac-photo) {
     grid-template-columns: minmax(0, 1fr);
   }
 }

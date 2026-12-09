@@ -1,0 +1,54 @@
+'$schema': 'https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json'
+name: 'Photo'
+description: 'A square-cornered photo in its original colour, for use inside a section beside or under copy. Optional navy tag on the bottom-left corner (a small label and one bold line, the same tag as Hero (split)), an optional offset blue outline frame for light bands, and a choice of shape. Leave the image empty and nothing renders.'
+group: 'Drupal Connect'
+status: stable
+props:
+  type: object
+  properties:
+    image:
+      $ref: json-schema-definitions://canvas.module/image
+      title: Image
+      type: object
+    ratio:
+      type: string
+      title: Shape
+      description: '"Wide" is a 16:9 photo on phones and a 3:1 banner from tablet width up.'
+      enum:
+        - '3:2'
+        - '4:3'
+        - '5:4'
+        - '16:9'
+        - wide
+      meta:enum:
+        '3:2': '3:2'
+        '4:3': '4:3'
+        '5:4': '5:4'
+        '16:9': '16:9'
+        wide: 'Wide banner'
+      default: '3:2'
+      examples:
+        - '3:2'
+    focus:
+      type: string
+      title: 'Focus point'
+      description: 'Optional. Which part of the photo stays in view when it is cropped, as a CSS position, e.g. "45% 50%". Defaults to "50% 40%".'
+      examples:
+        - '50% 40%'
+    tag_label:
+      type: string
+      title: 'Tag label'
+      description: 'Optional small uppercase line in the navy tag, e.g. "Every issue counts".'
+      examples:
+        - 'Every issue counts'
+    tag_text:
+      type: string
+      title: 'Tag text'
+      description: 'Optional bold line in the navy tag. The tag shows when either tag field is set.'
+      examples:
+        - 'Credit on Drupal.org for the work you do'
+    frame:
+      type: boolean
+      title: 'Offset frame'
+      description: 'Draws a 2px blue outline behind the photo, offset down and right. For light bands.'
+      default: false
