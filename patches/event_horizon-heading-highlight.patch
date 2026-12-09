@@ -1,0 +1,26 @@
+diff -ruN a/components/heading/heading.component.yml b/components/heading/heading.component.yml
+--- a/components/heading/heading.component.yml	2026-12-09 19:26:29
++++ b/components/heading/heading.component.yml	2026-12-09 19:26:37
+@@ -15,6 +15,10 @@
+       default: 'Enter title'
+       examples:
+         - Your heading goes here
++    highlight:
++      type: string
++      title: 'Highlight'
++      description: 'Optional words shown after the heading in the accent colour, e.g. "needs next".'
+     level:
+       type: number
+       title: Heading level
+diff -ruN a/components/heading/heading.twig b/components/heading/heading.twig
+--- a/components/heading/heading.twig	2026-12-09 19:26:29
++++ b/components/heading/heading.twig	2026-12-09 19:26:37
+@@ -15,7 +15,7 @@
+   {% if url %}
+     <a href="{{ url }}">{{ heading_text }}</a>
+   {% else %}
+-    {{ heading_text }}
++    {{ heading_text }}{% if highlight is not empty %} <span class="eh-heading__highlight">{{ highlight }}</span>{% endif %}
+   {% endif %}
+ {% endset %}
+ 

@@ -37,6 +37,12 @@ ai-summit:
     theme:
       css/ai-summit.css: {}
 
+day-3:
+  version: 1.x
+  css:
+    theme:
+      css/day-3.css: {}
+
 session-ratings:
   version: 1.x
   css:
