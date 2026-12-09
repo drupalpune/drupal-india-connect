@@ -36,13 +36,16 @@ function drupal_india_connect_preprocess_html(array &$variables) {
 /**
  * Pages whose section headings are set in sentence case, not caps.
  *
- * The panel-discussion session pages: their headings are questions and
- * claims meant to be read. Keyed on alias, like the AI Summit check below.
+ * The panel-discussion session pages, and the Day 3 page built in their
+ * style: their headings are questions and claims meant to be read. Keyed on
+ * alias, like the AI Summit check below.
  */
 function _drupal_india_connect_panel_page_aliases(): array {
   return [
     '/ai-summit/building-intelligent-public-infrastructure',
     '/conference/whats-next-for-drupal',
+    // Day 3 landing page, built from the same components.
+    '/contribution-innovation-day',
   ];
 }
 
