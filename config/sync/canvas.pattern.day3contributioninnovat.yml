@@ -9,6 +9,7 @@ dependencies:
     - canvas.component.sdc.drupal_india_connect.fact
     - canvas.component.sdc.drupal_india_connect.grid
     - canvas.component.sdc.drupal_india_connect.info-card
+    - canvas.component.sdc.drupal_india_connect.photo
     - canvas.component.sdc.event_horizon.blockquote
     - canvas.component.sdc.event_horizon.button
     - canvas.component.sdc.event_horizon.group
@@ -383,18 +384,19 @@ component_tree:
       text_size: normal
       text_color: default
     label: 'Text - What you will work with'
-  '1:main_slot:1:8ab8c934-5761-4f10-9d0b-2a881258a5e6':
+  '1:main_slot:1:41404feb-220e-4404-a88b-968955236c4a':
     parent_uuid: 24bebb64-69e6-49ce-b36a-9cdec1dab2e7
     slot: main_slot
-    uuid: 8ab8c934-5761-4f10-9d0b-2a881258a5e6
-    component_id: sdc.drupal_india_connect.info-card
-    component_version: c5921c9a9525f873
+    uuid: 41404feb-220e-4404-a88b-968955236c4a
+    component_id: sdc.drupal_india_connect.photo
+    component_version: 42d654ed7cb0875c
     inputs:
-      pill: 'The question for the day'
-      title: 'What can we build today that people and AI agents can both use with Drupal tomorrow?'
-      accent: secondary
-      style: quote
-    label: 'Info card - Question for the day'
+      ratio: '5:4'
+      focus: '45% 50%'
+      tag_label: 'The question for the day'
+      tag_text: 'What can we build today that people and AI agents can both use with Drupal tomorrow?'
+      frame: true
+    label: 'Photo - Mentor at a laptop'
   '2:bc220eb9-6f44-456a-b425-02611735295d':
     uuid: bc220eb9-6f44-456a-b425-02611735295d
     component_id: sdc.event_horizon.section
@@ -752,74 +754,39 @@ component_tree:
       text_color: inverted
       align: left
     label: 'Heading - From kickoff to demo in one day'
+  '3:main_slot:1:74e981e1-c7fa-46ba-a0ab-976ee255a350':
+    parent_uuid: 5915f07a-f1b5-4e5b-b836-ac4142ed3062
+    slot: main_slot
+    uuid: 74e981e1-c7fa-46ba-a0ab-976ee255a350
+    component_id: sdc.drupal_india_connect.photo
+    component_version: 42d654ed7cb0875c
+    inputs:
+      ratio: wide
+      focus: '50% 45%'
+      tag_label: 'Teams of 1 to 4'
+      tag_text: 'Mentors on hand from kickoff to demo'
+    label: 'Photo - Team at one laptop'
   '4:f0f8b441-579a-44da-9966-ddc9d941f020':
     uuid: f0f8b441-579a-44da-9966-ddc9d941f020
     component_id: sdc.event_horizon.section
     component_version: 26ebbd8a6b31ad9d
     inputs:
       width: 100%
-      columns: '100'
+      columns: 50-50
       mobile_columns: '1'
       margin_block_start: '0'
       margin_block_end: '0'
       padding_block_start: '64'
       padding_block_end: '64'
       full_width: true
+      grid_align: center
       dark_background: false
-      section_header: true
-      section_footer: false
+      section_header: false
+      section_footer: true
     label: 'Section - The contribution sprint'
-  '4:header_slot:0:0b264637-7c17-4106-90d3-b16cf2d4242d':
+  '4:footer_slot:0:7a7bba4b-4cab-4178-84e6-05b309181f91':
     parent_uuid: f0f8b441-579a-44da-9966-ddc9d941f020
-    slot: header_slot
-    uuid: 0b264637-7c17-4106-90d3-b16cf2d4242d
-    component_id: sdc.event_horizon.group
-    component_version: 62f65fb6a854b0dd
-    inputs:
-      flex_direction: column
-      flex_gap: sm
-      items_align: start
-      flex_align: start
-    label: 'Group - The contribution sprint'
-  '4:header_slot:0:group_slot:0:ac3e8e3e-5c15-4bb6-b272-ac60078b7b8e':
-    parent_uuid: 0b264637-7c17-4106-90d3-b16cf2d4242d
-    slot: group_slot
-    uuid: ac3e8e3e-5c15-4bb6-b272-ac60078b7b8e
-    component_id: sdc.drupal_india_connect.eyebrow
-    component_version: fc3f1bcf4d23d8a9
-    inputs:
-      text: 'Running alongside'
-      tone: accent
-    label: 'Eyebrow - Running alongside'
-  '4:header_slot:0:group_slot:1:9c8eb474-e368-4252-82ed-d158693691db':
-    parent_uuid: 0b264637-7c17-4106-90d3-b16cf2d4242d
-    slot: group_slot
-    uuid: 9c8eb474-e368-4252-82ed-d158693691db
-    component_id: sdc.event_horizon.heading
-    component_version: 43155e852c0c459f
-    inputs:
-      heading_text: 'The contribution sprint'
-      level: 2
-      text_size: heading-responsive-3xl
-      text_color: default
-      align: left
-    label: 'Heading - The contribution sprint'
-  '4:header_slot:0:group_slot:2:2b776d2c-15c3-4d2e-a2b5-f84d06bcd9f6':
-    parent_uuid: 0b264637-7c17-4106-90d3-b16cf2d4242d
-    slot: group_slot
-    uuid: 2b776d2c-15c3-4d2e-a2b5-f84d06bcd9f6
-    component_id: sdc.event_horizon.text
-    component_version: 16c79c28a4108f9b
-    inputs:
-      text:
-        value: '<p>A full day of contribution to Drupal, with mentors from the core initiatives under way in Drupal today. Maintainers and first-time contributors work side by side, and every issue you work on can earn credit on Drupal.org.</p>'
-        format: canvas_html_block
-      text_size: text-lg
-      text_color: default
-    label: 'Text - Sprint lede'
-  '4:main_slot:0:7a7bba4b-4cab-4178-84e6-05b309181f91':
-    parent_uuid: f0f8b441-579a-44da-9966-ddc9d941f020
-    slot: main_slot
+    slot: footer_slot
     uuid: 7a7bba4b-4cab-4178-84e6-05b309181f91
     component_id: sdc.drupal_india_connect.grid
     component_version: 4d181c18bb357732
@@ -828,7 +795,7 @@ component_tree:
       gap: '0'
       variant: joined-plus
     label: 'Grid - Sprint tracks'
-  '4:main_slot:0:grid_slot:0:382562e0-8bb1-4ea9-8c65-3e3fbba20ad3':
+  '4:footer_slot:0:grid_slot:0:382562e0-8bb1-4ea9-8c65-3e3fbba20ad3':
     parent_uuid: 7a7bba4b-4cab-4178-84e6-05b309181f91
     slot: grid_slot
     uuid: 382562e0-8bb1-4ea9-8c65-3e3fbba20ad3
@@ -843,7 +810,7 @@ component_tree:
         format: canvas_html_block
       accent: primary
     label: 'Info card - First-time contributor workshop'
-  '4:main_slot:0:grid_slot:1:2498d915-06f8-47b3-b480-4b166116add2':
+  '4:footer_slot:0:grid_slot:1:2498d915-06f8-47b3-b480-4b166116add2':
     parent_uuid: 7a7bba4b-4cab-4178-84e6-05b309181f91
     slot: grid_slot
     uuid: 2498d915-06f8-47b3-b480-4b166116add2
@@ -858,7 +825,7 @@ component_tree:
         format: canvas_html_block
       accent: primary
     label: 'Info card - Mentored contribution'
-  '4:main_slot:0:grid_slot:2:9cb1b43e-2d20-4cc4-8cc8-e85f5807753b':
+  '4:footer_slot:0:grid_slot:2:9cb1b43e-2d20-4cc4-8cc8-e85f5807753b':
     parent_uuid: 7a7bba4b-4cab-4178-84e6-05b309181f91
     slot: grid_slot
     uuid: 9cb1b43e-2d20-4cc4-8cc8-e85f5807753b
@@ -873,6 +840,66 @@ component_tree:
         format: canvas_html_block
       accent: secondary
     label: 'Info card - Core and contributed projects'
+  '4:main_slot:0:0b264637-7c17-4106-90d3-b16cf2d4242d':
+    parent_uuid: f0f8b441-579a-44da-9966-ddc9d941f020
+    slot: main_slot
+    uuid: 0b264637-7c17-4106-90d3-b16cf2d4242d
+    component_id: sdc.event_horizon.group
+    component_version: 62f65fb6a854b0dd
+    inputs:
+      flex_direction: column
+      flex_gap: sm
+      items_align: start
+      flex_align: start
+    label: 'Group - The contribution sprint'
+  '4:main_slot:0:group_slot:0:ac3e8e3e-5c15-4bb6-b272-ac60078b7b8e':
+    parent_uuid: 0b264637-7c17-4106-90d3-b16cf2d4242d
+    slot: group_slot
+    uuid: ac3e8e3e-5c15-4bb6-b272-ac60078b7b8e
+    component_id: sdc.drupal_india_connect.eyebrow
+    component_version: fc3f1bcf4d23d8a9
+    inputs:
+      text: 'Running alongside'
+      tone: accent
+    label: 'Eyebrow - Running alongside'
+  '4:main_slot:0:group_slot:1:9c8eb474-e368-4252-82ed-d158693691db':
+    parent_uuid: 0b264637-7c17-4106-90d3-b16cf2d4242d
+    slot: group_slot
+    uuid: 9c8eb474-e368-4252-82ed-d158693691db
+    component_id: sdc.event_horizon.heading
+    component_version: 43155e852c0c459f
+    inputs:
+      heading_text: 'The contribution sprint'
+      level: 2
+      text_size: heading-responsive-3xl
+      text_color: default
+      align: left
+    label: 'Heading - The contribution sprint'
+  '4:main_slot:0:group_slot:2:2b776d2c-15c3-4d2e-a2b5-f84d06bcd9f6':
+    parent_uuid: 0b264637-7c17-4106-90d3-b16cf2d4242d
+    slot: group_slot
+    uuid: 2b776d2c-15c3-4d2e-a2b5-f84d06bcd9f6
+    component_id: sdc.event_horizon.text
+    component_version: 16c79c28a4108f9b
+    inputs:
+      text:
+        value: '<p>A full day of contribution to Drupal, with mentors from the core initiatives under way in Drupal today. Maintainers and first-time contributors work side by side, and every issue you work on can earn credit on Drupal.org.</p>'
+        format: canvas_html_block
+      text_size: text-lg
+      text_color: default
+    label: 'Text - Sprint lede'
+  '4:main_slot:1:bab8a202-52ae-412d-ae25-b7f5ef0f3f5d':
+    parent_uuid: f0f8b441-579a-44da-9966-ddc9d941f020
+    slot: main_slot
+    uuid: bab8a202-52ae-412d-ae25-b7f5ef0f3f5d
+    component_id: sdc.drupal_india_connect.photo
+    component_version: 42d654ed7cb0875c
+    inputs:
+      ratio: '3:2'
+      tag_label: 'Every issue counts'
+      tag_text: 'Credit on Drupal.org for the work you do'
+      frame: true
+    label: 'Photo - Contributors at work'
   '5:2ffb0736-0f17-4433-8873-ef8e92ac6fa9':
     uuid: 2ffb0736-0f17-4433-8873-ef8e92ac6fa9
     component_id: sdc.event_horizon.section
@@ -911,5 +938,5 @@ component_tree:
       date_day: '30'
       date_month: 'January 2027'
       date_note: 'Saturday · IIT Bombay, Mumbai'
-      note: 'Included in every ticket that covers the conference.'
+      note: 'Included in every ticket that covers the conference. Photos from a DrupalCon contribution day.'
     label: 'Closing CTA - Come build what Drupal needs next'

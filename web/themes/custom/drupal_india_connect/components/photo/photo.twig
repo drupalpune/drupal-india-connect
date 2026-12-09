@@ -1,0 +1,24 @@
+{#
+  Photo: square-cornered, original colour, with an optional navy tag and an
+  optional offset outline frame. Renders nothing without an image.
+#}
+{% if image.src is not empty %}
+  {% set ratio_key = ratio|default('3:2')|replace({':': '-'}) %}
+  <div class="dac-photo dac-photo--{{ ratio_key }}{{ frame ? ' dac-photo--framed' }}">
+    <figure class="dac-photo__figure"{% if focus %} style="--dac-photo-focus: {{ focus }};"{% endif %}>
+      {% include 'canvas:image' ignore missing with {
+        src: image.src,
+        alt: image.alt,
+        class: 'dac-photo__image',
+        width: image.width,
+        height: image.height,
+      } only %}
+      {% if tag_label is not empty or tag_text is not empty %}
+        <figcaption class="dac-photo__tag">
+          {% if tag_label is not empty %}<span>{{ tag_label }}</span>{% endif %}
+          {% if tag_text is not empty %}<b>{{ tag_text }}</b>{% endif %}
+        </figcaption>
+      {% endif %}
+    </figure>
+  </div>
+{% endif %}

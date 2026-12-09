@@ -19,6 +19,7 @@ dependencies:
     - canvas.component.sdc.drupal_india_connect.panel-member
     - canvas.component.sdc.drupal_india_connect.partners-band
     - canvas.component.sdc.drupal_india_connect.people-card
+    - canvas.component.sdc.drupal_india_connect.photo
     - canvas.component.sdc.drupal_india_connect.place-card
     - canvas.component.sdc.drupal_india_connect.program-day-card
     - canvas.component.sdc.drupal_india_connect.program-days
@@ -56,6 +57,7 @@ items:
   - sdc.drupal_india_connect.panel-member
   - sdc.drupal_india_connect.partners-band
   - sdc.drupal_india_connect.people-card
+  - sdc.drupal_india_connect.photo
   - sdc.drupal_india_connect.place-card
   - sdc.drupal_india_connect.program-day-card
   - sdc.drupal_india_connect.program-days
