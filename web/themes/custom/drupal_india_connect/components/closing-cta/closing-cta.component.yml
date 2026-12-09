@@ -96,3 +96,56 @@ props:
       type: string
       examples:
         - 'Secure checkout on KonfHub'
+    style:
+      title: 'Style'
+      description: 'Optional. "Navy band" is the default. "Open" sets the section on the pale sky band with dark type, a blue primary button and a plain secondary link, and swaps the ticket stub for a large date (Date day, Date month, Date note). Use Open where a page already has navy bands and the close should be quieter.'
+      type: string
+      enum:
+        - navy
+        - open
+      meta:enum:
+        navy: 'Navy band (default)'
+        open: 'Open (light, no panel)'
+      default: navy
+      examples:
+        - navy
+    heading_highlight:
+      title: 'Heading highlight'
+      description: 'Optional words shown after the heading in the accent colour, e.g. "needs next".'
+      type: string
+      examples:
+        - 'needs next'
+    perk_1:
+      title: 'Tick 1'
+      description: 'Optional short line with a tick, under the text. Up to three.'
+      type: string
+      examples:
+        - 'Tool API and AI coding agents'
+    perk_2:
+      title: 'Tick 2'
+      type: string
+    perk_3:
+      title: 'Tick 3'
+      type: string
+    date_day:
+      title: 'Date day'
+      description: 'Optional. A day number set large beside the copy, e.g. "30". Shown instead of the ticket stub.'
+      type: string
+      examples:
+        - '30'
+    date_month:
+      title: 'Date month'
+      type: string
+      examples:
+        - 'January 2027'
+    date_note:
+      title: 'Date note'
+      type: string
+      examples:
+        - 'Saturday · IIT Bombay, Mumbai'
+    note:
+      title: 'Closing note'
+      description: 'Optional small line under a hairline at the bottom, e.g. which tickets include this day.'
+      type: string
+      examples:
+        - 'Included in every ticket that covers the conference.'

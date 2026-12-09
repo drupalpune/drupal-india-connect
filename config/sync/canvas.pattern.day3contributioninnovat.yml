@@ -1,0 +1,915 @@
+uuid: 9c9ba869-40f7-4053-8e30-3626f8444a57
+langcode: en
+status: true
+dependencies:
+  config:
+    - canvas.component.sdc.drupal_india_connect.anchor-nav
+    - canvas.component.sdc.drupal_india_connect.closing-cta
+    - canvas.component.sdc.drupal_india_connect.eyebrow
+    - canvas.component.sdc.drupal_india_connect.fact
+    - canvas.component.sdc.drupal_india_connect.grid
+    - canvas.component.sdc.drupal_india_connect.info-card
+    - canvas.component.sdc.event_horizon.blockquote
+    - canvas.component.sdc.event_horizon.button
+    - canvas.component.sdc.event_horizon.group
+    - canvas.component.sdc.event_horizon.heading
+    - canvas.component.sdc.event_horizon.section
+    - canvas.component.sdc.event_horizon.text
+    - filter.format.canvas_html_block
+  module:
+    - link
+    - options
+    - text
+id: day3contributioninnovat
+label: 'Day 3 page: Contribution & Innovation Day'
+component_tree:
+  '0:9cc71187-9480-4822-854c-7350db5f0876':
+    uuid: 9cc71187-9480-4822-854c-7350db5f0876
+    component_id: sdc.event_horizon.section
+    component_version: 26ebbd8a6b31ad9d
+    inputs:
+      width: 100%
+      columns: 67-33
+      mobile_columns: '1'
+      margin_block_start: '0'
+      margin_block_end: '0'
+      padding_block_start: '64'
+      padding_block_end: '64'
+      background_color: black
+      full_width: true
+      grid_align: start
+      dark_background: true
+      section_header: false
+      section_footer: true
+    label: 'Section - Hero'
+  '0:footer_slot:0:2184e43b-3492-42df-a783-95fc99883042':
+    parent_uuid: 9cc71187-9480-4822-854c-7350db5f0876
+    slot: footer_slot
+    uuid: 2184e43b-3492-42df-a783-95fc99883042
+    component_id: sdc.drupal_india_connect.anchor-nav
+    component_version: de9a5364955c0f38
+    inputs:
+      label: 'On this page'
+      link_1_label: 'The theme'
+      link_1_anchor: theme
+      link_2_label: 'Why come'
+      link_2_anchor: why
+      link_3_label: 'A typical day'
+      link_3_anchor: day
+      link_4_label: 'Contribution sprint'
+      link_4_anchor: sprint
+    label: 'Jump links - On this page'
+  '0:main_slot:0:0b613e03-1381-4284-b4b3-20a9ead484b5':
+    parent_uuid: 9cc71187-9480-4822-854c-7350db5f0876
+    slot: main_slot
+    uuid: 0b613e03-1381-4284-b4b3-20a9ead484b5
+    component_id: sdc.event_horizon.group
+    component_version: 62f65fb6a854b0dd
+    inputs:
+      flex_direction: column
+      flex_gap: lg
+      items_align: start
+      flex_align: start
+    label: 'Group - Hero'
+  '0:main_slot:0:group_slot:0:d6ca0e18-3f97-40b6-8eb5-5cf724482239':
+    parent_uuid: 0b613e03-1381-4284-b4b3-20a9ead484b5
+    slot: group_slot
+    uuid: d6ca0e18-3f97-40b6-8eb5-5cf724482239
+    component_id: sdc.drupal_india_connect.eyebrow
+    component_version: fc3f1bcf4d23d8a9
+    inputs:
+      text: 'Day 3 · Contribution & Innovation Day'
+      tone: on-dark
+    label: 'Eyebrow - Day 3'
+  '0:main_slot:0:group_slot:1:3a18061d-3ba8-48de-9107-218829931660':
+    parent_uuid: 0b613e03-1381-4284-b4b3-20a9ead484b5
+    slot: group_slot
+    uuid: 3a18061d-3ba8-48de-9107-218829931660
+    component_id: sdc.event_horizon.heading
+    component_version: 43155e852c0c459f
+    inputs:
+      heading_text: 'Build what Drupal needs next'
+      level: 1
+      text_size: heading-responsive-5xl
+      text_color: inverted
+      align: left
+    label: 'Heading - Build what Drupal needs next'
+  '0:main_slot:0:group_slot:2:db32705f-a0f9-4c6b-9131-2890d3fff5e9':
+    parent_uuid: 0b613e03-1381-4284-b4b3-20a9ead484b5
+    slot: group_slot
+    uuid: db32705f-a0f9-4c6b-9131-2890d3fff5e9
+    component_id: sdc.event_horizon.text
+    component_version: 16c79c28a4108f9b
+    inputs:
+      text:
+        value: '<p>Build Drupal for the age of AI agents, with core contributors in the room</p>'
+        format: canvas_html_block
+      text_size: text-2xl
+      text_color: inverted
+    label: 'Text - Hero tagline'
+  '0:main_slot:0:group_slot:3:f34de43b-ae09-431a-bbaa-310e777a2f4b':
+    parent_uuid: 0b613e03-1381-4284-b4b3-20a9ead484b5
+    slot: group_slot
+    uuid: f34de43b-ae09-431a-bbaa-310e777a2f4b
+    component_id: sdc.event_horizon.text
+    component_version: 16c79c28a4108f9b
+    inputs:
+      text:
+        value: '<p>Bring your AI coding agent and spend a day building with the newest API in Drupal, with guidance from the people shaping it. Then contribute what you make back. The contribution sprint runs alongside.</p>'
+        format: canvas_html_block
+      text_size: text-lg
+      text_color: inverted
+    label: 'Text - Hero intro'
+  '0:main_slot:0:group_slot:4:3b2ebfd1-6b32-4c9f-86cb-500e8cc97b45':
+    parent_uuid: 0b613e03-1381-4284-b4b3-20a9ead484b5
+    slot: group_slot
+    uuid: 3b2ebfd1-6b32-4c9f-86cb-500e8cc97b45
+    component_id: sdc.event_horizon.group
+    component_version: 62f65fb6a854b0dd
+    inputs:
+      flex_direction: row
+      flex_gap: sm
+      items_align: start
+      flex_align: start
+    label: 'Group - Hero buttons'
+  '0:main_slot:0:group_slot:4:group_slot:0:12e79f0b-4e13-4236-85bc-b98d95ad0cd4':
+    parent_uuid: 3b2ebfd1-6b32-4c9f-86cb-500e8cc97b45
+    slot: group_slot
+    uuid: 12e79f0b-4e13-4236-85bc-b98d95ad0cd4
+    component_id: sdc.event_horizon.button
+    component_version: 12fdc774fae14354
+    inputs:
+      variant: primary
+      label: 'Get tickets'
+      href:
+        uri: 'internal:/ticket-rates-and-details'
+        options: {  }
+      size: medium
+      icon: arrow-right
+      mobile_width: false
+      icon_first: false
+      disabled: false
+    label: 'Button - Get tickets'
+  '0:main_slot:0:group_slot:4:group_slot:1:bb0354f2-1f78-4769-8b44-edac1188cf95':
+    parent_uuid: 3b2ebfd1-6b32-4c9f-86cb-500e8cc97b45
+    slot: group_slot
+    uuid: bb0354f2-1f78-4769-8b44-edac1188cf95
+    component_id: sdc.event_horizon.button
+    component_version: 12fdc774fae14354
+    inputs:
+      variant: secondary-inverted
+      label: 'Why come'
+      href:
+        uri: 'internal:/contribution-innovation-day#why'
+        options: {  }
+      size: medium
+      mobile_width: false
+      icon_first: false
+      disabled: false
+    label: 'Button - Why come'
+  '0:main_slot:0:group_slot:5:640088f8-4b2a-40d3-8fab-515332a15b17':
+    parent_uuid: 0b613e03-1381-4284-b4b3-20a9ead484b5
+    slot: group_slot
+    uuid: 640088f8-4b2a-40d3-8fab-515332a15b17
+    component_id: sdc.event_horizon.text
+    component_version: 16c79c28a4108f9b
+    inputs:
+      text:
+        value: '<p>Included in every ticket that covers the conference.</p>'
+        format: canvas_html_block
+      text_size: text-sm
+      text_color: inverted
+    label: 'Text - Ticket note'
+  '0:main_slot:1:3a54c904-7455-4464-b1b1-a6690cc1c8d2':
+    parent_uuid: 9cc71187-9480-4822-854c-7350db5f0876
+    slot: main_slot
+    uuid: 3a54c904-7455-4464-b1b1-a6690cc1c8d2
+    component_id: sdc.event_horizon.group
+    component_version: 62f65fb6a854b0dd
+    inputs:
+      flex_direction: column
+      flex_gap: sm
+      items_align: start
+      flex_align: start
+    label: 'Group - At a glance'
+  '0:main_slot:1:group_slot:0:9f7c071d-b03b-4dc1-8aaf-1553fc73ebb5':
+    parent_uuid: 3a54c904-7455-4464-b1b1-a6690cc1c8d2
+    slot: group_slot
+    uuid: 9f7c071d-b03b-4dc1-8aaf-1553fc73ebb5
+    component_id: sdc.drupal_india_connect.eyebrow
+    component_version: fc3f1bcf4d23d8a9
+    inputs:
+      text: 'At a glance'
+      tone: on-dark
+    label: 'Eyebrow - At a glance'
+  '0:main_slot:1:group_slot:1:0a34c980-815a-4c9c-83e6-6476ca1e5b2d':
+    parent_uuid: 3a54c904-7455-4464-b1b1-a6690cc1c8d2
+    slot: group_slot
+    uuid: 0a34c980-815a-4c9c-83e6-6476ca1e5b2d
+    component_id: sdc.drupal_india_connect.grid
+    component_version: 4d181c18bb357732
+    inputs:
+      columns: 1
+      gap: '0'
+      variant: panel
+    label: 'Grid - At a glance'
+  '0:main_slot:1:group_slot:1:grid_slot:0:6e83c2c5-04c0-49ae-ac9e-1246c3af819f':
+    parent_uuid: 0a34c980-815a-4c9c-83e6-6476ca1e5b2d
+    slot: grid_slot
+    uuid: 6e83c2c5-04c0-49ae-ac9e-1246c3af819f
+    component_id: sdc.drupal_india_connect.fact
+    component_version: 30371a331605036f
+    inputs:
+      title: Format
+      text: 'Hackathon and contribution sprint'
+      accent: primary
+      layout: inline
+      tone: on-dark
+    label: 'Fact - Format'
+  '0:main_slot:1:group_slot:1:grid_slot:1:0913b53f-cdd3-41c0-959e-ce759885a913':
+    parent_uuid: 0a34c980-815a-4c9c-83e6-6476ca1e5b2d
+    slot: grid_slot
+    uuid: 0913b53f-cdd3-41c0-959e-ce759885a913
+    component_id: sdc.drupal_india_connect.fact
+    component_version: 30371a331605036f
+    inputs:
+      title: When
+      text: 'Saturday 30 January 2027, full day'
+      accent: primary
+      layout: inline
+      tone: on-dark
+    label: 'Fact - When'
+  '0:main_slot:1:group_slot:1:grid_slot:2:39e359c5-0717-4893-92ec-3c5bbfa8f11b':
+    parent_uuid: 0a34c980-815a-4c9c-83e6-6476ca1e5b2d
+    slot: grid_slot
+    uuid: 39e359c5-0717-4893-92ec-3c5bbfa8f11b
+    component_id: sdc.drupal_india_connect.fact
+    component_version: 30371a331605036f
+    inputs:
+      title: Where
+      text: 'IIT Bombay, Mumbai'
+      accent: primary
+      layout: inline
+      tone: on-dark
+    label: 'Fact - Where'
+  '0:main_slot:1:group_slot:1:grid_slot:3:188082b2-9d3c-499f-af84-20a02798c721':
+    parent_uuid: 0a34c980-815a-4c9c-83e6-6476ca1e5b2d
+    slot: grid_slot
+    uuid: 188082b2-9d3c-499f-af84-20a02798c721
+    component_id: sdc.drupal_india_connect.fact
+    component_version: 30371a331605036f
+    inputs:
+      title: 'Built with'
+      text: 'Drupal’s Tool API and AI coding agents'
+      accent: primary
+      layout: inline
+      tone: on-dark
+    label: 'Fact - Built with'
+  '0:main_slot:1:group_slot:1:grid_slot:4:c380fdbf-d0b3-47ac-a23e-d13bcb17959c':
+    parent_uuid: 0a34c980-815a-4c9c-83e6-6476ca1e5b2d
+    slot: grid_slot
+    uuid: c380fdbf-d0b3-47ac-a23e-d13bcb17959c
+    component_id: sdc.drupal_india_connect.fact
+    component_version: 30371a331605036f
+    inputs:
+      title: Guidance
+      text: 'Drupal core and Rosetta contributors, on site'
+      accent: primary
+      layout: inline
+      tone: on-dark
+    label: 'Fact - Guidance'
+  '0:main_slot:1:group_slot:1:grid_slot:5:d62d1420-5d92-46b1-acfd-b37db1614c4f':
+    parent_uuid: 0a34c980-815a-4c9c-83e6-6476ca1e5b2d
+    slot: grid_slot
+    uuid: d62d1420-5d92-46b1-acfd-b37db1614c4f
+    component_id: sdc.drupal_india_connect.fact
+    component_version: 30371a331605036f
+    inputs:
+      title: Teams
+      text: '1 to 4 people, or find a team on the day'
+      accent: primary
+      layout: inline
+      tone: on-dark
+    label: 'Fact - Teams'
+  '1:24bebb64-69e6-49ce-b36a-9cdec1dab2e7':
+    uuid: 24bebb64-69e6-49ce-b36a-9cdec1dab2e7
+    component_id: sdc.event_horizon.section
+    component_version: 26ebbd8a6b31ad9d
+    inputs:
+      width: 100%
+      columns: 50-50
+      mobile_columns: '1'
+      margin_block_start: '0'
+      margin_block_end: '0'
+      padding_block_start: '64'
+      padding_block_end: '64'
+      full_width: true
+      grid_align: center
+      dark_background: false
+      section_header: false
+      section_footer: false
+    label: 'Section - The theme'
+  '1:main_slot:0:6c727a43-6171-4591-8116-1863296633e0':
+    parent_uuid: 24bebb64-69e6-49ce-b36a-9cdec1dab2e7
+    slot: main_slot
+    uuid: 6c727a43-6171-4591-8116-1863296633e0
+    component_id: sdc.event_horizon.group
+    component_version: 62f65fb6a854b0dd
+    inputs:
+      flex_direction: column
+      flex_gap: md
+      items_align: start
+      flex_align: start
+    label: 'Group - The theme'
+  '1:main_slot:0:group_slot:0:bf357cd5-03ff-4499-842b-38f1229d5b29':
+    parent_uuid: 6c727a43-6171-4591-8116-1863296633e0
+    slot: group_slot
+    uuid: bf357cd5-03ff-4499-842b-38f1229d5b29
+    component_id: sdc.drupal_india_connect.eyebrow
+    component_version: fc3f1bcf4d23d8a9
+    inputs:
+      text: 'The theme'
+      tone: accent
+    label: 'Eyebrow - The theme'
+  '1:main_slot:0:group_slot:1:4e2ed8f7-11e2-4469-bd71-ab47f0fcb2e1':
+    parent_uuid: 6c727a43-6171-4591-8116-1863296633e0
+    slot: group_slot
+    uuid: 4e2ed8f7-11e2-4469-bd71-ab47f0fcb2e1
+    component_id: sdc.event_horizon.heading
+    component_version: 43155e852c0c459f
+    inputs:
+      heading_text: 'Real problems, solved as Drupal tools'
+      level: 2
+      text_size: heading-responsive-3xl
+      text_color: default
+      align: left
+    label: 'Heading - Real problems, solved as Drupal tools'
+  '1:main_slot:0:group_slot:2:418f2419-1bd6-4623-b39f-12df71ff5de2':
+    parent_uuid: 6c727a43-6171-4591-8116-1863296633e0
+    slot: group_slot
+    uuid: 418f2419-1bd6-4623-b39f-12df71ff5de2
+    component_id: sdc.event_horizon.text
+    component_version: 16c79c28a4108f9b
+    inputs:
+      text:
+        value: '<p>Teams take a problem organisations using Drupal face today, and build the answer as tools that people and AI agents can both use.</p>'
+        format: canvas_html_block
+      text_size: text-lg
+      text_color: default
+    label: 'Text - Theme lede'
+  '1:main_slot:0:group_slot:3:b196ea08-0ad8-4b7b-968a-352a44e5e840':
+    parent_uuid: 6c727a43-6171-4591-8116-1863296633e0
+    slot: group_slot
+    uuid: b196ea08-0ad8-4b7b-968a-352a44e5e840
+    component_id: sdc.event_horizon.text
+    component_version: 16c79c28a4108f9b
+    inputs:
+      text:
+        value: '<p>Every entry is built with the Tool API and AI coding agents, and works both from an agent and inside Drupal. Not a chatbot demo: something useful, tested and explained, that keeps working after the day.</p>'
+        format: canvas_html_block
+      text_size: normal
+      text_color: default
+    label: 'Text - Theme body'
+  '1:main_slot:0:group_slot:4:c117776a-b90c-474c-9374-3e3cff6a21cb':
+    parent_uuid: 6c727a43-6171-4591-8116-1863296633e0
+    slot: group_slot
+    uuid: c117776a-b90c-474c-9374-3e3cff6a21cb
+    component_id: sdc.event_horizon.text
+    component_version: 16c79c28a4108f9b
+    inputs:
+      text:
+        value: '<p><strong>What you’ll work with:</strong> Tool API · AI coding agents · MCP · Drupal AI · AI agents · ECA · FlowDrop · Drush · Drupal 11 · DDEV · Drupal Forge</p>'
+        format: canvas_html_block
+      text_size: normal
+      text_color: default
+    label: 'Text - What you will work with'
+  '1:main_slot:1:8ab8c934-5761-4f10-9d0b-2a881258a5e6':
+    parent_uuid: 24bebb64-69e6-49ce-b36a-9cdec1dab2e7
+    slot: main_slot
+    uuid: 8ab8c934-5761-4f10-9d0b-2a881258a5e6
+    component_id: sdc.drupal_india_connect.info-card
+    component_version: c5921c9a9525f873
+    inputs:
+      pill: 'The question for the day'
+      title: 'What can we build today that people and AI agents can both use with Drupal tomorrow?'
+      accent: secondary
+      style: quote
+    label: 'Info card - Question for the day'
+  '2:bc220eb9-6f44-456a-b425-02611735295d':
+    uuid: bc220eb9-6f44-456a-b425-02611735295d
+    component_id: sdc.event_horizon.section
+    component_version: 26ebbd8a6b31ad9d
+    inputs:
+      width: 100%
+      columns: 33-67
+      mobile_columns: '1'
+      margin_block_start: '0'
+      margin_block_end: '0'
+      padding_block_start: '64'
+      padding_block_end: '64'
+      background_color: accent
+      full_width: true
+      grid_align: start
+      dark_background: false
+      section_header: false
+      section_footer: false
+    label: 'Section - Why come'
+  '2:main_slot:0:f00109d9-ced5-40b0-91ef-5f22c9b47ad7':
+    parent_uuid: bc220eb9-6f44-456a-b425-02611735295d
+    slot: main_slot
+    uuid: f00109d9-ced5-40b0-91ef-5f22c9b47ad7
+    component_id: sdc.event_horizon.group
+    component_version: 62f65fb6a854b0dd
+    inputs:
+      flex_direction: column
+      flex_gap: sm
+      items_align: start
+      flex_align: start
+    label: 'Group - Why come'
+  '2:main_slot:0:group_slot:0:90d24709-8c15-4bbb-8f3a-486c4e278361':
+    parent_uuid: f00109d9-ced5-40b0-91ef-5f22c9b47ad7
+    slot: group_slot
+    uuid: 90d24709-8c15-4bbb-8f3a-486c4e278361
+    component_id: sdc.drupal_india_connect.eyebrow
+    component_version: fc3f1bcf4d23d8a9
+    inputs:
+      text: 'Why come'
+      tone: accent
+    label: 'Eyebrow - Why come'
+  '2:main_slot:0:group_slot:1:a283485e-66ca-4511-8514-44d3a9762ef6':
+    parent_uuid: f00109d9-ced5-40b0-91ef-5f22c9b47ad7
+    slot: group_slot
+    uuid: a283485e-66ca-4511-8514-44d3a9762ef6
+    component_id: sdc.event_horizon.heading
+    component_version: 43155e852c0c459f
+    inputs:
+      heading_text: 'Get ahead on the API Drupal is moving to'
+      level: 2
+      text_size: heading-responsive-3xl
+      text_color: default
+      align: left
+    label: 'Heading - Get ahead on the API Drupal is moving to'
+  '2:main_slot:0:group_slot:2:3b2b6ab7-807a-47d6-95b8-f81c1c554bad':
+    parent_uuid: f00109d9-ced5-40b0-91ef-5f22c9b47ad7
+    slot: group_slot
+    uuid: 3b2b6ab7-807a-47d6-95b8-f81c1c554bad
+    component_id: sdc.event_horizon.text
+    component_version: 16c79c28a4108f9b
+    inputs:
+      text:
+        value: '<p>The Tool API lets Drupal describe what it can do once, so AI agents, automations and Drupal itself can all use it. It’s at the centre of Rosetta, the community effort Dries Buytaert proposed at DrupalCon Rotterdam, and it’s where core contributors are focused.</p>'
+        format: canvas_html_block
+      text_size: text-lg
+      text_color: default
+    label: 'Text - Why come lede'
+  '2:main_slot:0:group_slot:3:b0b6d8c7-c070-4304-a2b6-cccfb36682d3':
+    parent_uuid: f00109d9-ced5-40b0-91ef-5f22c9b47ad7
+    slot: group_slot
+    uuid: b0b6d8c7-c070-4304-a2b6-cccfb36682d3
+    component_id: sdc.event_horizon.blockquote
+    component_version: 508919e5073ff696
+    inputs:
+      text: 'A module maintainer exposes an operation once, and several kinds of software can use it.'
+      cite_name: 'Dries Buytaert'
+      cite_text: 'Drupal project founder, October 2026'
+    label: 'Blockquote - Dries Buytaert'
+  '2:main_slot:0:group_slot:4:220d4298-7d31-4c91-8033-64f3fcac7b86':
+    parent_uuid: f00109d9-ced5-40b0-91ef-5f22c9b47ad7
+    slot: group_slot
+    uuid: 220d4298-7d31-4c91-8033-64f3fcac7b86
+    component_id: sdc.event_horizon.button
+    component_version: 12fdc774fae14354
+    inputs:
+      variant: primary
+      label: 'Get tickets'
+      href:
+        uri: 'internal:/ticket-rates-and-details'
+        options: {  }
+      size: medium
+      icon: arrow-right
+      mobile_width: false
+      icon_first: false
+      disabled: false
+    label: 'Button - Get tickets (why come)'
+  '2:main_slot:0:group_slot:5:9cc40c1c-c525-4b80-bbc9-0d6ed3e7609c':
+    parent_uuid: f00109d9-ced5-40b0-91ef-5f22c9b47ad7
+    slot: group_slot
+    uuid: 9cc40c1c-c525-4b80-bbc9-0d6ed3e7609c
+    component_id: sdc.event_horizon.text
+    component_version: 16c79c28a4108f9b
+    inputs:
+      text:
+        value: '<p>Day 3 comes with every ticket that covers the conference. <a href="/ticket-rates-and-details">Compare tickets</a></p>'
+        format: canvas_html_block
+      text_size: text-sm
+      text_color: default
+    label: 'Text - Compare tickets'
+  '2:main_slot:1:f311f9f4-9392-48f8-8fc4-c67401f001a7':
+    parent_uuid: bc220eb9-6f44-456a-b425-02611735295d
+    slot: main_slot
+    uuid: f311f9f4-9392-48f8-8fc4-c67401f001a7
+    component_id: sdc.drupal_india_connect.grid
+    component_version: 4d181c18bb357732
+    inputs:
+      columns: 1
+      gap: '0'
+      variant: list
+    label: 'Grid - Reasons to come'
+  '2:main_slot:1:grid_slot:0:d56d9c78-dc54-4708-bca5-99c0d3c3669d':
+    parent_uuid: f311f9f4-9392-48f8-8fc4-c67401f001a7
+    slot: grid_slot
+    uuid: d56d9c78-dc54-4708-bca5-99c0d3c3669d
+    component_id: sdc.drupal_india_connect.info-card
+    component_version: c5921c9a9525f873
+    inputs:
+      marker: '01'
+      pill: 'Early access'
+      title: 'Learn the newest Drupal API, early'
+      body:
+        value: '<p>The Tool API is still in beta. You’re early, and your feedback shapes what it becomes.</p>'
+        format: canvas_html_block
+      accent: primary
+    label: 'Info card - Learn the newest Drupal API, early'
+  '2:main_slot:1:grid_slot:1:ece2a146-18b3-4bf6-91df-a26ae0ef735f':
+    parent_uuid: f311f9f4-9392-48f8-8fc4-c67401f001a7
+    slot: grid_slot
+    uuid: ece2a146-18b3-4bf6-91df-a26ae0ef735f
+    component_id: sdc.drupal_india_connect.info-card
+    component_version: c5921c9a9525f873
+    inputs:
+      marker: '02'
+      pill: Guidance
+      title: 'Get guidance from Drupal core contributors'
+      body:
+        value: '<p>Core and Rosetta contributors are on site all day to help you get unstuck and check your approach.</p>'
+        format: canvas_html_block
+      accent: primary
+    label: 'Info card - Get guidance from Drupal core contributors'
+  '2:main_slot:1:grid_slot:2:5f1d1128-ccc5-4cb5-8bd4-58c415ee09e8':
+    parent_uuid: f311f9f4-9392-48f8-8fc4-c67401f001a7
+    slot: grid_slot
+    uuid: 5f1d1128-ccc5-4cb5-8bd4-58c415ee09e8
+    component_id: sdc.drupal_india_connect.info-card
+    component_version: c5921c9a9525f873
+    inputs:
+      marker: '03'
+      pill: Contribution
+      title: 'Earn credit that counts'
+      body:
+        value: '<p>What you build can become a merge request or an issue on Drupal.org, with credit on your profile.</p>'
+        format: canvas_html_block
+      accent: primary
+    label: 'Info card - Earn credit that counts'
+  '2:main_slot:1:grid_slot:3:209e235d-6374-4543-9de0-1c660068a453':
+    parent_uuid: f311f9f4-9392-48f8-8fc4-c67401f001a7
+    slot: grid_slot
+    uuid: 209e235d-6374-4543-9de0-1c660068a453
+    component_id: sdc.drupal_india_connect.info-card
+    component_version: c5921c9a9525f873
+    inputs:
+      marker: '04'
+      pill: AI-first
+      title: 'Build with your AI coding agent'
+      body:
+        value: '<p>Use Claude Code or the agent you prefer to build, then call what you made from it through Drupal’s MCP server.</p>'
+        format: canvas_html_block
+      accent: primary
+    label: 'Info card - Build with your AI coding agent'
+  '2:main_slot:1:grid_slot:4:40402857-7fd4-47e8-92fd-c8f0abbd9e70':
+    parent_uuid: f311f9f4-9392-48f8-8fc4-c67401f001a7
+    slot: grid_slot
+    uuid: 40402857-7fd4-47e8-92fd-c8f0abbd9e70
+    component_id: sdc.drupal_india_connect.info-card
+    component_version: c5921c9a9525f873
+    inputs:
+      marker: '05'
+      pill: 'No setup'
+      title: 'Skip the setup'
+      body:
+        value: '<p>A ready-made starter site, so you’re building from the first hour.</p>'
+        format: canvas_html_block
+      accent: secondary
+    label: 'Info card - Skip the setup'
+  '3:5915f07a-f1b5-4e5b-b836-ac4142ed3062':
+    uuid: 5915f07a-f1b5-4e5b-b836-ac4142ed3062
+    component_id: sdc.event_horizon.section
+    component_version: 26ebbd8a6b31ad9d
+    inputs:
+      width: 100%
+      columns: '100'
+      mobile_columns: '1'
+      margin_block_start: '0'
+      margin_block_end: '0'
+      padding_block_start: '64'
+      padding_block_end: '64'
+      background_color: black
+      full_width: true
+      grid_align: start
+      dark_background: true
+      section_header: false
+      section_footer: true
+    label: 'Section - A typical day'
+  '3:footer_slot:0:8e408bbc-c2c6-4bcc-88c6-0008a844291d':
+    parent_uuid: 5915f07a-f1b5-4e5b-b836-ac4142ed3062
+    slot: footer_slot
+    uuid: 8e408bbc-c2c6-4bcc-88c6-0008a844291d
+    component_id: sdc.drupal_india_connect.grid
+    component_version: 4d181c18bb357732
+    inputs:
+      columns: 6
+      gap: '24'
+      variant: steps
+    label: 'Grid - Steps of the day'
+  '3:footer_slot:0:grid_slot:0:e1045e63-2753-4c23-a8fd-29a7ef2b813d':
+    parent_uuid: 8e408bbc-c2c6-4bcc-88c6-0008a844291d
+    slot: grid_slot
+    uuid: e1045e63-2753-4c23-a8fd-29a7ef2b813d
+    component_id: sdc.drupal_india_connect.info-card
+    component_version: c5921c9a9525f873
+    inputs:
+      marker: '01'
+      title: Arrive
+      body:
+        value: '<p>Check in at IIT Bombay. Your starter site is already set up.</p>'
+        format: canvas_html_block
+      accent: primary
+    label: 'Info card - Step Arrive'
+  '3:footer_slot:0:grid_slot:1:f5435f32-077f-4da3-aeef-dcb02dd3ce4a':
+    parent_uuid: 8e408bbc-c2c6-4bcc-88c6-0008a844291d
+    slot: grid_slot
+    uuid: f5435f32-077f-4da3-aeef-dcb02dd3ce4a
+    component_id: sdc.drupal_india_connect.info-card
+    component_version: c5921c9a9525f873
+    inputs:
+      marker: '02'
+      title: Introduction
+      body:
+        value: '<p>Short talks on the Tool API and Rosetta, and a tool built live.</p>'
+        format: canvas_html_block
+      accent: primary
+    label: 'Info card - Step Introduction'
+  '3:footer_slot:0:grid_slot:2:5ce9e658-1b7b-4ab8-9dab-e4c967fbfdec':
+    parent_uuid: 8e408bbc-c2c6-4bcc-88c6-0008a844291d
+    slot: grid_slot
+    uuid: 5ce9e658-1b7b-4ab8-9dab-e4c967fbfdec
+    component_id: sdc.drupal_india_connect.info-card
+    component_version: c5921c9a9525f873
+    inputs:
+      marker: '03'
+      title: 'Form a team'
+      body:
+        value: '<p>1 to 4 people. Bring one, or find one in the room.</p>'
+        format: canvas_html_block
+      accent: primary
+    label: 'Info card - Step Form a team'
+  '3:footer_slot:0:grid_slot:3:bce3b9aa-fdee-4230-9ed1-266a5eed2ee7':
+    parent_uuid: 8e408bbc-c2c6-4bcc-88c6-0008a844291d
+    slot: grid_slot
+    uuid: bce3b9aa-fdee-4230-9ed1-266a5eed2ee7
+    component_id: sdc.drupal_india_connect.info-card
+    component_version: c5921c9a9525f873
+    inputs:
+      marker: '04'
+      title: 'Pick a challenge'
+      body:
+        value: '<p>Choose a problem and agree the scope with a mentor.</p>'
+        format: canvas_html_block
+      accent: primary
+    label: 'Info card - Step Pick a challenge'
+  '3:footer_slot:0:grid_slot:4:2d8007b3-6a1b-4490-92c7-cd18734de00c':
+    parent_uuid: 8e408bbc-c2c6-4bcc-88c6-0008a844291d
+    slot: grid_slot
+    uuid: 2d8007b3-6a1b-4490-92c7-cd18734de00c
+    component_id: sdc.drupal_india_connect.info-card
+    component_version: c5921c9a9525f873
+    inputs:
+      marker: '05'
+      title: 'Start building'
+      body:
+        value: '<p>With your AI coding agent, and mentors on hand.</p>'
+        format: canvas_html_block
+      accent: primary
+    label: 'Info card - Step Start building'
+  '3:footer_slot:0:grid_slot:5:6603c413-6745-4dce-90de-aeff315e6902':
+    parent_uuid: 8e408bbc-c2c6-4bcc-88c6-0008a844291d
+    slot: grid_slot
+    uuid: 6603c413-6745-4dce-90de-aeff315e6902
+    component_id: sdc.drupal_india_connect.info-card
+    component_version: c5921c9a9525f873
+    inputs:
+      marker: '06'
+      title: 'Show your output'
+      body:
+        value: '<p>Demo it from a coding agent, in FlowDrop and inside Drupal.</p>'
+        format: canvas_html_block
+      accent: secondary
+    label: 'Info card - Step Show your output'
+  '3:footer_slot:1:75e507af-6998-4914-829e-9dbabee8453b':
+    parent_uuid: 5915f07a-f1b5-4e5b-b836-ac4142ed3062
+    slot: footer_slot
+    uuid: 75e507af-6998-4914-829e-9dbabee8453b
+    component_id: sdc.event_horizon.text
+    component_version: 16c79c28a4108f9b
+    inputs:
+      text:
+        value: '<p><strong>Every team leaves with open code, a contribution back to Drupal, and a next home for the work.</strong></p>'
+        format: canvas_html_block
+      text_size: text-lg
+      text_color: inverted
+    label: 'Text - Day conclusion'
+  '3:main_slot:0:4cce7314-db18-495f-8e3d-069289c3e312':
+    parent_uuid: 5915f07a-f1b5-4e5b-b836-ac4142ed3062
+    slot: main_slot
+    uuid: 4cce7314-db18-495f-8e3d-069289c3e312
+    component_id: sdc.event_horizon.group
+    component_version: 62f65fb6a854b0dd
+    inputs:
+      flex_direction: column
+      flex_gap: md
+      items_align: start
+      flex_align: start
+    label: 'Group - A typical day'
+  '3:main_slot:0:group_slot:0:de8a2b5e-6dca-45a6-8fe3-ca90d3034bdf':
+    parent_uuid: 4cce7314-db18-495f-8e3d-069289c3e312
+    slot: group_slot
+    uuid: de8a2b5e-6dca-45a6-8fe3-ca90d3034bdf
+    component_id: sdc.drupal_india_connect.eyebrow
+    component_version: fc3f1bcf4d23d8a9
+    inputs:
+      text: 'A typical day'
+      tone: on-dark
+    label: 'Eyebrow - A typical day'
+  '3:main_slot:0:group_slot:1:4f941138-2118-4f05-a711-06003463c1b9':
+    parent_uuid: 4cce7314-db18-495f-8e3d-069289c3e312
+    slot: group_slot
+    uuid: 4f941138-2118-4f05-a711-06003463c1b9
+    component_id: sdc.event_horizon.heading
+    component_version: 43155e852c0c459f
+    inputs:
+      heading_text: 'From kickoff to demo in one day'
+      level: 2
+      text_size: heading-responsive-3xl
+      text_color: inverted
+      align: left
+    label: 'Heading - From kickoff to demo in one day'
+  '4:f0f8b441-579a-44da-9966-ddc9d941f020':
+    uuid: f0f8b441-579a-44da-9966-ddc9d941f020
+    component_id: sdc.event_horizon.section
+    component_version: 26ebbd8a6b31ad9d
+    inputs:
+      width: 100%
+      columns: '100'
+      mobile_columns: '1'
+      margin_block_start: '0'
+      margin_block_end: '0'
+      padding_block_start: '64'
+      padding_block_end: '64'
+      full_width: true
+      dark_background: false
+      section_header: true
+      section_footer: false
+    label: 'Section - The contribution sprint'
+  '4:header_slot:0:0b264637-7c17-4106-90d3-b16cf2d4242d':
+    parent_uuid: f0f8b441-579a-44da-9966-ddc9d941f020
+    slot: header_slot
+    uuid: 0b264637-7c17-4106-90d3-b16cf2d4242d
+    component_id: sdc.event_horizon.group
+    component_version: 62f65fb6a854b0dd
+    inputs:
+      flex_direction: column
+      flex_gap: sm
+      items_align: start
+      flex_align: start
+    label: 'Group - The contribution sprint'
+  '4:header_slot:0:group_slot:0:ac3e8e3e-5c15-4bb6-b272-ac60078b7b8e':
+    parent_uuid: 0b264637-7c17-4106-90d3-b16cf2d4242d
+    slot: group_slot
+    uuid: ac3e8e3e-5c15-4bb6-b272-ac60078b7b8e
+    component_id: sdc.drupal_india_connect.eyebrow
+    component_version: fc3f1bcf4d23d8a9
+    inputs:
+      text: 'Running alongside'
+      tone: accent
+    label: 'Eyebrow - Running alongside'
+  '4:header_slot:0:group_slot:1:9c8eb474-e368-4252-82ed-d158693691db':
+    parent_uuid: 0b264637-7c17-4106-90d3-b16cf2d4242d
+    slot: group_slot
+    uuid: 9c8eb474-e368-4252-82ed-d158693691db
+    component_id: sdc.event_horizon.heading
+    component_version: 43155e852c0c459f
+    inputs:
+      heading_text: 'The contribution sprint'
+      level: 2
+      text_size: heading-responsive-3xl
+      text_color: default
+      align: left
+    label: 'Heading - The contribution sprint'
+  '4:header_slot:0:group_slot:2:2b776d2c-15c3-4d2e-a2b5-f84d06bcd9f6':
+    parent_uuid: 0b264637-7c17-4106-90d3-b16cf2d4242d
+    slot: group_slot
+    uuid: 2b776d2c-15c3-4d2e-a2b5-f84d06bcd9f6
+    component_id: sdc.event_horizon.text
+    component_version: 16c79c28a4108f9b
+    inputs:
+      text:
+        value: '<p>A full day of contribution to Drupal, with mentors from the core initiatives under way in Drupal today. Maintainers and first-time contributors work side by side, and every issue you work on can earn credit on Drupal.org.</p>'
+        format: canvas_html_block
+      text_size: text-lg
+      text_color: default
+    label: 'Text - Sprint lede'
+  '4:main_slot:0:7a7bba4b-4cab-4178-84e6-05b309181f91':
+    parent_uuid: f0f8b441-579a-44da-9966-ddc9d941f020
+    slot: main_slot
+    uuid: 7a7bba4b-4cab-4178-84e6-05b309181f91
+    component_id: sdc.drupal_india_connect.grid
+    component_version: 4d181c18bb357732
+    inputs:
+      columns: 3
+      gap: '0'
+      variant: joined-plus
+    label: 'Grid - Sprint tracks'
+  '4:main_slot:0:grid_slot:0:382562e0-8bb1-4ea9-8c65-3e3fbba20ad3':
+    parent_uuid: 7a7bba4b-4cab-4178-84e6-05b309181f91
+    slot: grid_slot
+    uuid: 382562e0-8bb1-4ea9-8c65-3e3fbba20ad3
+    component_id: sdc.drupal_india_connect.info-card
+    component_version: c5921c9a9525f873
+    inputs:
+      marker: '01'
+      pill: Learn
+      title: 'First-time contributor workshop'
+      body:
+        value: '<p>Set up your Drupal.org account and tools, and learn how the issue queue works.</p>'
+        format: canvas_html_block
+      accent: primary
+    label: 'Info card - First-time contributor workshop'
+  '4:main_slot:0:grid_slot:1:2498d915-06f8-47b3-b480-4b166116add2':
+    parent_uuid: 7a7bba4b-4cab-4178-84e6-05b309181f91
+    slot: grid_slot
+    uuid: 2498d915-06f8-47b3-b480-4b166116add2
+    component_id: sdc.drupal_india_connect.info-card
+    component_version: c5921c9a9525f873
+    inputs:
+      marker: '02'
+      pill: Contribute
+      title: 'Mentored contribution'
+      body:
+        value: '<p>Work on a real issue with a mentor beside you. Code, testing, documentation and accessibility reviews all count.</p>'
+        format: canvas_html_block
+      accent: primary
+    label: 'Info card - Mentored contribution'
+  '4:main_slot:0:grid_slot:2:9cb1b43e-2d20-4cc4-8cc8-e85f5807753b':
+    parent_uuid: 7a7bba4b-4cab-4178-84e6-05b309181f91
+    slot: grid_slot
+    uuid: 9cb1b43e-2d20-4cc4-8cc8-e85f5807753b
+    component_id: sdc.drupal_india_connect.info-card
+    component_version: c5921c9a9525f873
+    inputs:
+      marker: '03'
+      pill: Sprint
+      title: 'Core and contributed projects'
+      body:
+        value: '<p>Bring your own issues, move stuck ones forward with maintainers in the room, or help mentor.</p>'
+        format: canvas_html_block
+      accent: secondary
+    label: 'Info card - Core and contributed projects'
+  '5:2ffb0736-0f17-4433-8873-ef8e92ac6fa9':
+    uuid: 2ffb0736-0f17-4433-8873-ef8e92ac6fa9
+    component_id: sdc.event_horizon.section
+    component_version: 26ebbd8a6b31ad9d
+    inputs:
+      width: 100%
+      columns: '100'
+      mobile_columns: '1'
+      margin_block_start: '0'
+      margin_block_end: '0'
+      padding_block_start: '0'
+      padding_block_end: '0'
+      full_width: true
+      dark_background: false
+      section_header: false
+      section_footer: false
+    label: 'Section - Closing'
+  '5:main_slot:0:db95ecc7-08b1-4e9d-a33c-8b7f5cf38d6b':
+    parent_uuid: 2ffb0736-0f17-4433-8873-ef8e92ac6fa9
+    slot: main_slot
+    uuid: db95ecc7-08b1-4e9d-a33c-8b7f5cf38d6b
+    component_id: sdc.drupal_india_connect.closing-cta
+    component_version: d90b2df00ea47b7a
+    inputs:
+      eyebrow: 'Day 3 · Contribution & Innovation Day'
+      heading: 'Come build what Drupal'
+      primary_label: 'Get tickets'
+      primary_url: /ticket-rates-and-details
+      secondary_label: 'See the full programme'
+      secondary_url: /program
+      style: open
+      heading_highlight: 'needs next'
+      perk_1: 'Tool API and AI coding agents'
+      perk_2: 'Core contributors on site'
+      perk_3: 'Contribution sprint alongside'
+      date_day: '30'
+      date_month: 'January 2027'
+      date_note: 'Saturday · IIT Bombay, Mumbai'
+      note: 'Included in every ticket that covers the conference.'
+    label: 'Closing CTA - Come build what Drupal needs next'
