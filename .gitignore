@@ -19,6 +19,7 @@
 /.claude/*
 !/.claude/skills/
 !/.claude/settings.json
+!/.claude/hooks/
 
 # Editors / OS.
 .DS_Store

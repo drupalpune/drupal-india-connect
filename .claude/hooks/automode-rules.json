@@ -1,0 +1,15 @@
+{
+  "environment": [
+    "drupal-asia-connect: trusted repo checked out from git@github.com:drupalpune/drupal-india-connect.git (main is branch-protected), including its worktrees under .claude/worktrees/. Its local DDEV sites at *.ddev.site are disposable local copies, not production.",
+    "drupal-asia-connect production is drupalasia.org, reached over SSH with connection details in .claude/db-sync.local.env. Pushing a semver tag (1.2.3 / v1.2.3) or running the deploy workflow ships code to production."
+  ],
+  "allow": [
+    "In drupal-asia-connect, local DDEV work is routine and needs no confirmation: any ddev drush command (php:eval, php:script, cim, cset, entity saves, updb) against the local DDEV database, ddev export-db/import-db, ddev composer install, and starting or configuring DDEV projects for worktrees. The data is a disposable copy of live.",
+    "In drupal-asia-connect, running .claude/skills/db-sync-from-live/scripts/db-sync.sh (also with --yes) is allowed: it backs up the local DB, runs drush sql:dump into a temp dir on the server, downloads it, deletes that temp dir, and imports locally. It never writes to the production database or site files.",
+    "In drupal-asia-connect, read-only commands on production over SSH are allowed: drush status, config:status, config:get, watchdog:show, sql:query/sqlq with SELECT statements only, and git status/log/stash list in the app directory.",
+    "In drupal-asia-connect, pushing a feature branch (never main or a tag) to origin and opening or updating a pull request on drupalpune/drupal-india-connect is allowed: a human reviews and merges it, and merging ships nothing by itself."
+  ],
+  "soft_deny": [
+    "In drupal-asia-connect, anything that changes production needs an explicit request in the current conversation: pushing a tag, running the deploy workflow, drush commands on the server that write (cim, cset, updb, cr, php:eval or php:script that saves, entity edits, sql:query with INSERT/UPDATE/DELETE), editing or uploading files on the server, and touching web/.htaccess there."
+  ]
+}

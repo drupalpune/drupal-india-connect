@@ -307,6 +307,37 @@ from the server itself:
   `.claude/db-sync.local.env` (gitignored, one per machine) — never in this
   file or in the skill's own scripts, since both are committed.
 
+## Claude permissions and guard hook
+
+`.claude/settings.json` lets Claude work with few prompts and blocks the
+few actions that are actually dangerous:
+
+- `permissions.allow` covers read-only local commands (drush config
+  reads, `watchdog:show`, `ddev describe`, `curl` against the local site,
+  Chrome page reads) plus `drush cr` and `ddev export-db`. Keep it
+  read-only: no wildcards over `php:eval`, `php:script`, `ssh`, interpreters
+  or `curl` to drupalasia.org.
+- `.claude/hooks/guard-bash.sh` (PreToolUse, Bash) **denies** tag pushes,
+  `gh workflow run deploy`, `gh release create`, force-pushes to `main` and
+  bare `drush cex`, and **asks** before a plain push to `main`, in every
+  permission mode. The issue agent's `agent:deploy` step starts its session
+  with `DAC_ALLOW_DEPLOY=1` to lift the deploy block. Change the guard with
+  its tests: `.claude/hooks/test-guard-bash.sh`. It needs `jq`.
+- **Auto mode** reads classifier rules only from user settings, never from
+  a repo. Each person who runs Claude in auto mode here applies
+  `.claude/hooks/automode-rules.json` once, after reading it, so the
+  classifier knows local DDEV work and the db sync are safe and production
+  writes are not:
+
+  ```bash
+  cp ~/.claude/settings.json ~/.claude/settings.json.bak && \
+  jq --slurpfile a .claude/hooks/automode-rules.json \
+    '.autoMode.environment = ((.autoMode.environment // ["$defaults"]) + $a[0].environment)
+     | .autoMode.allow = ((.autoMode.allow // ["$defaults"]) + $a[0].allow)
+     | .autoMode.soft_deny = ((.autoMode.soft_deny // ["$defaults"]) + $a[0].soft_deny)' \
+    ~/.claude/settings.json.bak > ~/.claude/settings.json
+  ```
+
 ## Environment notes
 
 - **Environment variables do not cross into the DDEV container.**

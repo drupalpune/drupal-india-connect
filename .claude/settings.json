@@ -1,5 +1,30 @@
 {
   "permissions": {
+    "allow": [
+      "Bash(ddev drush cr)",
+      "Bash(ddev export-db *)",
+      "Bash(ddev drush config:status)",
+      "Bash(ddev drush config:status *)",
+      "Bash(ddev drush cst)",
+      "Bash(ddev drush cget *)",
+      "Bash(ddev drush config:get *)",
+      "Bash(ddev drush watchdog:show *)",
+      "Bash(ddev drush status)",
+      "Bash(ddev drush pm:list *)",
+      "Bash(ddev describe)",
+      "Bash(ddev list)",
+      "Bash(ddev composer outdated *)",
+      "Bash(ddev composer validate)",
+      "Bash(curl -sk https://drupal-india-connect.ddev.site/*)",
+      "Bash(curl -sk \"https://drupal-india-connect.ddev.site/*)",
+      "Bash(curl -sk -L https://drupal-india-connect.ddev.site/*)",
+      "Bash(curl -sk -L \"https://drupal-india-connect.ddev.site/*)",
+      "mcp__claude-in-chrome__tabs_context_mcp",
+      "mcp__claude-in-chrome__find",
+      "mcp__claude-in-chrome__get_page_text",
+      "mcp__claude-in-chrome__read_page",
+      "mcp__claude-in-chrome__read_network_requests"
+    ],
     "ask": [
       "Bash(ssh*)",
       "Bash(scp*)",
@@ -8,6 +33,20 @@
       "Bash(*ssh *)",
       "Bash(*scp *)",
       "Bash(*rsync *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-bash.sh\"",
+            "timeout": 10
+          }
+        ]
+      }
     ]
   }
 }

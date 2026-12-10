@@ -102,6 +102,14 @@ unattended). Everything before that point — remote dump, download, remote
 cleanup — runs without touching anything local, so it's safe to let those
 steps run and then decide about the import based on what happened.
 
+Claude's Bash tool has no terminal to answer that prompt, so when you run
+it, pass `--yes`: the local backup it takes first is the way back. In auto
+mode, the classifier only knows this script is read-only on the server if
+the user has applied `.claude/hooks/automode-rules.json` (see CLAUDE.md,
+**Claude permissions and guard hook**). Without those rules it may block
+the run as remote access. If it does, say so and ask the user, rather than
+running the ssh/scp steps by hand.
+
 If `db-sync.sh` fails at the PHP-detection step, that's the cue to go
 looking by hand: SSH in and check what's actually on the host (e.g. list
 `/opt/alt/php*/usr/bin/php`-style paths, or however that host's control
