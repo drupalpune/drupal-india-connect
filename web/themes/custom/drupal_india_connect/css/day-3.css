@@ -565,7 +565,7 @@
 }
 
 .dac-day3 main .component-grid--steps + .eh-text {
-  max-width: 44.5rem;
+  max-width: none;
   margin-top: clamp(1.5rem, 3vw, 2.5rem);
   padding-top: 1.5rem;
   border-top: solid 1px var(--d3-rule-dark);
