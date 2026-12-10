@@ -1,0 +1,21 @@
+<?php
+
+/**
+ * @file
+ * Empties the LiteSpeed page cache after Drupal clears all caches.
+ */
+
+use Drupal\dac_lscache\EventSubscriber\PurgeAllSubscriber;
+
+/**
+ * Implements hook_cache_flush().
+ *
+ * A full cache clear deletes the CSS/JS aggregates, so pages LiteSpeed
+ * cached before it point at files that no longer exist. drush cr runs on
+ * the CLI, where there is no response to carry a purge, so this only
+ * leaves a flag. PurgeAllSubscriber sends the purge on the next response
+ * PHP serves.
+ */
+function dac_lscache_cache_flush(): void {
+  \Drupal::state()->set(PurgeAllSubscriber::STATE_KEY, TRUE);
+}

@@ -1,0 +1,16 @@
+_core:
+  default_config_hash: '-Kztogicn4Wg1PiqpqqIYuAC723OyW7nuCdZkAOyt5w'
+enabled: true
+default_ttl: 3600
+tag_prefix: ''
+tag_filter: true
+debug: false
+private_cache:
+  enabled: false
+  ttl: 600
+  contexts:
+    - user
+    - user.permissions
+    - user.roles
+    - session
+vary_cookies: {  }

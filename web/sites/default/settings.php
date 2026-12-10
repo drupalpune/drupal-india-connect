@@ -868,6 +868,11 @@ if (getenv('IS_DDEV_PROJECT') == 'true' && file_exists(__DIR__ . '/settings.ddev
   // Keep local visits out of the production GA4 property; with no
   // Measurement ID the module adds no tag at all.
   $config['ga4_google_analytics.config']['measurement_id'] = '';
+  // DDEV has no LiteSpeed to purge, and the configured purge host is the
+  // live site. Queue nothing, so local saves never send PURGE requests.
+  $config['purge.plugins']['queuers'] = [
+    ['plugin_id' => 'coretags', 'status' => FALSE],
+  ];
 }
 
 /**

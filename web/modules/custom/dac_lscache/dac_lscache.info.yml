@@ -1,0 +1,7 @@
+name: 'DrupalAsia Connect LiteSpeed purge-all'
+type: module
+description: 'Empties the LiteSpeed page cache whenever Drupal clears all caches (drush cr, the Performance page, module installs).'
+package: 'DrupalAsia Connect'
+core_version_requirement: ^11
+dependencies:
+  - lscache:lscache

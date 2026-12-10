@@ -1,0 +1,5 @@
+purgers:
+  -
+    instance_id: 3baa04f908
+    plugin_id: lscache
+    order_index: 2
