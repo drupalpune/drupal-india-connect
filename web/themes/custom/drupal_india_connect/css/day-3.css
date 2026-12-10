@@ -445,6 +445,95 @@
 }
 
 /* ------------------------------------------------------------------ */
+/* 3b. Who it's for: six audiences on hairlines, icon chips, no cards  */
+/* ------------------------------------------------------------------ */
+.dac-day3 main .eh-section:has(.info-card--plain) .eh-section__grid--cols-50-50 {
+  gap: 1rem 4rem;
+}
+
+@container style(--lg: false) {
+  .dac-day3 main .eh-section:has(.info-card--plain) .eh-section__grid--cols-50-50 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container style(--lg: true) {
+  .dac-day3 main .eh-section:has(.info-card--plain) .eh-section__grid--cols-50-50 > .eh-text {
+    margin-top: 1.6rem;
+  }
+}
+
+.dac-day3 main .eh-section:has(.info-card--plain) .eh-section__grid > .eh-text {
+  max-width: 60ch;
+  color: var(--d3-text);
+  font-size: calc(var(--d3-body-size) * 1.15);
+  line-height: 1.55;
+}
+
+.dac-day3 main .eh-section:has(.info-card--plain) .component-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 clamp(1.5rem, 3vw, 3rem);
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+@container style(--md: true) {
+  .dac-day3 main .eh-section:has(.info-card--plain) .component-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container style(--lg: true) {
+  .dac-day3 main .eh-section:has(.info-card--plain) .component-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.dac-day3 main .info-card.info-card--plain {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  column-gap: 1rem;
+  row-gap: 0;
+  align-content: start;
+  padding-block: 1.5rem;
+  border-top: solid 1px var(--d3-hairline);
+}
+
+.dac-day3 main .info-card--plain .info-card__icon {
+  grid-row: span 2;
+  border-radius: var(--radius-lg, 12px);
+  color: var(--color--primary-50);
+  background-color: var(--color--primary-80);
+}
+
+.dac-day3 main .info-card--plain .info-card__icon .ph-icon svg {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+.dac-day3 main .info-card--plain.info-card--secondary .info-card__icon {
+  color: var(--color--secondary-40);
+  background-color: var(--color--secondary-80);
+}
+
+.dac-day3 main .info-card--plain .info-card__title {
+  margin: 0;
+  color: var(--color--night-5);
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.dac-day3 main .info-card--plain .info-card__body {
+  margin-top: 0.35rem;
+  color: var(--d3-text);
+  font-size: 0.95rem;
+}
+
+.dac-day3 main .info-card--plain .info-card__body p {
+  margin: 0;
+}
+
+/* ------------------------------------------------------------------ */
 /* 4. A typical day                                                    */
 /* ------------------------------------------------------------------ */
 .dac-day3 main .eh-section:has(.component-grid--steps) .eh-section__grid > .eh-group {

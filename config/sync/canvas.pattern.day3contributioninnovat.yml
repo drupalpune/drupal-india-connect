@@ -55,10 +55,12 @@ component_tree:
       link_1_anchor: theme
       link_2_label: 'Why participate'
       link_2_anchor: why
-      link_3_label: 'A typical day'
-      link_3_anchor: day
-      link_4_label: 'Contribution sprint'
-      link_4_anchor: sprint
+      link_3_label: 'Who it’s for'
+      link_3_anchor: who
+      link_4_label: 'A typical day'
+      link_4_anchor: day
+      link_5_label: 'Contribution sprint'
+      link_5_anchor: sprint
     label: 'Jump links - On this page'
   '0:main_slot:0:0b613e03-1381-4284-b4b3-20a9ead484b5':
     parent_uuid: 9cc71187-9480-4822-854c-7350db5f0876
@@ -597,7 +599,174 @@ component_tree:
         format: canvas_html_block
       accent: secondary
     label: 'Info card - Skip the setup'
-  '3:5915f07a-f1b5-4e5b-b836-ac4142ed3062':
+  '3:5e18cb2c-4826-4da7-a2c9-e8092c9983aa':
+    uuid: 5e18cb2c-4826-4da7-a2c9-e8092c9983aa
+    component_id: sdc.event_horizon.section
+    component_version: 26ebbd8a6b31ad9d
+    inputs:
+      width: 100%
+      columns: 50-50
+      mobile_columns: '1'
+      margin_block_start: '0'
+      margin_block_end: '0'
+      padding_block_start: '64'
+      padding_block_end: '64'
+      full_width: true
+      grid_align: start
+      dark_background: false
+      section_header: false
+      section_footer: true
+    label: 'Section - Who it’s for'
+  '3:footer_slot:0:eaaca701-9544-4298-ad8f-1010a1ebfbe6':
+    parent_uuid: 5e18cb2c-4826-4da7-a2c9-e8092c9983aa
+    slot: footer_slot
+    uuid: eaaca701-9544-4298-ad8f-1010a1ebfbe6
+    component_id: sdc.drupal_india_connect.grid
+    component_version: 4d181c18bb357732
+    inputs:
+      columns: 3
+      gap: '0'
+      variant: default
+    label: 'Grid - Audiences'
+  '3:footer_slot:0:grid_slot:0:4c6b8b22-7b06-46f2-af27-77df926fcbf6':
+    parent_uuid: eaaca701-9544-4298-ad8f-1010a1ebfbe6
+    slot: grid_slot
+    uuid: 4c6b8b22-7b06-46f2-af27-77df926fcbf6
+    component_id: sdc.drupal_india_connect.info-card
+    component_version: c5921c9a9525f873
+    inputs:
+      icon: code
+      title: 'Developers and engineers'
+      body:
+        value: '<p>Explore emerging APIs, solve real problems and build alongside experienced contributors.</p>'
+        format: canvas_html_block
+      accent: primary
+      plain: true
+    label: 'Info card - Developers and engineers'
+  '3:footer_slot:0:grid_slot:1:12c182f1-55a9-4652-afbc-e13c9398e6f9':
+    parent_uuid: eaaca701-9544-4298-ad8f-1010a1ebfbe6
+    slot: grid_slot
+    uuid: 12c182f1-55a9-4652-afbc-e13c9398e6f9
+    component_id: sdc.drupal_india_connect.info-card
+    component_version: c5921c9a9525f873
+    inputs:
+      icon: graduation-cap
+      title: 'Students and first-time contributors'
+      body:
+        value: '<p>Learn how open source works, get started with Drupal and take your first steps towards contributing.</p>'
+        format: canvas_html_block
+      accent: primary
+      plain: true
+    label: 'Info card - Students and first-time contributors'
+  '3:footer_slot:0:grid_slot:2:f20f585e-b59a-4b18-b276-37bc6f2570ed':
+    parent_uuid: eaaca701-9544-4298-ad8f-1010a1ebfbe6
+    slot: grid_slot
+    uuid: f20f585e-b59a-4b18-b276-37bc6f2570ed
+    component_id: sdc.drupal_india_connect.info-card
+    component_version: c5921c9a9525f873
+    inputs:
+      icon: browsers
+      title: 'Site builders and architects'
+      body:
+        value: '<p>See how Drupal’s evolving capabilities can support digital experiences and automation.</p>'
+        format: canvas_html_block
+      accent: primary
+      plain: true
+    label: 'Info card - Site builders and architects'
+  '3:footer_slot:0:grid_slot:3:a1fc1e10-a8ee-466d-a31a-33cd5b4723c8':
+    parent_uuid: eaaca701-9544-4298-ad8f-1010a1ebfbe6
+    slot: grid_slot
+    uuid: a1fc1e10-a8ee-466d-a31a-33cd5b4723c8
+    component_id: sdc.drupal_india_connect.info-card
+    component_version: c5921c9a9525f873
+    inputs:
+      icon: check
+      title: 'Designers, testers and technical writers'
+      body:
+        value: '<p>Help improve Drupal through usability, accessibility, testing and documentation.</p>'
+        format: canvas_html_block
+      accent: primary
+      plain: true
+    label: 'Info card - Designers, testers and technical writers'
+  '3:footer_slot:0:grid_slot:4:4fb2f1ac-c6b3-468d-9ecb-1ee1c1bd430e':
+    parent_uuid: eaaca701-9544-4298-ad8f-1010a1ebfbe6
+    slot: grid_slot
+    uuid: 4fb2f1ac-c6b3-468d-9ecb-1ee1c1bd430e
+    component_id: sdc.drupal_india_connect.info-card
+    component_version: c5921c9a9525f873
+    inputs:
+      icon: presentation
+      title: 'Educators and researchers'
+      body:
+        value: '<p>See how open-source collaboration connects classroom learning with real-world software development.</p>'
+        format: canvas_html_block
+      accent: primary
+      plain: true
+    label: 'Info card - Educators and researchers'
+  '3:footer_slot:0:grid_slot:5:c6c0b08d-015a-47b8-a382-3ff063fb9835':
+    parent_uuid: eaaca701-9544-4298-ad8f-1010a1ebfbe6
+    slot: grid_slot
+    uuid: c6c0b08d-015a-47b8-a382-3ff063fb9835
+    component_id: sdc.drupal_india_connect.info-card
+    component_version: c5921c9a9525f873
+    inputs:
+      icon: buildings
+      title: 'Technology leaders and organisations'
+      body:
+        value: '<p>Understand where Drupal is heading while your teams learn, collaborate and contribute.</p>'
+        format: canvas_html_block
+      accent: secondary
+      plain: true
+    label: 'Info card - Technology leaders and organisations'
+  '3:main_slot:0:b53c3898-948e-4eb8-a5e2-30db8e772338':
+    parent_uuid: 5e18cb2c-4826-4da7-a2c9-e8092c9983aa
+    slot: main_slot
+    uuid: b53c3898-948e-4eb8-a5e2-30db8e772338
+    component_id: sdc.event_horizon.group
+    component_version: 62f65fb6a854b0dd
+    inputs:
+      flex_direction: column
+      flex_gap: sm
+      items_align: start
+      flex_align: start
+    label: 'Group - Who it’s for'
+  '3:main_slot:0:group_slot:0:dbbfc4e7-c2a6-4df4-a80e-cf5ed71c7681':
+    parent_uuid: b53c3898-948e-4eb8-a5e2-30db8e772338
+    slot: group_slot
+    uuid: dbbfc4e7-c2a6-4df4-a80e-cf5ed71c7681
+    component_id: sdc.drupal_india_connect.eyebrow
+    component_version: fc3f1bcf4d23d8a9
+    inputs:
+      text: 'Who it’s for'
+      tone: accent
+    label: 'Eyebrow - Who it’s for'
+  '3:main_slot:0:group_slot:1:980c0a13-3bcb-4fb0-95fa-056233bbe97d':
+    parent_uuid: b53c3898-948e-4eb8-a5e2-30db8e772338
+    slot: group_slot
+    uuid: 980c0a13-3bcb-4fb0-95fa-056233bbe97d
+    component_id: sdc.event_horizon.heading
+    component_version: bf12fc8ca9de5610
+    inputs:
+      heading_text: 'There’s more than one way to contribute'
+      level: 2
+      text_size: heading-responsive-3xl
+      text_color: default
+      align: left
+    label: 'Heading - There’s more than one way to contribute'
+  '3:main_slot:1:cef30e25-a966-4da6-9fff-d2754b473b44':
+    parent_uuid: 5e18cb2c-4826-4da7-a2c9-e8092c9983aa
+    slot: main_slot
+    uuid: cef30e25-a966-4da6-9fff-d2754b473b44
+    component_id: sdc.event_horizon.text
+    component_version: 16c79c28a4108f9b
+    inputs:
+      text:
+        value: '<p>Day 3 brings together people from across the Drupal ecosystem. Whether you write code or not, there’s a way for you to take part.</p>'
+        format: canvas_html_block
+      text_size: text-lg
+      text_color: default
+    label: 'Text - Who it’s for lede'
+  '4:5915f07a-f1b5-4e5b-b836-ac4142ed3062':
     uuid: 5915f07a-f1b5-4e5b-b836-ac4142ed3062
     component_id: sdc.event_horizon.section
     component_version: 26ebbd8a6b31ad9d
@@ -616,7 +785,7 @@ component_tree:
       section_header: false
       section_footer: true
     label: 'Section - A typical day'
-  '3:footer_slot:0:8e408bbc-c2c6-4bcc-88c6-0008a844291d':
+  '4:footer_slot:0:8e408bbc-c2c6-4bcc-88c6-0008a844291d':
     parent_uuid: 5915f07a-f1b5-4e5b-b836-ac4142ed3062
     slot: footer_slot
     uuid: 8e408bbc-c2c6-4bcc-88c6-0008a844291d
@@ -627,7 +796,7 @@ component_tree:
       gap: '24'
       variant: steps
     label: 'Grid - Steps of the day'
-  '3:footer_slot:0:grid_slot:0:e1045e63-2753-4c23-a8fd-29a7ef2b813d':
+  '4:footer_slot:0:grid_slot:0:e1045e63-2753-4c23-a8fd-29a7ef2b813d':
     parent_uuid: 8e408bbc-c2c6-4bcc-88c6-0008a844291d
     slot: grid_slot
     uuid: e1045e63-2753-4c23-a8fd-29a7ef2b813d
@@ -641,7 +810,7 @@ component_tree:
         format: canvas_html_block
       accent: primary
     label: 'Info card - Step Arrive'
-  '3:footer_slot:0:grid_slot:1:f5435f32-077f-4da3-aeef-dcb02dd3ce4a':
+  '4:footer_slot:0:grid_slot:1:f5435f32-077f-4da3-aeef-dcb02dd3ce4a':
     parent_uuid: 8e408bbc-c2c6-4bcc-88c6-0008a844291d
     slot: grid_slot
     uuid: f5435f32-077f-4da3-aeef-dcb02dd3ce4a
@@ -655,7 +824,7 @@ component_tree:
         format: canvas_html_block
       accent: primary
     label: 'Info card - Step Introduction'
-  '3:footer_slot:0:grid_slot:2:5ce9e658-1b7b-4ab8-9dab-e4c967fbfdec':
+  '4:footer_slot:0:grid_slot:2:5ce9e658-1b7b-4ab8-9dab-e4c967fbfdec':
     parent_uuid: 8e408bbc-c2c6-4bcc-88c6-0008a844291d
     slot: grid_slot
     uuid: 5ce9e658-1b7b-4ab8-9dab-e4c967fbfdec
@@ -669,7 +838,7 @@ component_tree:
         format: canvas_html_block
       accent: primary
     label: 'Info card - Step Form a team'
-  '3:footer_slot:0:grid_slot:3:bce3b9aa-fdee-4230-9ed1-266a5eed2ee7':
+  '4:footer_slot:0:grid_slot:3:bce3b9aa-fdee-4230-9ed1-266a5eed2ee7':
     parent_uuid: 8e408bbc-c2c6-4bcc-88c6-0008a844291d
     slot: grid_slot
     uuid: bce3b9aa-fdee-4230-9ed1-266a5eed2ee7
@@ -683,7 +852,7 @@ component_tree:
         format: canvas_html_block
       accent: primary
     label: 'Info card - Step Pick a challenge'
-  '3:footer_slot:0:grid_slot:4:2d8007b3-6a1b-4490-92c7-cd18734de00c':
+  '4:footer_slot:0:grid_slot:4:2d8007b3-6a1b-4490-92c7-cd18734de00c':
     parent_uuid: 8e408bbc-c2c6-4bcc-88c6-0008a844291d
     slot: grid_slot
     uuid: 2d8007b3-6a1b-4490-92c7-cd18734de00c
@@ -697,7 +866,7 @@ component_tree:
         format: canvas_html_block
       accent: primary
     label: 'Info card - Step Start building'
-  '3:footer_slot:0:grid_slot:5:6603c413-6745-4dce-90de-aeff315e6902':
+  '4:footer_slot:0:grid_slot:5:6603c413-6745-4dce-90de-aeff315e6902':
     parent_uuid: 8e408bbc-c2c6-4bcc-88c6-0008a844291d
     slot: grid_slot
     uuid: 6603c413-6745-4dce-90de-aeff315e6902
@@ -711,7 +880,7 @@ component_tree:
         format: canvas_html_block
       accent: secondary
     label: 'Info card - Step Show your output'
-  '3:footer_slot:1:75e507af-6998-4914-829e-9dbabee8453b':
+  '4:footer_slot:1:75e507af-6998-4914-829e-9dbabee8453b':
     parent_uuid: 5915f07a-f1b5-4e5b-b836-ac4142ed3062
     slot: footer_slot
     uuid: 75e507af-6998-4914-829e-9dbabee8453b
@@ -724,7 +893,7 @@ component_tree:
       text_size: text-lg
       text_color: inverted
     label: 'Text - Day conclusion'
-  '3:main_slot:0:4cce7314-db18-495f-8e3d-069289c3e312':
+  '4:main_slot:0:4cce7314-db18-495f-8e3d-069289c3e312':
     parent_uuid: 5915f07a-f1b5-4e5b-b836-ac4142ed3062
     slot: main_slot
     uuid: 4cce7314-db18-495f-8e3d-069289c3e312
@@ -736,7 +905,7 @@ component_tree:
       items_align: start
       flex_align: start
     label: 'Group - A typical day'
-  '3:main_slot:0:group_slot:0:de8a2b5e-6dca-45a6-8fe3-ca90d3034bdf':
+  '4:main_slot:0:group_slot:0:de8a2b5e-6dca-45a6-8fe3-ca90d3034bdf':
     parent_uuid: 4cce7314-db18-495f-8e3d-069289c3e312
     slot: group_slot
     uuid: de8a2b5e-6dca-45a6-8fe3-ca90d3034bdf
@@ -746,7 +915,7 @@ component_tree:
       text: 'A typical day'
       tone: on-dark
     label: 'Eyebrow - A typical day'
-  '3:main_slot:0:group_slot:1:4f941138-2118-4f05-a711-06003463c1b9':
+  '4:main_slot:0:group_slot:1:4f941138-2118-4f05-a711-06003463c1b9':
     parent_uuid: 4cce7314-db18-495f-8e3d-069289c3e312
     slot: group_slot
     uuid: 4f941138-2118-4f05-a711-06003463c1b9
@@ -759,7 +928,7 @@ component_tree:
       text_color: inverted
       align: left
     label: 'Heading - From kickoff to demo in one day'
-  '3:main_slot:1:74e981e1-c7fa-46ba-a0ab-976ee255a350':
+  '4:main_slot:1:74e981e1-c7fa-46ba-a0ab-976ee255a350':
     parent_uuid: 5915f07a-f1b5-4e5b-b836-ac4142ed3062
     slot: main_slot
     uuid: 74e981e1-c7fa-46ba-a0ab-976ee255a350
@@ -771,7 +940,7 @@ component_tree:
       tag_label: 'Teams of 1 to 4'
       tag_text: 'Mentors on hand from kickoff to demo'
     label: 'Photo - Team at one laptop'
-  '4:f0f8b441-579a-44da-9966-ddc9d941f020':
+  '5:f0f8b441-579a-44da-9966-ddc9d941f020':
     uuid: f0f8b441-579a-44da-9966-ddc9d941f020
     component_id: sdc.event_horizon.section
     component_version: 26ebbd8a6b31ad9d
@@ -789,7 +958,7 @@ component_tree:
       section_header: false
       section_footer: true
     label: 'Section - The contribution sprint'
-  '4:footer_slot:0:7a7bba4b-4cab-4178-84e6-05b309181f91':
+  '5:footer_slot:0:7a7bba4b-4cab-4178-84e6-05b309181f91':
     parent_uuid: f0f8b441-579a-44da-9966-ddc9d941f020
     slot: footer_slot
     uuid: 7a7bba4b-4cab-4178-84e6-05b309181f91
@@ -800,7 +969,7 @@ component_tree:
       gap: '0'
       variant: joined-plus
     label: 'Grid - Sprint tracks'
-  '4:footer_slot:0:grid_slot:0:382562e0-8bb1-4ea9-8c65-3e3fbba20ad3':
+  '5:footer_slot:0:grid_slot:0:382562e0-8bb1-4ea9-8c65-3e3fbba20ad3':
     parent_uuid: 7a7bba4b-4cab-4178-84e6-05b309181f91
     slot: grid_slot
     uuid: 382562e0-8bb1-4ea9-8c65-3e3fbba20ad3
@@ -815,7 +984,7 @@ component_tree:
         format: canvas_html_block
       accent: primary
     label: 'Info card - First-time contributor workshop'
-  '4:footer_slot:0:grid_slot:1:2498d915-06f8-47b3-b480-4b166116add2':
+  '5:footer_slot:0:grid_slot:1:2498d915-06f8-47b3-b480-4b166116add2':
     parent_uuid: 7a7bba4b-4cab-4178-84e6-05b309181f91
     slot: grid_slot
     uuid: 2498d915-06f8-47b3-b480-4b166116add2
@@ -830,7 +999,7 @@ component_tree:
         format: canvas_html_block
       accent: primary
     label: 'Info card - Mentored contribution'
-  '4:footer_slot:0:grid_slot:2:9cb1b43e-2d20-4cc4-8cc8-e85f5807753b':
+  '5:footer_slot:0:grid_slot:2:9cb1b43e-2d20-4cc4-8cc8-e85f5807753b':
     parent_uuid: 7a7bba4b-4cab-4178-84e6-05b309181f91
     slot: grid_slot
     uuid: 9cb1b43e-2d20-4cc4-8cc8-e85f5807753b
@@ -845,7 +1014,7 @@ component_tree:
         format: canvas_html_block
       accent: secondary
     label: 'Info card - Core and contributed projects'
-  '4:main_slot:0:0b264637-7c17-4106-90d3-b16cf2d4242d':
+  '5:main_slot:0:0b264637-7c17-4106-90d3-b16cf2d4242d':
     parent_uuid: f0f8b441-579a-44da-9966-ddc9d941f020
     slot: main_slot
     uuid: 0b264637-7c17-4106-90d3-b16cf2d4242d
@@ -857,7 +1026,7 @@ component_tree:
       items_align: start
       flex_align: start
     label: 'Group - The contribution sprint'
-  '4:main_slot:0:group_slot:0:ac3e8e3e-5c15-4bb6-b272-ac60078b7b8e':
+  '5:main_slot:0:group_slot:0:ac3e8e3e-5c15-4bb6-b272-ac60078b7b8e':
     parent_uuid: 0b264637-7c17-4106-90d3-b16cf2d4242d
     slot: group_slot
     uuid: ac3e8e3e-5c15-4bb6-b272-ac60078b7b8e
@@ -867,7 +1036,7 @@ component_tree:
       text: 'Running alongside'
       tone: accent
     label: 'Eyebrow - Running alongside'
-  '4:main_slot:0:group_slot:1:9c8eb474-e368-4252-82ed-d158693691db':
+  '5:main_slot:0:group_slot:1:9c8eb474-e368-4252-82ed-d158693691db':
     parent_uuid: 0b264637-7c17-4106-90d3-b16cf2d4242d
     slot: group_slot
     uuid: 9c8eb474-e368-4252-82ed-d158693691db
@@ -880,7 +1049,7 @@ component_tree:
       text_color: default
       align: left
     label: 'Heading - The contribution sprint'
-  '4:main_slot:0:group_slot:2:2b776d2c-15c3-4d2e-a2b5-f84d06bcd9f6':
+  '5:main_slot:0:group_slot:2:2b776d2c-15c3-4d2e-a2b5-f84d06bcd9f6':
     parent_uuid: 0b264637-7c17-4106-90d3-b16cf2d4242d
     slot: group_slot
     uuid: 2b776d2c-15c3-4d2e-a2b5-f84d06bcd9f6
@@ -893,7 +1062,7 @@ component_tree:
       text_size: text-lg
       text_color: default
     label: 'Text - Sprint lede'
-  '4:main_slot:1:bab8a202-52ae-412d-ae25-b7f5ef0f3f5d':
+  '5:main_slot:1:bab8a202-52ae-412d-ae25-b7f5ef0f3f5d':
     parent_uuid: f0f8b441-579a-44da-9966-ddc9d941f020
     slot: main_slot
     uuid: bab8a202-52ae-412d-ae25-b7f5ef0f3f5d
@@ -905,7 +1074,7 @@ component_tree:
       tag_text: 'Credit on Drupal.org for the work you do'
       frame: true
     label: 'Photo - Contributors at work'
-  '5:2ffb0736-0f17-4433-8873-ef8e92ac6fa9':
+  '6:2ffb0736-0f17-4433-8873-ef8e92ac6fa9':
     uuid: 2ffb0736-0f17-4433-8873-ef8e92ac6fa9
     component_id: sdc.event_horizon.section
     component_version: 26ebbd8a6b31ad9d
@@ -922,7 +1091,7 @@ component_tree:
       section_header: false
       section_footer: false
     label: 'Section - Closing'
-  '5:main_slot:0:db95ecc7-08b1-4e9d-a33c-8b7f5cf38d6b':
+  '6:main_slot:0:db95ecc7-08b1-4e9d-a33c-8b7f5cf38d6b':
     parent_uuid: 2ffb0736-0f17-4433-8873-ef8e92ac6fa9
     slot: main_slot
     uuid: db95ecc7-08b1-4e9d-a33c-8b7f5cf38d6b
