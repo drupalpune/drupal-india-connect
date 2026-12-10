@@ -2,8 +2,9 @@
 
 namespace Drupal\dac_lscache\EventSubscriber;
 
+use Drupal\Core\KeyValueStore\KeyValueFactoryInterface;
+use Drupal\Core\KeyValueStore\KeyValueStoreInterface;
 use Drupal\Core\PageCache\ResponsePolicy\KillSwitch;
-use Drupal\Core\State\StateInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpKernel\Event\ResponseEvent;
 use Symfony\Component\HttpKernel\KernelEvents;
@@ -19,14 +20,25 @@ use Symfony\Component\HttpKernel\KernelEvents;
 class PurgeAllSubscriber implements EventSubscriberInterface {
 
   /**
-   * State key set by dac_lscache_cache_flush() while a purge is owed.
+   * Key-value collection and key set by dac_lscache_cache_flush().
+   *
+   * Not State: State is cached, and a request still finishing while drush cr
+   * runs can write its stale copy back over the flag.
    */
-  public const STATE_KEY = 'dac_lscache.purge_all_pending';
+  public const COLLECTION = 'dac_lscache';
+  public const KEY = 'purge_all_pending';
+
+  /**
+   * The store holding the purge-owed flag.
+   */
+  protected KeyValueStoreInterface $store;
 
   public function __construct(
-    protected StateInterface $state,
+    KeyValueFactoryInterface $keyValue,
     protected KillSwitch $pageCacheKillSwitch,
-  ) {}
+  ) {
+    $this->store = $keyValue->get(self::COLLECTION);
+  }
 
   /**
    * {@inheritdoc}
@@ -41,10 +53,10 @@ class PurgeAllSubscriber implements EventSubscriberInterface {
    * Adds the purge to this response if one is owed.
    */
   public function onResponse(ResponseEvent $event): void {
-    if (!$event->isMainRequest() || !$this->state->get(self::STATE_KEY)) {
+    if (!$event->isMainRequest() || !$this->store->get(self::KEY)) {
       return;
     }
-    $this->state->delete(self::STATE_KEY);
+    $this->store->delete(self::KEY);
 
     $response = $event->getResponse();
     $response->headers->set('X-LiteSpeed-Purge', '*');

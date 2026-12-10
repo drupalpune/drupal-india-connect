@@ -17,5 +17,5 @@ use Drupal\dac_lscache\EventSubscriber\PurgeAllSubscriber;
  * PHP serves.
  */
 function dac_lscache_cache_flush(): void {
-  \Drupal::state()->set(PurgeAllSubscriber::STATE_KEY, TRUE);
+  \Drupal::keyValue(PurgeAllSubscriber::COLLECTION)->set(PurgeAllSubscriber::KEY, TRUE);
 }

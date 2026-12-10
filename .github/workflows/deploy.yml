@@ -189,7 +189,7 @@ jobs:
             # old pages cached until their TTL, so it warns, not fails.
             curl -fsS -o /dev/null --max-time 30 "https://drupalasia.org/?lscache-purge=$(date +%s)" \
               || echo "WARNING: LiteSpeed purge request failed."
-            if [ -n "$(drush state:get dac_lscache.purge_all_pending 2>/dev/null)" ]; then
+            if [ -n "$(drush php:eval 'echo \Drupal::keyValue("dac_lscache")->get("purge_all_pending");' 2>/dev/null)" ]; then
               echo "WARNING: LiteSpeed purge still pending. Old pages may be served until their cache TTL (1 hour)."
             fi
 
