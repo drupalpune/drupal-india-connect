@@ -912,6 +912,20 @@ h2.eh-heading,
   color: var(--color--night-5);
 }
 
+/* "Keynote" above a keynote session's title: the title gives up its top margin. */
+.session-detail__eyebrow {
+  margin: 48px 0 var(--sp0-5);
+}
+
+.session-detail__eyebrow + .session-detail__title {
+  margin-top: 0;
+}
+
+/* Speakers with a Featured Speaker page, as that page's people-card, under the details. */
+.session-detail__speakers {
+  margin-top: var(--sp1-5);
+}
+
 .session-detail__synopsis {
   margin-bottom: var(--sp1-5);
   font-size: 1.125rem;
@@ -1177,7 +1191,8 @@ h2.eh-heading,
   background-color: var(--color--white);
 }
 
-.session-metadata .session-metadata__heading {
+.session-metadata .session-metadata__heading,
+.session-detail__speakers .session-metadata__heading {
   margin-block: 0 var(--sp1);
   color: var(--color--secondary-40);
   font-size: 0.75rem;

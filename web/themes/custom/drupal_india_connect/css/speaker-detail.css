@@ -206,9 +206,10 @@
  * Featured Speaker page only (speaker-detail--featured; the user profile
  * page shares the rules above and none of these).
  *
- * The header sits on a full-bleed pale band with a larger photo. The body puts
- * the talk in the main column and the bio beside it from --lg, so a wide
- * screen is not one narrow column with the right half empty.
+ * The header sits on a full-bleed pale band with a larger photo. The body
+ * puts the bio in the main column and the talk beside it from --lg as a
+ * small aside, so the page reads as the speaker's, with the talk one
+ * click away on its own page.
  */
 .speaker-detail--featured {
   padding-block: 0;
@@ -254,50 +255,10 @@
   font-size: clamp(2.25rem, 1.5rem + 3vw, 4rem);
 }
 
-/*
- * The talk in the band, so the first screen says what, when and where:
- * label, title, day/time/room and the two actions (Get tickets, the
- * program), under a hairline that sets it apart from the speaker.
- */
-.speaker-detail__headline {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp0-75);
-  max-width: 44rem;
-  margin-top: var(--sp1);
-  padding-top: var(--sp1-5);
-  border-top: solid 1px var(--color--sky-90);
-}
-
-.speaker-detail__headline-label {
-  margin: 0;
-  color: var(--color--night-40);
-  font-weight: 700;
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.speaker-detail__headline-title {
-  margin: 0;
-  color: var(--color--night-5);
-  font-weight: 700;
-  font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.25rem);
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
-}
-
-.speaker-detail__headline .speaker-detail__talk-meta {
-  color: var(--color--night-5);
-  font-size: 1rem;
-}
-
 .speaker-detail__actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--sp0-75);
-  margin-top: var(--sp0-75);
 }
 
 .speaker-detail__body {
@@ -315,11 +276,44 @@
   }
 }
 
-/* Inside the body grid the column sets the width, not the old rule-and-gap. */
+/*
+ * The talk aside: a small label, the session card (node--session--card),
+ * then Get tickets. Before there is a session page it carries the title,
+ * day/time/room and the abstract instead.
+ */
 .speaker-detail--featured .speaker-detail__talk {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp1);
   margin-top: 0;
   padding-top: 0;
   border-top: 0;
+}
+
+.speaker-detail__talk-heading {
+  margin: 0;
+  color: var(--color--night-40);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.speaker-detail__talk-title {
+  margin: 0;
+  color: var(--color--night-5);
+  font-weight: 700;
+  font-size: 1.375rem;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+/* On --lg the aside follows the reader down the bio. */
+.speaker-detail__body--split .speaker-detail__talk {
+  @container style(--lg: true) {
+    position: sticky;
+    top: calc(var(--dac-header-height, 0px) + var(--sp1-5));
+  }
 }
 
 .speaker-detail--featured .speaker-detail__bio {

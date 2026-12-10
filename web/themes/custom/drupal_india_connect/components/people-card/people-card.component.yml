@@ -63,7 +63,11 @@ props:
     session_description:
       type: string
       title: 'Session teaser'
-      description: 'Optional. One or two sentences under the session title. Only used when a session title is set.'
+      description: 'Optional. A short summary under the session title, up to about 5 lines. Only used when a session title is set.'
+    session_meta:
+      type: string
+      title: 'Session when/where'
+      description: 'Optional. A short line under the session teaser, e.g. "Friday 29 January, 09:00–10:15". Only used when a session title is set.'
     session_url:
       type: string
       title: 'Session page URL'
@@ -78,6 +82,11 @@ props:
       type: string
       title: 'Speaker page link text'
       description: 'Optional. Adds a text link to the speaker page under the card, e.g. "Read the abstract". Only used with a speaker page URL.'
+    cta_url:
+      type: string
+      title: 'Link URL'
+      description: 'Optional. Where the cta_label link goes, e.g. the session page. Defaults to the speaker page URL.'
+      format: uri-reference
     drupal_url:
       type: string
       title: 'Drupal.org profile URL'

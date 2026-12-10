@@ -17,6 +17,9 @@ settings:
     -
       value: 20_mins
       label: '20 mins (Lightning session)'
+    -
+      value: keynote
+      label: Keynote
   allowed_values_function: ''
 module: options
 locked: false
