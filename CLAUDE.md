@@ -83,13 +83,34 @@ processes are restricted as on the server.
 create Canvas patterns and edit settings like `system.maintenance` on live,
 and the deploy's `cim` deletes or reverts anything not in `config/sync`.
 
-## Content changes never ship as scripts
+## Content changes: Drupal UI or script
 
 PRs carry **code and config only**: modules, theme, components, CSS/JS,
 `config/sync`, `patches/`, docs. Content (page text, nodes, Canvas trees,
-menus, media, sponsor/speaker entities) is changed **on the live site**,
-by an editor or by the issue agent after a human adds `agent:deploy`. Do not
-add new `scripts/*.php` that build or edit content; the existing
+menus, media, sponsor/speaker entities) lives in each environment's own
+database and is changed **there**, by an editor or by the issue agent after
+a human adds `agent:deploy`.
+
+Creating or updating pages **by script is fine** (`drush php:script`
+against the site's own database); the Canvas UI is not required. When a
+script writes content on live:
+
+- **Back up the live database first**, and download the dump (see the
+  `db-sync-from-live` skill for the commands; `sql:dump` needs
+  `php -d disable_functions=`).
+- **Guard the save** exactly as for the homepage (see below): compare
+  row UUIDs before and after, `validate()` must return 0 violations, and
+  `parent_uuid`/`slot` stay `null` on top-level rows.
+- Write the script into the app root (drush only sees project files),
+  run it with the server's PHP 8.4 and `-d disable_functions=`, and delete
+  it afterwards.
+- **Check `canvas.auto_save` for the page you changed.** A draft left by
+  an earlier editor session still holds the old content and will put it
+  back the next time someone publishes from the editor. Inspect it, and
+  delete only that page's key; leave other people's drafts alone.
+- Keep new pages **unpublished** unless publishing was asked for.
+
+These scripts are one-off and are not committed; the existing
 `scripts/build-*.php` are history, useful only to see how components are
 used.
 
@@ -108,8 +129,9 @@ adds one, and picks it up within about 5 minutes.
 
 To ask for changes, comment on the issue or the PR and add `agent:start`
 again. The plan's visible lines are for humans; the collapsed Details hold
-what the agent needs to deploy it. The agent changes content through the
-Drupal UI only, never with scripts. Key dates it uses for deadlines are in
+what the agent needs to deploy it. The agent may change content through
+the Drupal UI or with a script (see **Content changes** above). Key dates
+it uses for deadlines are in
 `.github/triage/key-dates.md`.
 
 ## GitHub Actions
