@@ -77,6 +77,7 @@
     'real problems, solved as drupal tools': 'theme',
     'get ahead on the api drupal is moving to': 'why',
     'from kickoff to demo in one day': 'day',
+    'there’s more than one way to contribute': 'who',
     'the contribution sprint': 'sprint',
   };
 
