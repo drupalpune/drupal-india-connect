@@ -53,7 +53,7 @@ component_tree:
       label: 'On this page'
       link_1_label: 'The theme'
       link_1_anchor: theme
-      link_2_label: 'Why come'
+      link_2_label: 'Why participate'
       link_2_anchor: why
       link_3_label: 'A typical day'
       link_3_anchor: day
@@ -160,7 +160,7 @@ component_tree:
     component_version: 12fdc774fae14354
     inputs:
       variant: secondary-inverted
-      label: 'Why come'
+      label: 'Why participate'
       href:
         uri: 'internal:/contribution-innovation-day#why'
         options: {  }
@@ -168,7 +168,7 @@ component_tree:
       mobile_width: false
       icon_first: false
       disabled: false
-    label: 'Button - Why come'
+    label: 'Button - Why participate'
   '0:main_slot:0:group_slot:5:640088f8-4b2a-40d3-8fab-515332a15b17':
     parent_uuid: 0b613e03-1381-4284-b4b3-20a9ead484b5
     slot: group_slot
@@ -238,7 +238,6 @@ component_tree:
       title: When
       text: 'Saturday 30 January 2027'
       note: 'Full day'
-      tbc_label: 'Times to be confirmed'
       accent: primary
       layout: inline
       tone: on-dark
@@ -421,7 +420,7 @@ component_tree:
       dark_background: false
       section_header: false
       section_footer: false
-    label: 'Section - Why come'
+    label: 'Section - Why participate'
   '2:main_slot:0:f00109d9-ced5-40b0-91ef-5f22c9b47ad7':
     parent_uuid: bc220eb9-6f44-456a-b425-02611735295d
     slot: main_slot
@@ -433,7 +432,7 @@ component_tree:
       flex_gap: sm
       items_align: start
       flex_align: start
-    label: 'Group - Why come'
+    label: 'Group - Why participate'
   '2:main_slot:0:group_slot:0:90d24709-8c15-4bbb-8f3a-486c4e278361':
     parent_uuid: f00109d9-ced5-40b0-91ef-5f22c9b47ad7
     slot: group_slot
@@ -441,9 +440,9 @@ component_tree:
     component_id: sdc.drupal_india_connect.eyebrow
     component_version: fc3f1bcf4d23d8a9
     inputs:
-      text: 'Why come'
+      text: 'Why participate'
       tone: accent
-    label: 'Eyebrow - Why come'
+    label: 'Eyebrow - Why participate'
   '2:main_slot:0:group_slot:1:a283485e-66ca-4511-8514-44d3a9762ef6':
     parent_uuid: f00109d9-ced5-40b0-91ef-5f22c9b47ad7
     slot: group_slot
@@ -469,7 +468,7 @@ component_tree:
         format: canvas_html_block
       text_size: text-lg
       text_color: default
-    label: 'Text - Why come lede'
+    label: 'Text - Why participate lede'
   '2:main_slot:0:group_slot:3:b0b6d8c7-c070-4304-a2b6-cccfb36682d3':
     parent_uuid: f00109d9-ced5-40b0-91ef-5f22c9b47ad7
     slot: group_slot
@@ -946,5 +945,4 @@ component_tree:
       date_note: 'Saturday · IIT Bombay, Mumbai'
       note: 'Included in every ticket that covers the conference.'
       credit: 'Photos from a DrupalCon contribution day.'
-      credit_tbc_label: 'Credit to be confirmed'
     label: 'Closing CTA - Come build what Drupal needs next'
