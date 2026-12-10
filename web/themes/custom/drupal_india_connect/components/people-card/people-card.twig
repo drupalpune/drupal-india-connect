@@ -70,6 +70,7 @@
           {%- endif -%}
         </p>
       {% if session_description is not empty %}  <p class="people-card__session-description">{{ session_description }}</p>
+      {% endif %}{% if session_meta is not empty %}  <p class="people-card__session-meta">{{ session_meta }}</p>
       {% endif %}</div>
     {% endif %}
 
@@ -89,7 +90,7 @@
         {% endif %}
       </div>
     {% endif %}
-  {% if cta_label is not empty and speaker_url is not empty %}  <a href="{{ speaker_url }}" class="people-card__cta dac-arrow-link">
+  {% if cta_label is not empty and speaker_url is not empty %}  <a href="{{ cta_url|default(speaker_url) }}" class="people-card__cta dac-arrow-link">
       {{- cta_label -}}
       {% include 'drupal_india_connect:icon' ignore missing with { icon: 'arrow-right', icon_size: 'extra-small' } only %}
       <span class="visually-hidden">: {{ name }}</span>

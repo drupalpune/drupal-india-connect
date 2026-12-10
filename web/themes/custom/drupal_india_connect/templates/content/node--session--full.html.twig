@@ -30,6 +30,11 @@
     {{ content.content_moderation_control }}
   {% endif %}
 
+  {% if session_is_keynote %}
+    {{ attach_library('core/components.drupal_india_connect--eyebrow') }}
+    <p class="eh-eyebrow eh-eyebrow--accent session-detail__eyebrow">{{ 'Keynote'|t }}</p>
+  {% endif %}
+
   {{ title_prefix }}
   {% if page %}
     <h1{{ title_attributes.addClass('session-detail__title') }}>{{ label }}</h1>
@@ -88,10 +93,19 @@
           <div class="session-metadata__action">{{ schedule_action }}</div>
         {% endif %}
 
+        {#
+          Day, time and room from the Program page card that links here
+          (_drupal_india_connect_program_slot()). A keynote shows all three,
+          TBC until known; other sessions only what is set. field_time_slot
+          and field_r (unused so far) are the fallback.
+        #}
+        {% set tbc %}{% include 'drupal_india_connect:tbc-tag' ignore missing only %}{% endset %}
+        {% set slot_time %}{% if session_slot.start and session_slot.end %}<time{% if session_slot.date %} datetime="{{ session_slot.date }}T{{ session_slot.start }}"{% endif %}>{{ session_slot.start }}</time>&nbsp;–&nbsp;<time{% if session_slot.date %} datetime="{{ session_slot.date }}T{{ session_slot.end }}"{% endif %}>{{ session_slot.end }}</time>{% endif %}{% endset %}
         {% set details = [
+          { label: 'Day'|t, value: session_slot.day ?: (session_is_keynote ? tbc), modifier: 'day' },
+          { label: 'Time'|t, value: slot_time|trim ?: content.field_time_slot|render|striptags|trim ?: (session_is_keynote ? tbc), modifier: 'time' },
+          { label: 'Room'|t, value: session_slot.room ?: content.field_r|render|striptags|trim ?: (session_is_keynote ? tbc), modifier: 'room' },
           { label: 'Speakers'|t, value: content.field_speakers|render, modifier: 'speakers' },
-          { label: 'Time slot'|t, value: content.field_time_slot|render, modifier: 'time' },
-          { label: 'Room'|t, value: content.field_r|render, modifier: 'room' },
           { label: 'Category'|t, value: content.field_session_category|render, modifier: 'category' },
           { label: 'Level'|t, value: content.field_audience|render, modifier: 'level' },
           { label: 'Type'|t, value: content.field_type|render, modifier: 'type' },
@@ -110,6 +124,19 @@
           {% endfor %}
         </dl>
       </aside>
+
+      {#
+        Speakers with a Featured Speaker page (the keynote speaker), as that
+        page's people-card, which links to it. Their account is not public,
+        so the Speakers row above would not reach them.
+      #}
+      {% set speaker_cards = session_speaker_cards|render %}
+      {% if speaker_cards|trim is not empty %}
+        <section class="session-detail__speakers" aria-labelledby="session-speakers-heading">
+          <h2 id="session-speakers-heading" class="session-metadata__heading">{{ 'About the speaker'|t }}</h2>
+          {{ speaker_cards }}
+        </section>
+      {% endif %}
 
       {# Reviewer cards (moderators and admins, Proposed sessions only), under
          the public details: other moderators' scores, then your own. #}

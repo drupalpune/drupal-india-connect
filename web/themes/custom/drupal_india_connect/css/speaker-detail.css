@@ -143,43 +143,9 @@
 }
 
 /*
- * The talk (keynote): a card on the reading measure with the same 12px
- * radius and 3px primary top accent as the photo, then the title, the
- * day/time/room line (TBC tags until the Program page schedules it), the
- * abstract and a link to the program. Shares the sessions' rule and heading.
+ * The talk: its day/time/room line (TBC tags until the Program page
+ * schedules it) and the abstract on the reading measure.
  */
-.speaker-detail__talk {
-  margin-top: var(--sp3);
-  padding-top: var(--sp2);
-  border-top: solid 1px var(--color--night-90);
-}
-
-.speaker-detail__talk-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp1);
-  max-width: 68ch;
-  padding: var(--sp1-5);
-  border: solid 1px var(--color--night-90);
-  border-top: solid 3px var(--color--primary-50);
-  border-radius: 0.75rem;
-  background-color: var(--color--white);
-
-  @container style(--md: true) {
-    padding: var(--sp2);
-  }
-}
-
-.speaker-detail__talk-title {
-  margin: 0;
-  color: var(--color--night-5);
-  font-weight: 700;
-  font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
-}
-
 .speaker-detail__talk-meta {
   display: flex;
   flex-wrap: wrap;
@@ -205,8 +171,9 @@
 }
 
 .speaker-detail__talk-abstract {
+  max-width: 68ch;
   color: var(--color--night-5);
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
   line-height: 1.6;
   text-wrap: pretty;
 
@@ -226,12 +193,6 @@
   }
 }
 
-/* Arrow link styles: .dac-arrow-link in global.css. */
-.speaker-detail__talk-link {
-  align-self: flex-start;
-  font-size: 1rem;
-}
-
 .speaker-detail__sessions-heading {
   margin: 0 0 var(--sp1-5);
   color: var(--color--night-5);
@@ -239,4 +200,152 @@
   font-size: 1.5rem;
   line-height: 1.2;
   letter-spacing: -0.01em;
+}
+
+/*
+ * Featured Speaker page only (speaker-detail--featured; the user profile
+ * page shares the rules above and none of these).
+ *
+ * The header sits on a full-bleed pale band with a larger photo. The body
+ * puts the bio in the main column and the talk beside it from --lg as a
+ * small aside, so the page reads as the speaker's, with the talk one
+ * click away on its own page.
+ */
+.speaker-detail--featured {
+  padding-block: 0;
+}
+
+.speaker-detail__band {
+  padding-block: var(--sp3);
+  /* Paints the band edge to edge while its content stays on the page grid
+     (event_horizon's view-featured-speakers.css does the same), so it also
+     lines up beside the admin sidebar, where a 100vw breakout shifts. */
+  border-image-source: linear-gradient(var(--color--sky-97), var(--color--sky-97));
+  border-image-slice: fill 0;
+  border-image-outset: 0 50vw;
+  background-color: var(--color--sky-97);
+
+  @container style(--md: true) {
+    padding-block: var(--sp4);
+  }
+}
+
+.speaker-detail--featured .speaker-detail__header {
+  @container style(--md: true) {
+    align-items: start;
+    grid-template-columns: 17rem minmax(0, 1fr);
+    gap: var(--sp3);
+  }
+
+  @container style(--lg: true) {
+    grid-template-columns: 20rem minmax(0, 1fr);
+  }
+}
+
+.speaker-detail--featured .speaker-detail__photo {
+  width: 12rem;
+  background-color: var(--color--white);
+
+  @container style(--md: true) {
+    width: 100%;
+  }
+}
+
+.speaker-detail--featured .speaker-detail__name {
+  font-size: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+}
+
+.speaker-detail__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp0-75);
+}
+
+.speaker-detail__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp3);
+  padding-block: var(--sp3) var(--sp5);
+
+  @container style(--lg: true) {
+    &.speaker-detail__body--split {
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+      gap: var(--sp4);
+      align-items: start;
+    }
+  }
+}
+
+/*
+ * The talk aside: a small label, the session card (node--session--card),
+ * then Get tickets. Before there is a session page it carries the title,
+ * day/time/room and the abstract instead.
+ */
+.speaker-detail--featured .speaker-detail__talk {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp1);
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.speaker-detail__talk-heading {
+  margin: 0;
+  color: var(--color--night-40);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.speaker-detail__talk-title {
+  margin: 0;
+  color: var(--color--night-5);
+  font-weight: 700;
+  font-size: 1.375rem;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+/* On --lg the aside follows the reader down the bio. */
+.speaker-detail__body--split .speaker-detail__talk {
+  @container style(--lg: true) {
+    position: sticky;
+    top: calc(var(--dac-header-height, 0px) + var(--sp1-5));
+  }
+}
+
+.speaker-detail--featured .speaker-detail__bio {
+  margin-top: 0;
+}
+
+.speaker-detail__body--split .speaker-detail__bio {
+  font-size: 1.0625rem;
+}
+
+/* The sessions list, when there is one, keeps its rule above it. */
+.speaker-detail--featured .speaker-detail__sessions {
+  margin-top: 0;
+  margin-bottom: var(--sp5);
+}
+
+/*
+ * The closing call to action, bled the same way as the band above instead
+ * of the component's 100vw breakout, which shifts beside the admin sidebar
+ * (the editors preview this page there before it is published). Its inner
+ * .container would otherwise be 94% of the already-contained article.
+ */
+.speaker-detail--featured .dac-closing-cta {
+  right: auto;
+  left: auto;
+  width: auto;
+  margin-inline: 0;
+  border-image-source: linear-gradient(var(--neutral-dark), var(--neutral-dark));
+  border-image-slice: fill 0;
+  border-image-outset: 0 50vw;
+
+  & .dac-closing-cta__inner {
+    width: 100%;
+  }
 }

@@ -596,6 +596,28 @@ function drupal_india_connect_preprocess_node(array &$variables) {
     }
   }
 
+  // Day, time and room from the Program page card that links here.
+  $variables['session_slot'] = $program ? _drupal_india_connect_program_slot($node) : NULL;
+  $variables['session_is_keynote'] = $node->get('field_type')->value === 'keynote';
+
+  // Speakers with a Featured Speaker page (e.g. the keynote speaker) get
+  // that page's card under the session details. The keynote speaker's
+  // account is not public, so the Speakers row alone would not reach them.
+  $variables['#cache']['tags'][] = 'node_list:featured_speaker';
+  $account_ids = array_column($node->get('field_speakers')->getValue(), 'target_id');
+  if ($account_ids) {
+    $nids = \Drupal::entityQuery('node')
+      ->accessCheck(TRUE)
+      ->condition('type', 'featured_speaker')
+      ->condition('field_speaker_account', $account_ids, 'IN')
+      ->sort('field_weight')
+      ->execute();
+    if ($nids) {
+      $variables['session_speaker_cards'] = \Drupal::entityTypeManager()->getViewBuilder('node')
+        ->viewMultiple(\Drupal\node\Entity\Node::loadMultiple($nids), 'card');
+    }
+  }
+
   // Speaking experience is CFP data written for reviewers: only
   // administrators and Moderator+ see it.
   if (array_intersect(['administrator', 'moderator_plus'], \Drupal::currentUser()->getRoles())) {
@@ -1002,7 +1024,8 @@ function _drupal_india_connect_featured_speaker_card(array &$variables): void {
   // a larger card with the badge, and the talk in place of the bio teaser
   // once there is one, since that is what the homepage band announces.
   if ($is_keynote) {
-    $talk = _drupal_india_connect_speaker_talk($node);
+    $cache = new \Drupal\Core\Cache\CacheableMetadata();
+    $talk = _drupal_india_connect_speaker_talk($node, $cache);
     $card['card_style'] = 'keynote';
     $card['badge'] = trim((string) $node->get('field_badge')->value);
     if ($talk) {
@@ -1010,7 +1033,22 @@ function _drupal_india_connect_featured_speaker_card(array &$variables): void {
       $card['session_description'] = $talk['teaser'];
       $card['description'] = NULL;
     }
-    $card['cta_label'] = $talk ? t('Read the talk abstract') : t('Read the speaker profile');
+    // With a session page the link goes there; the photo and name still go
+    // to the speaker page.
+    if (!empty($talk['url'])) {
+      // When and where, from the Program page card that links to it.
+      if ($program = _drupal_india_connect_program_page()) {
+        $cache->addCacheableDependency($program);
+        $card['session_meta'] = _drupal_india_connect_slot_label(_drupal_india_connect_program_slot($talk['session']), TRUE);
+      }
+      $card['session_url'] = $talk['url'];
+      $card['cta_url'] = $talk['url'];
+      $card['cta_label'] = t('Read about the keynote');
+    }
+    else {
+      $card['cta_label'] = $talk ? t('Read the talk abstract') : t('Read the speaker profile');
+    }
+    $cache->applyTo($variables);
   }
 
   // The component validates its props: leave empty ones out, never NULL.
@@ -1018,12 +1056,57 @@ function _drupal_india_connect_featured_speaker_card(array &$variables): void {
 }
 
 /**
- * A Featured Speaker's talk (field_talk_title, field_talk_abstract).
+ * A Featured Speaker's keynote session: a session node of type "keynote"
+ * whose speakers include the speaker's account (field_speaker_account).
  *
- * The teaser is the abstract's summary, else the start of the abstract, as
- * the card does with body. Returns NULL when there is no talk title.
+ * Only one the current user may view: visitors get it once it is published,
+ * editors also while it is a draft, so a keynote can be previewed on live
+ * before the announcement. $cache collects what the result depends on.
  */
-function _drupal_india_connect_speaker_talk(\Drupal\node\NodeInterface $node): ?array {
+function _drupal_india_connect_speaker_session(\Drupal\node\NodeInterface $node, \Drupal\Core\Cache\CacheableMetadata $cache): ?\Drupal\node\NodeInterface {
+  $cache->addCacheTags(['node_list:session']);
+  $cache->addCacheContexts(['user.permissions']);
+  $account_id = $node->hasField('field_speaker_account') ? $node->get('field_speaker_account')->target_id : NULL;
+  if (!$account_id) {
+    return NULL;
+  }
+  $nids = \Drupal::entityQuery('node')
+    ->accessCheck(FALSE)
+    ->condition('type', 'session')
+    ->condition('field_speakers', $account_id)
+    ->condition('field_type', 'keynote')
+    ->sort('nid')
+    ->execute();
+  foreach (\Drupal\node\Entity\Node::loadMultiple($nids) as $session) {
+    $access = $session->access('view', NULL, TRUE);
+    $cache->addCacheableDependency($access);
+    if ($access->isAllowed()) {
+      $cache->addCacheableDependency($session);
+      return $session;
+    }
+  }
+  return NULL;
+}
+
+/**
+ * A Featured Speaker's talk: title, teaser, and the session page if any.
+ *
+ * Read from the speaker's keynote session (_drupal_india_connect_speaker_session()):
+ * its title and synopsis, with a link to it. A speaker without one falls
+ * back to the node's own field_talk_title and field_talk_abstract, the
+ * teaser being the abstract's summary, else its start. Returns NULL when
+ * there is no talk.
+ */
+function _drupal_india_connect_speaker_talk(\Drupal\node\NodeInterface $node, ?\Drupal\Core\Cache\CacheableMetadata $cache = NULL): ?array {
+  $cache ??= new \Drupal\Core\Cache\CacheableMetadata();
+  if ($session = _drupal_india_connect_speaker_session($node, $cache)) {
+    return [
+      'title' => $session->label(),
+      'teaser' => trim((string) $session->get('field_synopsis')->value),
+      'url' => $session->toUrl()->toString(),
+      'session' => $session,
+    ];
+  }
   if (!$node->hasField('field_talk_title')) {
     return NULL;
   }
@@ -1087,6 +1170,18 @@ function _drupal_india_connect_program_slot(\Drupal\node\NodeInterface $node): ?
 }
 
 /**
+ * A Program slot as one line: "Friday 29 January, 09:00–10:15", plus the
+ * room when asked for and known. Empty when there is no slot.
+ */
+function _drupal_india_connect_slot_label(?array $slot, bool $with_room = FALSE): string {
+  if (!$slot) {
+    return '';
+  }
+  $time = !empty($slot['start']) && !empty($slot['end']) ? $slot['start'] . '–' . $slot['end'] : '';
+  return implode(', ', array_filter([$slot['day'] ?? '', $time, $with_room ? ($slot['room'] ?? '') : '']));
+}
+
+/**
  * Variables for node--featured-speaker--full.html.twig.
  *
  * - speaker_links: the profile links (field_cta_link), each with a label
@@ -1107,20 +1202,26 @@ function _drupal_india_connect_featured_speaker(array &$variables): void {
 
   $variables['speaker_links'] = _drupal_india_connect_speaker_links($node);
 
-  // The talk (field_talk_title/_abstract): its day, time and room come from
-  // the Program page card that links here, so the page follows the program.
-  if ($talk = _drupal_india_connect_speaker_talk($node)) {
+  // The talk: the keynote session, else field_talk_title/_abstract. Its
+  // day, time and room come from the Program page card that links to the
+  // session (or, before there is one, to this page).
+  $cache = \Drupal\Core\Cache\CacheableMetadata::createFromRenderArray($variables);
+  if ($talk = _drupal_india_connect_speaker_talk($node, $cache)) {
     $program = _drupal_india_connect_program_page();
+    $session = $talk['session'] ?? NULL;
     $variables['speaker_talk'] = [
       'title' => $talk['title'],
       'is_keynote' => str_contains(mb_strtolower((string) $node->get('field_badge')->value), 'keynote'),
-      'slot' => _drupal_india_connect_program_slot($node),
+      'slot' => ($session ? _drupal_india_connect_program_slot($session) : NULL) ?? _drupal_india_connect_program_slot($node),
       'program_url' => $program?->toUrl()->toString(),
+      // The session's own card (node--session--card.html.twig).
+      'card' => $session ? \Drupal::entityTypeManager()->getViewBuilder('node')->view($session, 'card') : NULL,
     ];
     if ($program) {
-      $variables['#cache']['tags'] = array_merge($variables['#cache']['tags'] ?? [], $program->getCacheTags());
+      $cache->addCacheableDependency($program);
     }
   }
+  $cache->applyTo($variables);
 
   $account = $node->get('field_speaker_account')->entity;
   if (!$account) {
@@ -1129,6 +1230,12 @@ function _drupal_india_connect_featured_speaker(array &$variables): void {
 
   if ($node->get('body')->isEmpty() && $account->hasField('field_bio') && !$account->get('field_bio')->isEmpty()) {
     $variables['speaker_bio'] = $account->get('field_bio')->view(['label' => 'hidden']);
+  }
+
+  // A keynote speaker's page shows the keynote card beside the bio; the
+  // sessions list would only repeat it.
+  if (!empty($variables['speaker_talk']['card'])) {
+    return;
   }
 
   $view = \Drupal\views\Views::getView('sessions_by_speaker');
@@ -1230,6 +1337,13 @@ function _drupal_india_connect_session_card(array &$variables): void {
   }
 
   $facts = [];
+  // When it is on the Program page.
+  if ($program = _drupal_india_connect_program_page()) {
+    $variables['#cache']['tags'] = array_merge($variables['#cache']['tags'] ?? [], $program->getCacheTags());
+    if ($when = _drupal_india_connect_slot_label(_drupal_india_connect_program_slot($node))) {
+      $facts[] = $when;
+    }
+  }
   if ($level = $node->get('field_audience')->entity) {
     $facts[] = $level->label();
   }

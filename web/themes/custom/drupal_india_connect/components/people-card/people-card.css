@@ -370,8 +370,16 @@
 }
 
 .people-card--keynote .people-card__session-description {
+  max-width: 60ch;
   font-size: 1rem;
   text-wrap: pretty;
+}
+
+.people-card__session-meta {
+  margin: var(--sp0-75) 0 0;
+  color: var(--color--night-5);
+  font-size: 0.875rem;
+  font-weight: 700;
 }
 
 .people-card--keynote .people-card__domain {
