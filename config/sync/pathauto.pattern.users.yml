@@ -1,0 +1,14 @@
+uuid: e65973e7-c3db-459f-8f6b-4f50e1ba6f00
+langcode: en
+status: true
+dependencies:
+  module:
+    - user
+id: users
+label: Users
+type: 'canonical_entities:user'
+pattern: '/people/[user:account-name]'
+selection_criteria: {  }
+selection_logic: and
+weight: -5
+relationships: {  }
