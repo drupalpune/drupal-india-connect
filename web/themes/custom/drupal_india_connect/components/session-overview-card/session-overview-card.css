@@ -578,11 +578,34 @@
   .session-overview-card__card:not(:has(.session-overview-card__details)) .session-overview-card__foot {
     justify-content: center;
   }
+
+  /*
+   * No speakers and no details link either (e.g. a Day 3 hackathon block):
+   * there is no foot, so use the full width rather than keep an empty
+   * speaker column. The length then sits at the far right, as elsewhere.
+   */
+  .session-overview-card:not(.session-overview-card--plenary, .session-overview-card--social) .session-overview-card__card:not(:has(> .session-overview-card__foot)) {
+    grid-template-areas:
+      "head"
+      "title"
+      "meta"
+      "desc";
+    grid-template-columns: 1fr;
+  }
+
+  .session-overview-card:not(.session-overview-card--plenary, .session-overview-card--social) .session-overview-card__card:not(:has(> .session-overview-card__foot)):has(> .session-overview-card__summary) {
+    grid-template-areas:
+      "head"
+      "title"
+      "meta"
+      "desc"
+      "summary";
+  }
 }
 
 /* ---------- Panel: moderator and panelists on a plenary card ---------- */
 
-.session-overview-card--plenary .session-overview-card__card:has(> .session-overview-card__panel) {
+.session-overview-card--plenary .session-overview-card__card:has(> .session-overview-card__panel li) {
   grid-template-areas:
     "head"
     "title"
@@ -602,6 +625,15 @@
 
 /* A group with no Panel member in its slot is left out. */
 .session-overview-card__panel-group:not(:has(li)) {
+  display: none;
+}
+
+/*
+ * Canvas passes empty slots through as whitespace, so the template renders the
+ * panel on every plenary (a keynote, the Day 3 kickoff). With no Panel member
+ * at all, leave the whole panel out, rule and spacing included.
+ */
+.session-overview-card__panel:not(:has(li)) {
   display: none;
 }
 
