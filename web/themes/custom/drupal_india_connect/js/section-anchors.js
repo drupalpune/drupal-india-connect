@@ -79,6 +79,20 @@
     'from kickoff to demo in one day': 'day',
     'there’s more than one way to contribute': 'who',
     'the contribution sprint': 'sprint',
+    // Donation pages (/donate, /sponsor-a-student). Their hero buttons and
+    // "On this page" links point at these; the FAQ band is shared below.
+    'what your support enables': 'impact',
+    'open the door to open source': 'impact',
+    'how many students would you like to support?': 'amount',
+    'choose how to contribute': 'contribute',
+    'donation acknowledgement and 80g': 'acknowledgement',
+    // /sponsored-student-pass
+    'who can apply?': 'eligibility',
+    'three days of learning': 'experience',
+    'what does it cost?': 'cost',
+    'how to apply': 'apply',
+    // FAQ band on all three pages above.
+    'frequently asked questions': 'faq',
   };
 
   // Views block class => anchor id. Only used as a fallback: landing on the
