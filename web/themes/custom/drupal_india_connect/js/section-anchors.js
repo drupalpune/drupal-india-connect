@@ -79,6 +79,11 @@
     'from kickoff to demo in one day': 'day',
     'there’s more than one way to contribute': 'who',
     'the contribution sprint': 'sprint',
+    // /keynote (the keynote page). Its jump links point at these.
+    'from how people decide to what teams build': 'speaker',
+    'what it’s about': 'keynote',
+    'four parts, one story': 'unfolds',
+    'anyone who decides what gets built': 'who',
   };
 
   // Views block class => anchor id. Only used as a fallback: landing on the

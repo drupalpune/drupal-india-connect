@@ -43,6 +43,12 @@ day-3:
     theme:
       css/day-3.css: {}
 
+keynote:
+  version: 1.x
+  css:
+    theme:
+      css/keynote.css: {}
+
 session-ratings:
   version: 1.x
   css:
