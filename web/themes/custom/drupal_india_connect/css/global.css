@@ -466,6 +466,155 @@ h2.eh-heading,
 }
 
 /*
+ * After-party page, "Why a birthday" (docs/after-party/why-birthday/
+ * option-g.html): one paragraph, three dates (Info Cards with a figure as
+ * their marker) and the blog post as a Story Card, laid out as one card
+ * with the wide banner on the left and its text on the right.
+ */
+.dac-aligned-bands main .eh-section:has(.story-card) {
+  & .eh-section__header {
+    margin-bottom: var(--sp2);
+  }
+
+  & .eh-section__grid {
+    gap: 0;
+  }
+
+  & .component-grid:has(> .info-card--plain) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp1-5);
+    margin: var(--sp2) 0 var(--sp3);
+  }
+
+  & .component-grid > .info-card--plain {
+    gap: 0;
+    padding-top: var(--sp1);
+    border-top: solid 2px var(--color--night-5);
+  }
+
+  & .component-grid > .info-card--plain:last-child {
+    border-top-color: var(--color--secondary-50);
+  }
+
+  & .info-card--plain .info-card__marker {
+    color: var(--color--primary-50);
+    font-weight: 800;
+    font-size: clamp(2rem, 1.4rem + 2vw, 3rem);
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  & .info-card--plain:last-child .info-card__marker {
+    color: var(--color--secondary-40);
+  }
+
+  & .info-card--plain .info-card__title {
+    margin-top: var(--sp0-5);
+    color: var(--color--night-5);
+    font-weight: 600;
+    font-size: 1rem;
+  }
+
+  & .info-card--plain .info-card__body,
+  & .info-card--plain .info-card__body p {
+    margin: var(--sp0-25) 0 0;
+    color: var(--color--night-40);
+    font-size: 0.95rem;
+  }
+
+  & .info-card--plain .info-card__body p {
+    margin: 0;
+  }
+
+  /* The blog post: one card, banner first, then its label and text. */
+  & .story-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    overflow: hidden;
+    border: solid 1px var(--color--night-90);
+    border-radius: 0.75rem;
+    background-color: var(--color--white);
+  }
+
+  & .story-card__card {
+    display: contents;
+  }
+
+  & .story-card__media {
+    grid-row: 1;
+  }
+
+  & .story-card__image {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 8 / 3;
+    object-fit: cover;
+  }
+
+  & .story-card__label {
+    grid-row: 2;
+    padding: var(--sp2) var(--sp2) 0;
+    color: var(--color--night-40);
+    letter-spacing: 0.14em;
+  }
+
+  & .story-card__content {
+    grid-row: 3;
+    gap: var(--sp0-75);
+    padding: var(--sp0-75) var(--sp2) var(--sp2);
+  }
+
+  & .story-card__title {
+    font-size: 1.25rem;
+    line-height: 1.25;
+  }
+
+  & .story-card__teaser {
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  & .story-card__actions {
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 700px) {
+  .dac-aligned-bands main .eh-section:has(.story-card) .component-grid:has(> .info-card--plain) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 860px) {
+  .dac-aligned-bands main .eh-section:has(.story-card) {
+    & .story-card {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      grid-template-rows: 1fr auto auto 1fr;
+    }
+
+    & .story-card__media {
+      grid-column: 1;
+      grid-row: 1 / -1;
+    }
+
+    & .story-card__image {
+      height: 100%;
+    }
+
+    & .story-card__label {
+      grid-column: 2;
+      grid-row: 2;
+    }
+
+    & .story-card__content {
+      grid-column: 2;
+      grid-row: 3;
+    }
+  }
+}
+
+/*
  * Panel pages on tablets (below --lg). event_horizon applies a section's
  * 67-33 / 33-67 split from --md, which squeezes the "At a glance" fact panel
  * and the numbered-list intro into a narrow column, and a 50-50 split
