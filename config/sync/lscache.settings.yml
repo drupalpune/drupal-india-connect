@@ -3,7 +3,7 @@ _core:
 enabled: true
 default_ttl: 3600
 tag_prefix: ''
-tag_filter: true
+tag_filter: false
 debug: false
 private_cache:
   enabled: false
