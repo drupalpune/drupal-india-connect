@@ -159,22 +159,6 @@
   padding-block: 0;
 }
 
-.dac-keynote main .eh-section:has(.dac-photo) .eh-section__header {
-  margin: 0;
-  padding-top: var(--sp1-5);
-}
-
-.dac-keynote main .eh-section:has(.dac-photo) .eh-section__header p {
-  margin: 0.85rem 0;
-  color: var(--kn-on-dark-body);
-  font-size: 0.85rem;
-}
-
-.dac-keynote main .eh-section:has(.dac-photo) .eh-section__header a {
-  color: var(--kn-on-dark-body);
-  text-decoration-color: hsl(var(--color--primary-hue) 40% 83% / 0.4);
-}
-
 .dac-keynote main .eh-section__grid:has(> .dac-photo) {
   align-items: center;
   gap: clamp(var(--sp2), 4vw, var(--sp4));
