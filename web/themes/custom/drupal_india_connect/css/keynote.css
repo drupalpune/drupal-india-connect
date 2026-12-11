@@ -1,0 +1,857 @@
+/*
+ * Keynote page (/keynote), body class dac-keynote.
+ *
+ * Brings the built Canvas page to its approved mockup
+ * (docs/program/keynote/mockup/option-c.html), which the client signed
+ * off. Values here are the mockup's own: its type scale, spacing and
+ * column proportions, so the built page measures the same. Scoped to this
+ * one page. The page is also a dac-panel-page (sentence-case headings, one
+ * left edge for every band, global.css).
+ *
+ * Sections carry no ids or classes of their own, so they are targeted by
+ * what they contain: the hero holds the Photo, the jump-link bar the Jump
+ * links, the speaker band the steps grid, the keynote band the h3, the
+ * four parts the numbered list, the audiences the cards with icons, the
+ * closing band its secondary background.
+ */
+
+.dac-keynote {
+  --kn-body: clamp(1rem, 0.9rem + 0.35vw, 1.2rem);
+  --kn-heading: var(--color--night-5);
+  --kn-text: var(--color--night-30);
+  --kn-lede: var(--color--night-15);
+  --kn-muted: var(--color--night-40);
+  --kn-on-dark-body: hsl(var(--color--primary-hue) 40% 83%);
+  --kn-on-dark-accent: hsl(var(--color--primary-hue) 85% 77%);
+  --kn-rule-dark: hsl(var(--color--primary-hue) 40% 83% / 0.2);
+  --kn-hairline: hsl(var(--color--primary-hue) 30% 92%);
+  --kn-tint: hsl(var(--color--primary-hue) 92% 96%);
+  --kn-band-pad: clamp(4rem, 6vw, 5.5rem);
+  --kn-row-gap: clamp(2rem, 5vw, 5rem);
+}
+
+/* ------------------------------------------------------------------ */
+/* Bands: one left edge, the mockup's padding and tint.                 */
+/* ------------------------------------------------------------------ */
+
+/* Sections without a background break out to the full width like the
+ * coloured bands, so every band starts on the same line (as on Day 3). */
+.dac-keynote main .eh-section:not(.eh-section--full-width) {
+  width: calc(100vw - var(--scrollbar-width));
+  margin-inline: calc(50% - 50vw + (var(--scrollbar-width) / 2));
+}
+
+.dac-keynote main .eh-section:not(.eh-section--full-width) > .eh-section__inner {
+  max-width: var(--layout--max-width);
+  margin-inline: auto;
+  padding-inline: clamp(var(--sp1), 3vw, var(--sp2));
+}
+
+.dac-keynote main .eh-section.eh-section--pt-64 {
+  padding-top: var(--kn-band-pad);
+}
+
+.dac-keynote main .eh-section.eh-section--pb-64 {
+  padding-bottom: var(--kn-band-pad);
+}
+
+.dac-keynote main .eh-section--bg-accent,
+.dac-keynote main .eh-section__bg-overlay--accent {
+  background-color: var(--kn-tint);
+}
+
+/* Groups space their children with margins below, as the mockup does. */
+.dac-keynote main .eh-section .eh-group--column {
+  gap: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Type: eyebrow with its rule, section headings, body copy.             */
+/* ------------------------------------------------------------------ */
+.dac-keynote main .eh-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp0-75);
+  margin: 0 0 var(--sp1);
+  line-height: 1.55;
+}
+
+.dac-keynote main .eh-eyebrow:not(.eh-eyebrow--muted) {
+  /* The mockup's eyebrows sit on a line of body text, which puts space
+   * above them that grows with the body size: none at 16px, 11px at its
+   * largest (19.2px). */
+  margin-top: calc(0.5rem + (var(--kn-body) - 1rem) * 0.94);
+}
+
+.dac-keynote main .eh-section:has(.dac-photo) .eh-section__grid > .eh-group > .eh-eyebrow {
+  margin-top: calc((var(--kn-body) - 1rem) * 3.44);
+}
+
+.dac-keynote main .eh-section:has(.dac-photo) .eh-group .eh-group:has(> h2) > .eh-eyebrow {
+  margin-top: 0;
+}
+
+.dac-keynote main .eh-eyebrow::before {
+  content: "";
+  width: 1.5rem;
+  height: 2px;
+  background-color: currentColor;
+}
+
+/* Eyebrows on navy are pale blue in the mockup, not the orange default. */
+.dac-keynote main .eh-section--dark-background .eh-eyebrow--on-dark {
+  color: var(--kn-on-dark-accent);
+}
+
+.dac-keynote main h2.eh-heading,
+.dac-keynote main h3.eh-heading {
+  text-wrap: pretty;
+}
+
+.dac-keynote main h2.eh-heading {
+  max-width: 24ch;
+  margin: 0 0 var(--sp1-5);
+  color: var(--kn-heading);
+  font-size: clamp(1.75rem, 1.25rem + 1.4vw, 2.5rem);
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+.dac-keynote main .eh-section--dark-background h2.eh-heading,
+.dac-keynote main .eh-section--bg-secondary h2.eh-heading {
+  color: var(--color--white);
+}
+
+.dac-keynote main .eh-heading__highlight {
+  display: block;
+  color: var(--color--secondary-40);
+}
+
+.dac-keynote main .eh-section--dark-background .eh-heading__highlight {
+  color: var(--color--secondary-50);
+}
+
+.dac-keynote main .eh-text p {
+  margin: 0;
+  color: var(--kn-text);
+  font-size: var(--kn-body);
+  line-height: 1.55;
+}
+
+.dac-keynote main .eh-text--size-lg p {
+  color: var(--kn-lede);
+  font-size: calc(var(--kn-body) * 1.15);
+}
+
+/* ------------------------------------------------------------------ */
+/* 1. Hero: the speaker first, the talk in a panel, the photo on an     */
+/* orange wedge.                                                         */
+/* ------------------------------------------------------------------ */
+.dac-keynote main .eh-section:has(.dac-photo) {
+  overflow: hidden;
+  padding-block: 0;
+}
+
+.dac-keynote main .eh-section:has(.dac-photo) .eh-section__header {
+  margin: 0;
+  padding-top: var(--sp1-5);
+}
+
+.dac-keynote main .eh-section:has(.dac-photo) .eh-section__header p {
+  margin: 0.85rem 0;
+  color: var(--kn-on-dark-body);
+  font-size: 0.85rem;
+}
+
+.dac-keynote main .eh-section:has(.dac-photo) .eh-section__header a {
+  color: var(--kn-on-dark-body);
+  text-decoration-color: hsl(var(--color--primary-hue) 40% 83% / 0.4);
+}
+
+.dac-keynote main .eh-section__grid:has(> .dac-photo) {
+  align-items: center;
+  gap: clamp(var(--sp2), 4vw, var(--sp4));
+  padding-block: clamp(var(--sp3), 5vw, var(--sp5)) clamp(var(--sp4), 6vw, 6rem);
+}
+
+@container style(--md: true) {
+  .dac-keynote main .eh-section__grid:has(> .dac-photo) {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+}
+
+.dac-keynote main .eh-section:has(.dac-photo) .eh-eyebrow {
+  color: var(--kn-on-dark-accent);
+}
+
+.dac-keynote main .eh-section:has(.dac-photo) h1.eh-heading {
+  margin: 0;
+  color: var(--color--white);
+  font-size: clamp(3rem, 1.5rem + 5vw, 6rem);
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  text-transform: none;
+}
+
+/* The surname is the heading's highlight, so it takes its own line. */
+.dac-keynote main .eh-section:has(.dac-photo) h1 .eh-heading__highlight {
+  color: var(--color--white);
+}
+
+.dac-keynote main .eh-section:has(.dac-photo) .eh-text--size-xl {
+  margin-top: var(--sp1-5);
+}
+
+.dac-keynote main .eh-section:has(.dac-photo) .eh-text--size-xl p {
+  color: var(--color--white);
+  font-size: calc(var(--kn-body) * 1.2);
+}
+
+.dac-keynote main .eh-section:has(.dac-photo) .eh-text--size-xl strong {
+  font-weight: 500;
+}
+
+.dac-keynote main .eh-section:has(.dac-photo) .eh-text--size-xl + .eh-text {
+  margin-top: var(--sp0-25);
+}
+
+.dac-keynote main .eh-section:has(.dac-photo) .eh-text--size-xl + .eh-text p {
+  color: var(--kn-on-dark-body);
+  font-size: calc(var(--kn-body) * 0.96);
+}
+
+/* The talk: a translucent panel inside the band. */
+.dac-keynote main .eh-section:has(.dac-photo) .eh-group .eh-group:has(> h2) {
+  align-self: stretch;
+  margin-top: clamp(var(--sp2), 4vw, var(--sp3));
+  padding: clamp(var(--sp1-5), 3vw, var(--sp2));
+  border-radius: var(--radius-lg, 0.5rem);
+  background-color: rgb(255 255 255 / 0.06);
+}
+
+.dac-keynote main .eh-section:has(.dac-photo) .eh-group .eh-group:has(> h2) > .eh-eyebrow {
+  margin-bottom: var(--sp0-75);
+  letter-spacing: 0.14em;
+}
+
+.dac-keynote main .eh-section:has(.dac-photo) .eh-group .eh-group:has(> h2) > .eh-eyebrow::before {
+  display: none;
+}
+
+.dac-keynote main .eh-section:has(.dac-photo) h2.eh-heading {
+  max-width: none;
+  margin: 0;
+  color: var(--color--white);
+  font-size: clamp(1.6rem, 1rem + 1.8vw, 2.4rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.dac-keynote main .eh-section:has(.dac-photo) .eh-text--size-lg {
+  margin-top: var(--sp0-75);
+}
+
+.dac-keynote main .eh-section:has(.dac-photo) .eh-text--size-lg p {
+  color: var(--kn-on-dark-body);
+  font-size: calc(var(--kn-body) * 1.05);
+}
+
+/* When and where: two items with their icons. */
+.dac-keynote main .eh-section:has(.dac-photo) .eh-group .eh-text--size-sm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp0-5) var(--sp1-5);
+  margin-top: var(--sp1-5);
+}
+
+.dac-keynote main .eh-section:has(.dac-photo) .eh-group .eh-text--size-sm p {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp0-5);
+  color: var(--color--white);
+  font-size: 0.95rem;
+}
+
+.dac-keynote main .eh-section:has(.dac-photo) .eh-group .eh-text--size-sm p::before {
+  content: "";
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  background-color: var(--kn-on-dark-accent);
+  mask: url("../icons/phosphor/regular/calendar.svg") center / contain no-repeat;
+}
+
+.dac-keynote main .eh-section:has(.dac-photo) .eh-group .eh-text--size-sm p + p::before {
+  mask-image: url("../icons/phosphor/regular/map-pin.svg");
+}
+
+.dac-keynote main .eh-section:has(.dac-photo) .eh-group--row {
+  gap: var(--sp1);
+  margin-top: var(--sp2);
+}
+
+/* Buttons at the mockup's size. */
+.dac-keynote main .eh-button {
+  padding: 0.85rem 1.4rem;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.dac-keynote main .eh-section--dark-background .eh-button--secondary-inverted {
+  border-color: hsl(var(--color--primary-hue) 40% 83% / 0.5);
+}
+
+/* Portrait: natural colour, 4:5, over an orange wedge. */
+.dac-keynote main .eh-section:has(.dac-photo) .dac-photo {
+  isolation: isolate;
+}
+
+.dac-keynote main .eh-section:has(.dac-photo) .dac-photo::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 8% -6% -6% 12%;
+  background-color: var(--color--secondary-50);
+  clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%);
+  transition: transform 0.3s ease;
+}
+
+.dac-keynote main .eh-section:has(.dac-photo) .dac-photo:hover::before {
+  transform: translate(-0.5rem, -0.5rem);
+}
+
+.dac-keynote main .eh-section:has(.dac-photo) .dac-photo__figure {
+  border-radius: var(--radius-xl, 0.75rem);
+}
+
+.dac-keynote main .eh-section:has(.dac-photo) .dac-photo__image {
+  aspect-ratio: 4 / 5;
+}
+
+.dac-keynote main .eh-section:has(.dac-photo) .dac-photo__tag {
+  position: absolute;
+  bottom: var(--sp1);
+  left: var(--sp1);
+  max-width: none;
+  padding: 0.4rem 0.65rem;
+  border: 0;
+  border-radius: var(--radius-sm, 0.25rem);
+  color: var(--kn-heading);
+  background-color: var(--color--white);
+  line-height: 1.55;
+}
+
+.dac-keynote main .eh-section:has(.dac-photo) .dac-photo__tag,
+.dac-keynote main .eh-section:has(.dac-photo) .dac-photo__tag span {
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@container style(--md: false) {
+  .dac-keynote main .eh-section__grid:has(> .dac-photo) > .dac-photo {
+    order: -1;
+    max-width: 26rem;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 2. Jump links: a bar pinned under the site header.                    */
+/* ------------------------------------------------------------------ */
+.dac-keynote main .eh-section:has(> .eh-section__inner .dac-anchor-nav) {
+  position: sticky;
+  z-index: 5;
+  top: var(--dac-header-height, 5rem);
+  border-bottom: solid 1px var(--kn-hairline);
+  background-color: rgb(255 255 255 / 0.94);
+  backdrop-filter: blur(10px);
+}
+
+.dac-keynote main .eh-section__grid:has(> .dac-anchor-nav) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp2);
+  height: 3.5rem;
+}
+
+.dac-keynote main .dac-anchor-nav {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0;
+  border-top: 0;
+  scrollbar-width: none;
+}
+
+.dac-keynote main .dac-anchor-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.dac-keynote main .dac-anchor-nav__list {
+  flex-wrap: nowrap;
+  gap: var(--sp2);
+}
+
+.dac-keynote main .dac-anchor-nav__link {
+  display: inline-block;
+  padding-block: 0.4rem;
+  line-height: 1.55;
+  border-bottom: solid 2px transparent;
+  color: var(--kn-text);
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.dac-keynote main .dac-anchor-nav__link:hover {
+  border-bottom-color: var(--color--secondary-50);
+  color: var(--color--primary-50);
+}
+
+
+/* ------------------------------------------------------------------ */
+/* Editorial rows: heading column beside the content, which stays in    */
+/* view while the content scrolls.                                       */
+/* ------------------------------------------------------------------ */
+.dac-keynote main .eh-section__grid--cols-33-67,
+.dac-keynote main .eh-section__grid--cols-67-33:has(.component-grid--list) {
+  gap: var(--kn-row-gap);
+}
+
+@container style(--md: true) {
+  .dac-keynote main .eh-section__grid--cols-33-67 {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+  }
+
+  .dac-keynote main .eh-section__grid--cols-33-67 > .eh-group:first-child {
+    position: sticky;
+    top: calc(var(--dac-header-height, 5rem) + 5rem);
+  }
+}
+
+.dac-keynote main .eh-section__grid--cols-33-67 > .eh-group:first-child h2 + .eh-text p {
+  color: var(--kn-text);
+}
+
+/* ------------------------------------------------------------------ */
+/* 3. Meet the speaker: pull quote, bio, and his path as dots on a line. */
+/* ------------------------------------------------------------------ */
+.dac-keynote main .eh-blockquote {
+  margin: 0 0 var(--sp1);
+  padding: 0;
+  border: 0;
+}
+
+.dac-keynote main .eh-blockquote > svg,
+.dac-keynote main .eh-blockquote__footer {
+  display: none;
+}
+
+.dac-keynote main .eh-blockquote__body {
+  padding: 0;
+}
+
+.dac-keynote main .eh-blockquote__text {
+  margin: 0;
+  color: var(--kn-heading);
+  font-style: normal;
+  font-weight: 600;
+  font-size: clamp(1.6rem, 1rem + 1.8vw, 2.3rem);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.dac-keynote main .eh-blockquote__text::before,
+.dac-keynote main .eh-blockquote__text::after {
+  color: var(--color--secondary-50);
+}
+
+.dac-keynote main .eh-blockquote__text::before { content: "\201C"; }
+.dac-keynote main .eh-blockquote__text::after { content: "\201D"; }
+
+.dac-keynote main .eh-group:has(> .eh-blockquote) > .eh-text {
+  margin-bottom: var(--sp1);
+}
+
+.dac-keynote main .component-grid--steps {
+  width: 100%;
+  margin-top: var(--sp1-5);
+}
+
+.dac-keynote main .component-grid--steps > .info-card {
+  gap: 0;
+  padding: 0 0 var(--sp1) var(--sp2);
+}
+
+.dac-keynote main .component-grid--steps > .info-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: 0.9rem;
+  height: 0.9rem;
+  border: solid 2px var(--color--primary-50);
+  border-radius: 50%;
+  background-color: var(--color--white);
+}
+
+.dac-keynote main .component-grid--steps > .info-card--secondary::before {
+  border-color: var(--color--secondary-50);
+  background-color: var(--color--secondary-50);
+}
+
+.dac-keynote main .component-grid--steps > .info-card:not(:last-child)::after {
+  top: 0.9rem;
+  bottom: 0;
+  left: calc(0.45rem - 1px);
+  background-color: var(--kn-hairline);
+}
+
+.dac-keynote main .component-grid--steps .info-card__title {
+  margin: 0 0 var(--sp0-25);
+  color: var(--kn-heading);
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.25;
+}
+
+.dac-keynote main .component-grid--steps .info-card__body,
+.dac-keynote main .component-grid--steps .info-card__body p {
+  margin: 0;
+  color: var(--kn-muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+@container style(--md: true) {
+  .dac-keynote main .component-grid.component-grid--steps {
+    gap: var(--sp1);
+  }
+
+  .dac-keynote main .component-grid--steps > .info-card {
+    padding: var(--sp2) 0 0;
+  }
+
+  /* One line from the first dot to the last. */
+  .dac-keynote main .component-grid--steps > .info-card:not(:last-child)::after {
+    top: calc(0.45rem - 1px);
+    right: calc(-1 * var(--sp1));
+    bottom: auto;
+    left: 0.9rem;
+    width: auto;
+    height: 2px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 4. About the keynote: the title large, the three reasons each under  */
+/* a heavy rule.                                                         */
+/* ------------------------------------------------------------------ */
+.dac-keynote main h3.eh-heading {
+  margin: 0 0 var(--sp1-5);
+  color: var(--kn-heading);
+  font-size: clamp(2rem, 1.2rem + 2.6vw, 3.25rem);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  text-transform: none;
+}
+
+.dac-keynote main h3.eh-heading + .eh-text--size-lg p {
+  font-size: calc(var(--kn-body) * 1.2);
+}
+
+.dac-keynote main h3.eh-heading ~ .eh-text--size-normal {
+  margin-top: 1.2rem;
+}
+
+.dac-keynote main .eh-eyebrow--muted {
+  margin: var(--sp2-5) 0 var(--sp2-5);
+  letter-spacing: 0.14em;
+}
+
+.dac-keynote main .eh-eyebrow--muted::before {
+  display: none;
+}
+
+.dac-keynote main .component-grid--columns-3:has(> .info-card--plain) {
+  width: 100%;
+  gap: var(--sp2);
+}
+
+.dac-keynote main .component-grid--columns-3 > .info-card--plain {
+  gap: 0;
+  padding-top: var(--sp1);
+  border-top: solid 2px var(--kn-heading);
+}
+
+.dac-keynote main .component-grid--columns-3 > .info-card--plain .info-card__title {
+  margin: 0 0 var(--sp0-25);
+  color: var(--kn-heading);
+  font-size: var(--kn-body);
+  line-height: 1.25;
+}
+
+.dac-keynote main .component-grid--columns-3 > .info-card--plain .info-card__body,
+.dac-keynote main .component-grid--columns-3 > .info-card--plain .info-card__body p {
+  margin: 0;
+  color: var(--kn-text);
+  font-size: 0.975rem;
+  line-height: calc(var(--kn-body) * 1.55);
+}
+
+/* ------------------------------------------------------------------ */
+/* 5. How the keynote unfolds: numbered circles joined by a line, and   */
+/* the format beside them.                                               */
+/* ------------------------------------------------------------------ */
+@container style(--md: true) {
+  .dac-keynote main .eh-section__grid--cols-67-33:has(.component-grid--list) {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: var(--kn-row-gap);
+  }
+}
+
+.dac-keynote main .eh-section--dark-background .component-grid--list {
+  width: 100%;
+  margin-top: 0;
+}
+
+.dac-keynote main .eh-section--dark-background .component-grid--list > .info-card {
+  position: relative;
+  display: block;
+  padding: 0 0 var(--sp2) 3.25rem;
+  border: 0;
+}
+
+.dac-keynote main .eh-section--dark-background .component-grid--list > .info-card:last-child {
+  padding-bottom: 0;
+}
+
+.dac-keynote main .eh-section--dark-background .component-grid--list > .info-card:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 2.5rem;
+  bottom: 0.25rem;
+  left: calc(1.125rem - 1px);
+  width: 2px;
+  background-color: var(--kn-rule-dark);
+}
+
+.dac-keynote main .eh-section--dark-background .component-grid--list .info-card__marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  color: var(--color--white);
+  background-color: var(--color--primary-50);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+}
+
+.dac-keynote main .eh-section--dark-background .component-grid--list .info-card--secondary .info-card__marker {
+  background-color: var(--color--secondary-40);
+}
+
+.dac-keynote main .eh-section--dark-background .component-grid--list > .info-card:first-child .info-card__title {
+  margin-top: 0;
+}
+
+.dac-keynote main .eh-section--dark-background .component-grid--list .info-card__title {
+  margin: 0.2rem 0 var(--sp0-25);
+  color: var(--color--white);
+  font-weight: 700;
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+
+.dac-keynote main .eh-section--dark-background .component-grid--list .info-card__body,
+.dac-keynote main .eh-section--dark-background .component-grid--list .info-card__body p {
+  margin: 0;
+  color: var(--kn-on-dark-body);
+  font-size: 0.975rem;
+  line-height: 1.55;
+}
+
+/* The format: three figures in one translucent strip, on phones too. */
+.dac-keynote main .eh-section--dark-background .component-grid--columns-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  overflow: hidden;
+  gap: 0;
+  border-radius: var(--radius-xl, 0.75rem);
+  background-color: rgb(255 255 255 / 0.06);
+}
+
+.dac-keynote main .eh-section--dark-background .component-grid--columns-3 > .info-card {
+  display: block;
+  padding: var(--sp1-5) var(--sp1);
+  border: 0;
+  border-right: solid 1px hsl(var(--color--primary-hue) 40% 83% / 0.18);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.dac-keynote main .eh-section--dark-background .component-grid--columns-3 > .info-card:last-child {
+  border-right: 0;
+}
+
+.dac-keynote main .eh-section--dark-background .component-grid--columns-3 .info-card__marker {
+  display: block;
+  color: var(--color--white);
+  font-weight: 800;
+  font-size: 2.25rem;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.dac-keynote main .eh-section--dark-background .component-grid--columns-3 .info-card__title {
+  margin: var(--sp0-5) 0 0;
+  color: var(--kn-on-dark-body);
+  font-weight: 500;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+/* What it feels like: an outlined note, its text set as a paragraph. */
+.dac-keynote main .eh-section--dark-background .eh-group > .info-card {
+  display: block;
+  height: auto;
+  margin-top: var(--sp1-5);
+  padding: var(--sp1-5);
+  border: solid 1px hsl(var(--color--primary-hue) 40% 83% / 0.18);
+  border-radius: var(--radius-xl, 0.75rem);
+  background: none;
+  box-shadow: none;
+}
+
+.dac-keynote main .eh-section--dark-background .eh-group > .info-card .info-card__pill {
+  display: block;
+  margin: 0 0 var(--sp0-5);
+  padding: 0;
+  color: var(--kn-on-dark-accent);
+  background: none;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  line-height: 1.55;
+}
+
+.dac-keynote main .eh-section--dark-background .eh-group > .info-card .info-card__title {
+  margin: 0;
+  color: var(--kn-on-dark-body);
+  font-weight: 400;
+  font-size: var(--kn-body);
+  line-height: 1.55;
+}
+
+/* ------------------------------------------------------------------ */
+/* 6. Who it's for: a check before each audience.                        */
+/* ------------------------------------------------------------------ */
+.dac-keynote main .eh-section__grid--cols-33-67 > .eh-group:first-child h2 + .eh-text {
+  margin-top: 0;
+  margin-bottom: var(--kn-body);
+}
+
+.dac-keynote main .component-grid--columns-2:has(> .info-card--plain) {
+  gap: var(--sp2) var(--sp3);
+}
+
+.dac-keynote main .component-grid--columns-2 > .info-card--plain:has(.info-card__icon) {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0 var(--sp0-75);
+}
+
+.dac-keynote main .component-grid--columns-2 .info-card__icon {
+  grid-row: 1 / span 2;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: 0.05rem;
+  padding: 0;
+  border: 0;
+  color: var(--color--primary-50);
+  background: none;
+}
+
+.dac-keynote main .component-grid--columns-2 .info-card__icon .ph-icon,
+.dac-keynote main .component-grid--columns-2 .info-card__icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.dac-keynote main .component-grid--columns-2 .info-card--plain > :not(.info-card__icon) {
+  grid-column: 2;
+}
+
+.dac-keynote main .component-grid--columns-2 .info-card__title {
+  margin: 0;
+  color: var(--kn-heading);
+  font-weight: 700;
+  font-size: var(--kn-body);
+  line-height: 1.55;
+}
+
+.dac-keynote main .component-grid--columns-2 .info-card__body,
+.dac-keynote main .component-grid--columns-2 .info-card__body p {
+  margin: var(--sp0-25) 0 0;
+  color: var(--kn-text);
+  font-size: 0.975rem;
+  line-height: 1.55;
+}
+
+.dac-keynote main .component-grid--columns-2 .info-card__body p {
+  margin: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* 7. Closing band: heading and line on the left, buttons on the right. */
+/* ------------------------------------------------------------------ */
+.dac-keynote main .eh-section--bg-secondary .eh-section__grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--sp2);
+}
+
+.dac-keynote main .eh-section--bg-secondary h2.eh-heading {
+  max-width: 22ch;
+  margin: 0;
+}
+
+.dac-keynote main .eh-section--bg-secondary .eh-text {
+  margin-top: var(--sp1);
+}
+
+.dac-keynote main .eh-section--bg-secondary .eh-text p {
+  max-width: 44ch;
+  color: var(--color--white);
+}
+
+.dac-keynote main .eh-section--bg-secondary .eh-group--row {
+  align-self: end;
+  gap: var(--sp1);
+}
+
+.dac-keynote main .eh-section--bg-secondary .eh-button--primary-inverted {
+  border-color: var(--color--white);
+  color: var(--kn-heading);
+  background-color: var(--color--white);
+}
+
+.dac-keynote main .eh-section--bg-secondary .eh-button--primary-inverted:hover {
+  background-color: var(--color--sky-97);
+}
+
+.dac-keynote main .eh-section--bg-secondary .eh-button--secondary-inverted {
+  border-color: rgb(255 255 255 / 0.6);
+}
