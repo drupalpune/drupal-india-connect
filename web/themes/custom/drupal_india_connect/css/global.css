@@ -444,6 +444,28 @@ h2.eh-heading,
 }
 
 /*
+ * Pages with the class dac-aligned-bands (set by alias in
+ * drupal_india_connect_preprocess_html()): sections without a background
+ * break out to the full width like the coloured bands and take the same
+ * measure and side margins, so every band starts on one line. The Day 3
+ * page does the same in day-3.css.
+ */
+.dac-aligned-bands main .eh-section:not(.eh-section--full-width) {
+  width: calc(100vw - var(--scrollbar-width));
+  margin-inline: calc(50% - 50vw + (var(--scrollbar-width) / 2));
+}
+
+.dac-aligned-bands main .eh-section:not(.eh-section--full-width) > .eh-section__inner {
+  max-width: var(--layout--max-width);
+  margin-inline: auto;
+  padding-inline: var(--sp1);
+
+  @container style(--md: true) {
+    padding-inline: var(--sp2);
+  }
+}
+
+/*
  * Panel pages on tablets (below --lg). event_horizon applies a section's
  * 67-33 / 33-67 split from --md, which squeezes the "At a glance" fact panel
  * and the numbered-list intro into a narrow column, and a 50-50 split

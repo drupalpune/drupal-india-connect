@@ -22,6 +22,12 @@ function drupal_india_connect_preprocess_html(array &$variables) {
   if (in_array(\Drupal::service('path_alias.manager')->getAliasByPath(\Drupal::service('path.current')->getPath()), _drupal_india_connect_panel_page_aliases(), TRUE)) {
     $variables['attributes']['class'][] = 'dac-panel-page';
   }
+  // Pages whose bands share one left edge like the panel pages, but keep
+  // their headings' case: sections without a background lose their second
+  // inset (global.css).
+  if (in_array(\Drupal::service('path_alias.manager')->getAliasByPath(\Drupal::service('path.current')->getPath()), ['/conference/after-party'], TRUE)) {
+    $variables['attributes']['class'][] = 'dac-aligned-bands';
+  }
   // The Day 3 landing page carries its approved mockup's finer styling
   // (docs/day-3/hackathon-page), scoped to that one page.
   if (\Drupal::service('path_alias.manager')->getAliasByPath(\Drupal::service('path.current')->getPath()) === '/contribution-innovation-day') {
