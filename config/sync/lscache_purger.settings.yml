@@ -1,0 +1,8 @@
+_core:
+  default_config_hash: s3w0Ur70e5OYNevpHsw-6Xm2WlP2k-Xu0BMcVCWU_oA
+purge_host: 'https://drupalasia.org'
+purge_host_header: ''
+timeout: 4
+purge_strategy: auto
+unmappable_fallback: none
+static_url_map: {  }

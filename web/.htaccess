@@ -2,6 +2,23 @@
 # Apache/PHP/Drupal settings:
 #
 
+# LiteSpeed page cache for anonymous visitors. The host allows only 20 new
+# database connections a second across the hosting account, and every
+# request PHP serves opens one, so pages LiteSpeed serves from its cache keep
+# crawler bursts under that limit. The lscache module decides what may be
+# cached; dac_lscache empties the cache after a full Drupal cache clear.
+# No-op on servers without LiteSpeed (DDEV).
+<IfModule LiteSpeed>
+  CacheLookup public on
+  # Headers must reach LiteSpeed before the body, or it never caches.
+  php_flag output_buffering off
+  # Anyone with a Drupal session (editors, admins) always goes to PHP, so a
+  # logged-in user is never handed the cached anonymous page.
+  RewriteEngine on
+  RewriteCond %{HTTP_COOKIE} (^|;\s*)S?SESS[a-zA-Z0-9_-]+= [NC]
+  RewriteRule .* - [E=Cache-Control:no-cache]
+</IfModule>
+
 # Protect files and directories from prying eyes.
 <FilesMatch "\.(engine|inc|install|make|module|profile|po|sh|.*sql|theme|twig|tpl(\.php)?|xtmpl|yml)(~|\.sw[op]|\.bak|\.orig|\.save)?$|^(\.(?!well-known).*|Entries.*|Repository|Root|Tag|Template|composer\.(json|lock)|web\.config|error_log|yarn\.lock|package(-lock)?\.json)$|^#.*#$|\.php(~|\.sw[op]|\.bak|\.orig|\.save)$">
   <IfModule mod_authz_core.c>

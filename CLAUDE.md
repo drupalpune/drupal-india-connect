@@ -287,6 +287,27 @@ write it into an iframe — an iframe also gives a real narrow viewport for
 mobile work, which a desktop browser window cannot go below ~500px to
 reach.
 
+## Live pages come from LiteSpeed's cache
+
+The host allows 20 new DB connections a second for the whole account
+(shared with another site), and every request PHP serves opens one, page
+cache hits included. So anonymous pages are cached by LiteSpeed in front of
+PHP: `drupal/lscache` sets the headers, `lscache_purger` purges a page's URL
+when its content changes, and `web/.htaccess` turns the cache on and skips
+it for anyone with a Drupal session cookie. `x-litespeed-cache: hit|miss`
+shows what a request got; `?v=$RANDOM` still bypasses it.
+
+- **This host ignores purge headers on PURGE requests** (tag or `*`): they
+  return 200 and evict nothing. Only a PURGE of an exact https URL, or an
+  `X-LiteSpeed-Purge` header on a response PHP serves, evicts. Don't set
+  `unmappable_fallback: purge_all` or `purge_strategy: tag`.
+- **A full cache clear owes a purge-all.** `dac_lscache` flags it in
+  `hook_cache_flush()` and sends `X-LiteSpeed-Purge: *` on the next PHP
+  response; the deploy requests a unique URL right after `drush cr` to
+  deliver it. After a `drush cr` by hand on the server, do the same:
+  `curl -s -o /dev/null "https://drupalasia.org/?lscache-purge=$RANDOM"`.
+- DDEV has no LiteSpeed; `settings.php` turns the purge queuer off there.
+
 ## Syncing the database from production
 
 Use the `db-sync-from-live` skill (`.claude/skills/db-sync-from-live/`)
