@@ -1,4 +1,4 @@
-{% set initial = name is not empty ? name|first|upper : '' %}{% set is_keynote = card_style == 'keynote' %}
+{% set initial = name is not empty ? name|first|upper : '' %}{% set is_keynote = card_style == 'keynote' %}{% set link_profile = speaker_url is not empty and not is_keynote %}
 
 {#
   With a speaker page the card is a teaser for it: the photo and name link
@@ -12,10 +12,14 @@
   link text) are written inline so that a card without them renders
   byte-for-byte as before. Not called "variant": core's component element
   always passes a `variant` prop, empty by default, which an enum rejects.
+
+  The keynote card has one link only, its call to action (the keynote
+  page): the photo, name and talk title are plain, and it shows no profile
+  icons. The photo keeps its wrapper, which carries the orange wedge.
 #}
 <div class="people-card{{ speaker_url is not empty ? ' people-card--linked' }}{{ is_keynote ? ' people-card--keynote' }}">
   {% if is_keynote %}<div class="people-card__inner">
-  {% endif %}{% if speaker_url is not empty %}<a href="{{ speaker_url }}" class="people-card__avatar-link" tabindex="-1" aria-hidden="true">{% endif %}
+  {% endif %}{% if link_profile %}<a href="{{ speaker_url }}" class="people-card__avatar-link" tabindex="-1" aria-hidden="true">{% elseif is_keynote %}<div class="people-card__avatar-link">{% endif %}
   <div class="people-card__avatar">
     {% if avatar.src is not empty %}
       {% include 'canvas:image' ignore missing with {
@@ -29,13 +33,13 @@
       <span class="people-card__avatar-fallback" aria-hidden="true">{{ initial }}</span>
     {% endif %}
   </div>
-  {% if speaker_url is not empty %}</a>{% endif %}
+  {% if link_profile %}</a>{% elseif is_keynote %}</div>{% endif %}
 
   <div class="people-card__body">
     {% if badge is not empty %}{% include 'drupal_india_connect:eyebrow' ignore missing with { text: badge, tone: 'accent' } only %}
     {% endif %}{% if name is not empty %}
       <h3 class="people-card__name">
-        {%- if speaker_url is not empty -%}
+        {%- if link_profile -%}
           <a href="{{ speaker_url }}" class="people-card__name-link">{{ name }}</a>
         {%- else -%}
           {{ name }}
@@ -63,7 +67,7 @@
       <div class="people-card__session">
         <span class="people-card__session-label">{{ is_keynote ? 'Talk'|t : 'Session'|t }}</span>
         <p class="people-card__session-title">
-          {%- if session_url is not empty -%}
+          {%- if session_url is not empty and not is_keynote -%}
             <a href="{{ session_url }}" class="people-card__session-link">{{ session_title }}</a>
           {%- else -%}
             {{ session_title }}
@@ -74,7 +78,7 @@
       {% endif %}</div>
     {% endif %}
 
-    {% if drupal_url is not empty or linkedin_url is not empty %}
+    {% if (drupal_url is not empty or linkedin_url is not empty) and not is_keynote %}
       <div class="people-card__links">
         {% if drupal_url is not empty %}
           <a href="{{ drupal_url }}" class="people-card__link people-card__link--drupal" target="_blank" rel="noopener noreferrer">
@@ -90,7 +94,7 @@
         {% endif %}
       </div>
     {% endif %}
-  {% if cta_label is not empty and speaker_url is not empty %}  <a href="{{ cta_url|default(speaker_url) }}" class="people-card__cta dac-arrow-link">
+  {% if cta_label is not empty and (cta_url is not empty or speaker_url is not empty) %}  <a href="{{ cta_url|default(speaker_url) }}" class="people-card__cta dac-arrow-link">
       {{- cta_label -}}
       {% include 'drupal_india_connect:icon' ignore missing with { icon: 'arrow-right', icon_size: 'extra-small' } only %}
       <span class="visually-hidden">: {{ name }}</span>
