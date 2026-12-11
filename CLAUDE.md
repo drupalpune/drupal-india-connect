@@ -292,21 +292,25 @@ reach.
 The host allows 20 new DB connections a second for the whole account
 (shared with another site), and every request PHP serves opens one, page
 cache hits included. So anonymous pages are cached by LiteSpeed in front of
-PHP: `drupal/lscache` sets the headers, `lscache_purger` purges a page's URL
-when its content changes, and `web/.htaccess` turns the cache on and skips
-it for anyone with a Drupal session cookie. `x-litespeed-cache: hit|miss`
-shows what a request got; `?v=$RANDOM` still bypasses it.
+PHP: `drupal/lscache` tags each page with all its Drupal cache tags
+(`tag_filter: false`), `dac_lscache` purges by those tags, and
+`web/.htaccess` turns the cache on and skips it for anyone with a Drupal
+session cookie. `x-litespeed-cache: hit|miss` shows what a request got;
+`?v=$RANDOM` still bypasses it.
 
-- **This host ignores purge headers on PURGE requests** (tag or `*`): they
-  return 200 and evict nothing. Only a PURGE of an exact https URL, or an
-  `X-LiteSpeed-Purge` header on a response PHP serves, evicts. Don't set
-  `unmappable_fallback: purge_all` or `purge_strategy: tag`.
-- **A full cache clear owes a purge-all.** `dac_lscache` flags it in
-  `hook_cache_flush()` and sends `X-LiteSpeed-Purge: *` on the next PHP
-  response; the deploy requests a unique URL right after `drush cr` to
-  deliver it. After a `drush cr` by hand on the server, do the same:
-  `curl -s -o /dev/null "https://drupalasia.org/?lscache-purge=$RANDOM"`.
-- DDEV has no LiteSpeed; `settings.php` turns the purge queuer off there.
+- **On this host only a response header purges.** PURGE requests (by URL,
+  tag or `*`, through any host) return 200 and evict nothing for Drupal
+  pages, so `lscache_purger` and `drupal/purge` are not used. An
+  `X-LiteSpeed-Purge` header on a response PHP serves does evict.
+- **`dac_lscache` turns Drupal's tag invalidations into that header.** It
+  is a `cache_tags_invalidator`: invalidated tags go to key-value and the
+  next PHP response sends them, usually the editor's own save. Tags
+  invalidated by drush or cron wait for the next request PHP serves (any
+  cache miss, logged-in page or `?v=` request).
+- **A full cache clear owes a purge-all** (`hook_cache_flush()`, sent as
+  `X-LiteSpeed-Purge: *`). The deploy requests a unique URL right after
+  `drush cr` to deliver it. After a `drush cr` by hand on the server, do the
+  same: `curl -s -o /dev/null "https://drupalasia.org/?lscache-purge=$RANDOM"`.
 
 ## Syncing the database from production
 
