@@ -31,6 +31,22 @@
   }
 }
 
+/*
+ * The band breaks out to the full width, so its content takes the page's
+ * own measure and side margins, to start on the same line as the bands
+ * around it (as the Day 3 page already did in day-3.css).
+ */
+.dac-closing-cta .dac-closing-cta__inner {
+  width: 100%;
+  max-width: var(--layout--max-width);
+  margin-inline: auto;
+  padding-inline: var(--sp1);
+
+  @container style(--md: true) {
+    padding-inline: var(--sp2);
+  }
+}
+
 .dac-closing-cta--no-stub .dac-closing-cta__inner {
   grid-template-columns: minmax(0, 1fr);
 }
