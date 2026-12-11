@@ -41,6 +41,9 @@
   margin-inline: calc(50% - 50vw + (var(--scrollbar-width) / 2));
 }
 
+/* Every band: the mockup's 1400px measure and side margins that scale
+ * with the screen (16px on phones, 32px from 1067px). */
+.dac-keynote main .eh-section.eh-section--full-width > .eh-section__inner,
 .dac-keynote main .eh-section:not(.eh-section--full-width) > .eh-section__inner {
   max-width: var(--layout--max-width);
   margin-inline: auto;
@@ -83,8 +86,12 @@
   margin-top: calc(0.5rem + (var(--kn-body) - 1rem) * 0.94);
 }
 
-.dac-keynote main .eh-section:has(.dac-photo) .eh-section__grid > .eh-group > .eh-eyebrow {
-  margin-top: calc((var(--kn-body) - 1rem) * 3.44);
+/* In the hero the same space, except on small phones, where the label
+ * wraps onto two lines and the mockup puts none above it. */
+@media (max-width: 479.98px) {
+  .dac-keynote main .eh-section:has(.dac-photo) .eh-section__grid > .eh-group > .eh-eyebrow {
+    margin-top: 0;
+  }
 }
 
 .dac-keynote main .eh-section:has(.dac-photo) .eh-group .eh-group:has(> h2) > .eh-eyebrow {
@@ -174,9 +181,16 @@
   padding-block: clamp(var(--sp3), 5vw, var(--sp5)) clamp(var(--sp4), 6vw, 6rem);
 }
 
-@container style(--md: true) {
+/* Side by side from 860px, as in the mockup; stacked below, photo first. */
+@media (min-width: 860px) {
   .dac-keynote main .eh-section__grid:has(> .dac-photo) {
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 859.98px) {
+  .dac-keynote main .eh-section__grid:has(> .dac-photo) {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -349,7 +363,7 @@
   text-transform: uppercase;
 }
 
-@container style(--md: false) {
+@media (max-width: 859.98px) {
   .dac-keynote main .eh-section__grid:has(> .dac-photo) > .dac-photo {
     order: -1;
     max-width: 26rem;
@@ -420,7 +434,13 @@
   gap: var(--kn-row-gap);
 }
 
-@container style(--md: true) {
+@media (max-width: 859.98px) {
+  .dac-keynote main .eh-section__grid--cols-33-67 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 860px) {
   .dac-keynote main .eh-section__grid--cols-33-67 {
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
   }
@@ -485,6 +505,10 @@
   padding: 0 0 var(--sp1) var(--sp2);
 }
 
+.dac-keynote main .component-grid--steps > .info-card:last-child {
+  padding-bottom: 0;
+}
+
 .dac-keynote main .component-grid--steps > .info-card::before {
   content: "";
   position: absolute;
@@ -526,8 +550,19 @@
   line-height: 1.55;
 }
 
-@container style(--md: true) {
+/* His path: three across from 560px, one under another below. */
+@media (max-width: 559.98px) {
   .dac-keynote main .component-grid.component-grid--steps {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-flow: row;
+    gap: 0;
+  }
+}
+
+@media (min-width: 560px) {
+  .dac-keynote main .component-grid.component-grid--steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-flow: row;
     gap: var(--sp1);
   }
 
@@ -559,6 +594,11 @@
   text-transform: none;
 }
 
+/* Here the closing phrase runs on in the line, as in the mockup. */
+.dac-keynote main h3.eh-heading .eh-heading__highlight {
+  display: inline;
+}
+
 .dac-keynote main h3.eh-heading + .eh-text--size-lg p {
   font-size: calc(var(--kn-body) * 1.2);
 }
@@ -577,8 +617,15 @@
 }
 
 .dac-keynote main .component-grid--columns-3:has(> .info-card--plain) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   width: 100%;
   gap: var(--sp2);
+}
+
+@media (max-width: 759.98px) {
+  .dac-keynote main .component-grid--columns-3:has(> .info-card--plain) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .dac-keynote main .component-grid--columns-3 > .info-card--plain {
@@ -606,10 +653,16 @@
 /* 5. How the keynote unfolds: numbered circles joined by a line, and   */
 /* the format beside them.                                               */
 /* ------------------------------------------------------------------ */
-@container style(--md: true) {
+/* The parts beside the format from 960px; stacked below. */
+@media (min-width: 960px) {
   .dac-keynote main .eh-section__grid--cols-67-33:has(.component-grid--list) {
     grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    gap: var(--kn-row-gap);
+  }
+}
+
+@media (max-width: 959.98px) {
+  .dac-keynote main .eh-section__grid--cols-67-33:has(.component-grid--list) {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -761,7 +814,14 @@
 }
 
 .dac-keynote main .component-grid--columns-2:has(> .info-card--plain) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--sp2) var(--sp3);
+}
+
+@media (max-width: 559.98px) {
+  .dac-keynote main .component-grid--columns-2:has(> .info-card--plain) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .dac-keynote main .component-grid--columns-2 > .info-card--plain:has(.info-card__icon) {
