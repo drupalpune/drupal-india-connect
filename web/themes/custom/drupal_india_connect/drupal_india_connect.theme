@@ -506,7 +506,7 @@ function _drupal_india_connect_term_listing(array &$variables): void {
  * The Featured Speakers view's keynote display renders the same "card"
  * view mode as the speaker grid, flagged so that
  * _drupal_india_connect_featured_speaker_card() builds the keynote style
- * (bigger card, badge, talk title and teaser); also part of the cache key.
+ * (bigger card, talk title and teaser); also part of the cache key.
  */
 function drupal_india_connect_preprocess_views_view_unformatted(array &$variables) {
   $view = $variables['view'];
@@ -981,8 +981,9 @@ function _drupal_india_connect_speaker_links(\Drupal\node\NodeInterface $node): 
  * can have several sessions, and the speaker page lists them.
  *
  * Rendered by the keynote display, the card takes the keynote style: a
- * larger photo, the badge, and the talk (field_talk_title and its abstract
- * summary) with a link to the speaker page.
+ * larger photo and the talk (field_talk_title and its abstract summary)
+ * with a link to the keynote. No badge: the band's own heading already
+ * says "Keynote speaker".
  */
 function _drupal_india_connect_featured_speaker_card(array &$variables): void {
   /** @var \Drupal\node\NodeInterface $node */
@@ -1029,13 +1030,12 @@ function _drupal_india_connect_featured_speaker_card(array &$variables): void {
   ];
 
   // The keynote display (see drupal_india_connect_preprocess_views_view_unformatted()):
-  // a larger card with the badge, and the talk in place of the bio teaser
+  // a larger card with the talk in place of the bio teaser
   // once there is one, since that is what the homepage band announces.
   if ($is_keynote) {
     $cache = new \Drupal\Core\Cache\CacheableMetadata();
     $talk = _drupal_india_connect_speaker_talk($node, $cache);
     $card['card_style'] = 'keynote';
-    $card['badge'] = trim((string) $node->get('field_badge')->value);
     if ($talk) {
       $card['session_title'] = $talk['title'];
       $card['session_description'] = $talk['teaser'];
@@ -1049,8 +1049,11 @@ function _drupal_india_connect_featured_speaker_card(array &$variables): void {
         $cache->addCacheableDependency($program);
         $card['session_meta'] = _drupal_india_connect_slot_label(_drupal_india_connect_program_slot($talk['session']), TRUE);
       }
-      $card['session_url'] = $talk['url'];
-      $card['cta_url'] = $talk['url'];
+      // The keynote page (/keynote) tells the talk in full; the session
+      // page is the fallback while the visitor may not see it.
+      $url = _drupal_india_connect_keynote_page_url($cache) ?? $talk['url'];
+      $card['session_url'] = $url;
+      $card['cta_url'] = $url;
       $card['cta_label'] = t('Read about the keynote');
     }
     else {
@@ -1094,6 +1097,31 @@ function _drupal_india_connect_speaker_session(\Drupal\node\NodeInterface $node,
     }
   }
   return NULL;
+}
+
+/**
+ * The keynote page (/keynote), if there is one the current user may view.
+ *
+ * A Canvas page built for the keynote, linked from the homepage keynote
+ * band in place of the session node. Unpublished, it stays hidden from
+ * visitors and the link falls back to the session page. $cache collects
+ * what the result depends on.
+ */
+function _drupal_india_connect_keynote_page_url(\Drupal\Core\Cache\CacheableMetadata $cache): ?string {
+  $cache->addCacheTags(['path_alias_list']);
+  $cache->addCacheContexts(['user.permissions']);
+  $url = \Drupal::pathValidator()->getUrlIfValidWithoutAccessCheck('/keynote');
+  if (!$url || !$url->isRouted()) {
+    return NULL;
+  }
+  foreach ($url->getRouteParameters() as $type => $id) {
+    if (\Drupal::entityTypeManager()->hasDefinition($type) && ($entity = \Drupal::entityTypeManager()->getStorage($type)->load($id))) {
+      $cache->addCacheableDependency($entity);
+    }
+  }
+  $access = $url->access(NULL, TRUE);
+  $cache->addCacheableDependency($access);
+  return $access->isAllowed() ? $url->toString() : NULL;
 }
 
 /**
