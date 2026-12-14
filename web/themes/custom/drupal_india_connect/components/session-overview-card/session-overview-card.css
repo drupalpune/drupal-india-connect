@@ -694,6 +694,58 @@
   }
 }
 
+/*
+ * Keynote: its speaker (Plenary speakers slot) in a column on the right,
+ * behind a rule, as a session's speakers are: photo beside the name and
+ * role. Narrower cards keep it under the text.
+ */
+@container session-overview-card (min-width: 46rem) {
+  .session-overview-card--plenary .session-overview-card__card:has(> .session-overview-card__panel .session-overview-card__panel-group--speakers li) {
+    grid-template-areas:
+      "head  head"
+      "title panel"
+      "meta  panel"
+      "desc  panel";
+    grid-template-columns: 1fr 18rem;
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: var(--sp2);
+  }
+
+  .session-overview-card__panel:has(> .session-overview-card__panel-group--speakers li) {
+    align-content: center;
+    margin-top: 0;
+    padding-top: 0;
+    padding-left: var(--sp1-5);
+    border-top: 0;
+    border-left: solid 1px rgb(255 255 255 / 0.14);
+  }
+
+  .session-overview-card__panel .session-overview-card__panel-group--speakers {
+    text-align: left;
+  }
+
+  /* No label in the column, as on a session's speakers; kept for screen readers. */
+  .session-overview-card__panel-group--speakers .session-overview-card__panel-label {
+    position: absolute;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    width: 1px;
+    height: 1px;
+    white-space: nowrap;
+  }
+
+  .session-overview-card__panel-group--speakers .dac-panel-member {
+    grid-template-columns: auto 1fr;
+    justify-items: start;
+    row-gap: 0;
+    text-align: left;
+  }
+
+  .session-overview-card__panel-group--speakers .dac-panel-member__name {
+    font-size: 1.0625rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .session-overview-card__title a,
   .session-overview-card__name-link,
