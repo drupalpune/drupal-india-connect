@@ -2,8 +2,9 @@
   One session in the program. Neutral card; the track colour comes from the
   shared .dac-track--* classes in global.css. The plenary variant (keynote,
   panel, ceremony) is navy and has no speakers or details link; a panel
-  lists its people from the Moderator and Panelists slots, and a url links
-  its title to the panel's own page.
+  lists its people from the Moderator and Panelists slots, a keynote its
+  speaker from the Plenary speakers slot, and a url links its title to the
+  plenary's own page.
 
   Everything added for the AI Summit day (track icon, note, unconfirmed
   title, full summary, speaker roles, LinkedIn links, panel slots) is
@@ -18,6 +19,18 @@
 {% set is_social = variant == 'social' %}
 {% set is_plenary = variant == 'plenary' %}
 {% set has_foot = not is_plenary and not is_social %}
+{# A keynote's speaker(s), from the Plenary speakers slot, under a "Speaker"
+   label at the top of the panel. Built here and printed as one expression,
+   so a card without them renders exactly as before. #}
+{% set plenary_speakers_content %}{% block plenary_speakers %}{% endblock %}{% endset %}
+{% set plenary_speakers_group %}{% if plenary_speakers_content|trim is not empty %}
+        <div class="session-overview-card__panel-group session-overview-card__panel-group--speakers">
+          <p class="session-overview-card__panel-label">
+            {% include 'drupal_india_connect:icon' ignore missing with { icon: 'microphone', icon_size: 'extra-small' } only %}
+            {{ 'Speaker'|t }}
+          </p>
+          <ul class="session-overview-card__panel-people">{{ plenary_speakers_content }}</ul>
+        </div>{% endif %}{% endset %}
 {% set track_class = has_foot and track_key is not empty ? ' dac-track--' ~ track_key : '' %}
 
 {% set minutes = 0 %}
@@ -110,7 +123,7 @@
     {% endif %}
 
     {% if is_plenary and (moderator is not empty or panelists is not empty) %}
-      <div class="session-overview-card__panel">
+      <div class="session-overview-card__panel">{{ plenary_speakers_group }}
         <div class="session-overview-card__panel-group session-overview-card__panel-group--moderator">
           <p class="session-overview-card__panel-label">
             {% include 'drupal_india_connect:icon' ignore missing with { icon: 'microphone', icon_size: 'extra-small' } only %}

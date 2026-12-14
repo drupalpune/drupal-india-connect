@@ -187,6 +187,9 @@ slots:
   panelists:
     title: Panelists
     description: 'Plenary only: one Panel member per panelist.'
+  plenary_speakers:
+    title: 'Plenary speakers'
+    description: 'Plenary only: a Panel member per speaker, e.g. the keynote speaker, shown under a "Speaker" label.'
 libraryOverrides:
   js:
     session-overview-card.js: {}
