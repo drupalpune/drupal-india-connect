@@ -73,17 +73,6 @@
     'picture the next drupal project.': 'project',
     'not just what’s coming. what’s changing?': 'questions',
     'meet the conversation': 'panel',
-    // /contribution-innovation-day (Day 3 page)
-    'real problems, solved as drupal tools': 'theme',
-    'get ahead on the api drupal is moving to': 'why',
-    'from kickoff to demo in one day': 'day',
-    'there’s more than one way to contribute': 'who',
-    'the contribution sprint': 'sprint',
-    // /keynote (the keynote page). Its jump links point at these.
-    'from how people decide to what teams build': 'speaker',
-    'what it’s about': 'keynote',
-    'four parts, one story': 'unfolds',
-    'anyone who decides what gets built': 'who',
     // Donation pages (/donate, /sponsor-a-student). Their hero buttons and
     // "On this page" links point at these; the FAQ band is shared below.
     'what your support enables': 'impact',
@@ -98,6 +87,17 @@
     'how to apply': 'apply',
     // FAQ band on all three pages above.
     'frequently asked questions': 'faq',
+    // /contribution-innovation-day (Day 3 page)
+    'real problems, solved as drupal tools': 'theme',
+    'get ahead on the api drupal is moving to': 'why',
+    'from kickoff to demo in one day': 'day',
+    'there’s more than one way to contribute': 'who',
+    'the contribution sprint': 'sprint',
+    // /keynote (the keynote page). Its jump links point at these.
+    'from how people decide to what teams build': 'speaker',
+    'what it’s about': 'keynote',
+    'four parts, one story': 'unfolds',
+    'anyone who decides what gets built': 'who',
   };
 
   // Views block class => anchor id. Only used as a fallback: landing on the
