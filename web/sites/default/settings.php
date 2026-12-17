@@ -425,6 +425,46 @@ $settings['update_free_access'] = FALSE;
  */
 # $settings['reverse_proxy_trusted_headers'] = \Symfony\Component\HttpFoundation\Request::HEADER_X_FORWARDED_FOR | \Symfony\Component\HttpFoundation\Request::HEADER_X_FORWARDED_HOST | \Symfony\Component\HttpFoundation\Request::HEADER_X_FORWARDED_PORT | \Symfony\Component\HttpFoundation\Request::HEADER_X_FORWARDED_PROTO | \Symfony\Component\HttpFoundation\Request::HEADER_FORWARDED;
 
+// Cloudflare in front of production. When drupalasia.org is proxied (orange
+// cloud), every request reaches the origin from a Cloudflare IP. Trust the
+// forwarded client IP and scheme only from Cloudflare's published ranges, so
+// flood control, logs and sessions see the visitor, not Cloudflare, and a
+// client cannot spoof X-Forwarded-For by hitting the origin directly.
+// Requests from any other address (DDEV's router, the origin hit directly
+// while DNS is grey-clouded) are unaffected.
+// Ranges from https://www.cloudflare.com/ips/ (fetched 2026-12-17). Cloudflare
+// rarely changes them; re-check there if visitor IPs show up as Cloudflare's.
+$settings['reverse_proxy'] = TRUE;
+$settings['reverse_proxy_addresses'] = [
+  // IPv4.
+  '173.245.48.0/20',
+  '103.21.244.0/22',
+  '103.22.200.0/22',
+  '103.31.4.0/22',
+  '141.101.64.0/18',
+  '108.162.192.0/18',
+  '190.93.240.0/20',
+  '188.114.96.0/20',
+  '197.234.240.0/22',
+  '198.41.128.0/17',
+  '162.158.0.0/15',
+  '104.16.0.0/13',
+  '104.24.0.0/14',
+  '172.64.0.0/13',
+  '131.0.72.0/22',
+  // IPv6.
+  '2400:cb00::/32',
+  '2606:4700::/32',
+  '2803:f800::/32',
+  '2405:b500::/32',
+  '2405:8100::/32',
+  '2a06:98c0::/29',
+  '2c0f:f248::/32',
+];
+// Only the headers Cloudflare sets for us. Host and port are deliberately not
+// trusted: trusted_host_patterns below already pins the host.
+$settings['reverse_proxy_trusted_headers'] = \Symfony\Component\HttpFoundation\Request::HEADER_X_FORWARDED_FOR | \Symfony\Component\HttpFoundation\Request::HEADER_X_FORWARDED_PROTO;
+
 
 /**
  * Page caching:
