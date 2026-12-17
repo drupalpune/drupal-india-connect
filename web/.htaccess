@@ -230,6 +230,11 @@ AddType image/webp .webp
   # https://httpd.apache.org/docs/current/mod/mod_headers.html.
   Header onsuccess unset X-Content-Type-Options
   Header always set X-Content-Type-Options nosniff
+  # HSTS: browsers go straight to https:// on later visits instead of trying
+  # plain http first. Browsers ignore it on http responses. Starts at 1 day;
+  # raise to 31536000 (1 year) once it has run without problems. No
+  # includeSubDomains until every subdomain is confirmed to serve https.
+  Header always set Strict-Transport-Security "max-age=86400"
   # Disable Proxy header, since it's an attack vector.
   RequestHeader unset Proxy
 </IfModule>
