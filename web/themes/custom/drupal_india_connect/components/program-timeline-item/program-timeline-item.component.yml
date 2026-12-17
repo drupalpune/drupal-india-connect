@@ -56,6 +56,13 @@ props:
         - sovereignty
         - community
         - ux
+        - martech
+        - enterprise-ai
+        - ai-infrastructure
+        - ai-education
+        - ai-government
+        - cms-dx
+        - open-source-ai
       meta:enum:
         drupal-cms: 'Drupal CMS (blue)'
         development: 'Development, AI and Agentic Architecture (sky)'
@@ -64,6 +71,13 @@ props:
         sovereignty: 'Digital Sovereignty & Open Web (slate)'
         community: 'Community Health (rose)'
         ux: 'User Experience, Accessibility & Design (gold)'
+        martech: 'AI Summit: Martech, Marketing and Customer Experience (rose)'
+        enterprise-ai: 'AI Summit: Enterprise AI and Digital Transformation (blue)'
+        ai-infrastructure: 'AI Summit: AI in Infrastructure and MLOps (sky)'
+        ai-education: 'AI Summit: AI Education and Social Impact (green)'
+        ai-government: 'AI Summit: AI in Government and Public Sector (slate)'
+        cms-dx: 'AI Summit: CMS and Digital Experience (orange)'
+        open-source-ai: 'AI Summit: Open Source AI (gold)'
       examples:
         - drupal-cms
     label:
