@@ -104,6 +104,15 @@
   }
 }
 
+/*
+ * Components stacked in a day slot (the timeline, then a closing callout):
+ * the same gap as between time blocks. The first one follows the header,
+ * which has its own margin.
+ */
+.program-days__header + * ~ * {
+  margin-top: var(--sp2-5);
+}
+
 .program-days__header {
   display: flex;
   flex-wrap: wrap;
