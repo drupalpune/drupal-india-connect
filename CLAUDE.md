@@ -53,6 +53,29 @@ options**, not a page-specific variant, and keep existing output unchanged
 (diff the rendered markup before/after). Say what you checked and reused in
 the PR description.
 
+## Security check on every change
+
+Before calling any change done (code, config, `web/.htaccess`, headers,
+permissions, content edits on live), check that it is secure as well as
+correct, and add a short **Security check** to the PR description and the
+issue plan. Ask what the change could expose or break:
+
+- **Access:** permissions, field permissions, route access, Views access,
+  unpublished content, anything new an anonymous visitor can now reach.
+- **Input and output:** user input rendered without escaping (`|raw`,
+  `#markup`, rich-text props), forms without validation or CAPTCHA.
+- **Secrets:** no keys, passwords, hosts or `.claude/*.local.env` values in
+  the diff, logs or PR text.
+- **Staging Basic Auth** in `web/.htaccess`: still in place after the change
+  and after a deploy (see **Deployment is tag-based**).
+- **Files:** new files readable by the webserver (`644`/`755`, see
+  **Front-end gotchas**), nothing sensitive served from `web/`.
+- **Rollback:** how to undo it, and how long it lasts once undone (cached
+  pages, browser caches, HSTS max-age).
+
+Verify, don't assume, and name what was not verified (for example, live-only
+behaviour behind LiteSpeed). A security hole is a blocker, not a follow-up.
+
 ## Deployment is tag-based
 
 `.github/workflows/deploy.yml` only fires on a semver tag push (`1.2.3` or
