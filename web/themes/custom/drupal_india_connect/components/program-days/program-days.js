@@ -53,6 +53,11 @@
           tablist.scrollIntoView({ behavior: 'instant', block: 'nearest' });
         });
 
+        // program-live.js opens today's day, or the day of a session.
+        root.addEventListener('program-days:select', (event) => {
+          if (ids.includes(event.detail)) select(event.detail, { updateHash: false });
+        });
+
         const fromHash = window.location.hash.slice(1);
         select(ids.includes(fromHash) ? fromHash : root.dataset.defaultDay, { updateHash: false });
       });

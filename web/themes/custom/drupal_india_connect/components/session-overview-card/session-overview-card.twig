@@ -31,6 +31,15 @@
           </p>
           <ul class="session-overview-card__panel-people">{{ plenary_speakers_content }}</ul>
         </div>{% endif %}{% endset %}
+{# A schedule change (cancelled, moved, delayed) with an optional note.
+   Printed as one expression, like the group above. #}
+{% set status_label = { cancelled: 'Cancelled'|t, moved: 'Moved'|t, delayed: 'Delayed'|t }[status|default('')]|default('') %}
+{% set status_class = status_label is not empty ? ' session-overview-card--' ~ status : '' %}
+{% set status_markup %}{% if status_label is not empty %}
+      <p class="session-overview-card__status">
+        <span class="session-overview-card__status-label">{{ status_label }}</span>
+        {% if status_note is not empty %}<span class="session-overview-card__status-note">{{ status_note }}</span>{% endif %}
+      </p>{% endif %}{% endset %}
 {% set track_class = has_foot and track_key is not empty ? ' dac-track--' ~ track_key : '' %}
 
 {% set minutes = 0 %}
@@ -46,7 +55,7 @@
   { name: speaker_3_name, url: speaker_3_url, role: speaker_3_role, avatar: speaker_3_avatar },
 ]|filter(speaker => speaker.name is not empty) %}
 
-<div class="session-overview-card{{ is_plenary ? ' session-overview-card--plenary' }}{{ is_social ? ' session-overview-card--social' }}{{ track_class }}">
+<div class="session-overview-card{{ is_plenary ? ' session-overview-card--plenary' }}{{ is_social ? ' session-overview-card--social' }}{{ track_class }}{{ status_class }}">
   <article class="session-overview-card__card">
     {% if is_social and track_icon is not empty %}
       <span class="session-overview-card__art">
@@ -69,7 +78,7 @@
         <span class="session-overview-card__length">{{ note }}</span>
       {% elseif minutes > 0 %}
         <span class="session-overview-card__length">{{ '@count min'|t({ '@count': minutes }) }}</span>
-      {% endif %}
+      {% endif %}{{ status_markup }}
     </div>
 
     <h3 class="session-overview-card__title{{ title_tbc ? ' session-overview-card__title--tbc' }}">

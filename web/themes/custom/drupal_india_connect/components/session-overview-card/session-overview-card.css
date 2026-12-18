@@ -84,6 +84,42 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* ---------- Schedule change: cancelled, moved, delayed ---------- */
+
+/* Its own line under the track and length. */
+.session-overview-card__status {
+  display: flex;
+  flex-wrap: wrap;
+  flex-basis: 100%;
+  align-items: center;
+  gap: var(--sp0-25) var(--sp0-5);
+  margin: 0;
+  color: var(--session-card-status-note, var(--color--night-20));
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.session-overview-card__status-label {
+  padding: 0.1875rem 0.625rem;
+  border-radius: 4px;
+  background-color: var(--color--secondary-30);
+  color: var(--color--white);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.session-overview-card--cancelled .session-overview-card__status-label {
+  background-color: var(--color--night-20);
+}
+
+.session-overview-card--cancelled .session-overview-card__title,
+.session-overview-card--cancelled .session-overview-card__meta {
+  text-decoration: line-through;
+}
+
 /* ---------- Title ---------- */
 
 .session-overview-card__title {
@@ -307,6 +343,7 @@
 /* ---------- Plenary: keynote, panel, closing (navy band treatment) ---------- */
 
 .session-overview-card--plenary {
+  --session-card-status-note: var(--color--sky-90);
   --dac-track: var(--color--secondary-50);
   --dac-track-ink: color-mix(in srgb, var(--color--secondary-50) 65%, white);
   --session-card-surface: var(--neutral-dark);
@@ -316,6 +353,11 @@
 
 .session-overview-card--plenary .session-overview-card__card {
   box-shadow: none;
+}
+
+.session-overview-card--plenary .session-overview-card__status-label {
+  background-color: var(--color--white);
+  color: var(--color--night-5);
 }
 
 .session-overview-card--plenary .session-overview-card__track {
