@@ -64,8 +64,8 @@ html {
 
 /*
  * The auto margin above only works while `.menu--main` participates in
- * normal flow, which primary-nav-narrow.css breaks below the 1100px
- * wide-nav breakpoint by giving it `position: fixed` (the off-canvas
+ * normal flow, which primary-nav-narrow.css breaks below the wide-nav
+ * breakpoint (1200px, see global.css) by giving it `position: fixed` (the off-canvas
  * mobile drawer) — removing it from flow means it can no longer push
  * anything. Below that breakpoint there's no in-flow nav to anchor the
  * margin to, so apply it to whichever element actually follows it instead
