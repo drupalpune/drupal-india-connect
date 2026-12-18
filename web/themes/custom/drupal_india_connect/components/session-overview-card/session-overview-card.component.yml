@@ -117,6 +117,24 @@ props:
       description: '24-hour, HH:MM. The length is worked out from start and end.'
       examples:
         - '11:15'
+    status:
+      type: string
+      title: 'Schedule change'
+      description: 'Optional. Marks the session as cancelled, moved or delayed, on the card, in the "Now and next" panel and on the session page. Change the times and room as well when they change.'
+      enum:
+        - cancelled
+        - moved
+        - delayed
+      meta:enum:
+        cancelled: Cancelled
+        moved: Moved
+        delayed: Delayed
+    status_note:
+      type: string
+      title: 'Schedule change note'
+      description: 'Optional, a few words beside the schedule change, e.g. "Now in Room 2". Shown only with a schedule change.'
+      examples:
+        - 'Now in Room 2'
     description:
       type: string
       title: Description

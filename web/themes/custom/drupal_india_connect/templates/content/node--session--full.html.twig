@@ -101,7 +101,9 @@
         #}
         {% set tbc %}{% include 'drupal_india_connect:tbc-tag' ignore missing only %}{% endset %}
         {% set slot_time %}{% if session_slot.start and session_slot.end %}<time{% if session_slot.date %} datetime="{{ session_slot.date }}T{{ session_slot.start }}"{% endif %}>{{ session_slot.start }}</time>&nbsp;–&nbsp;<time{% if session_slot.date %} datetime="{{ session_slot.date }}T{{ session_slot.end }}"{% endif %}>{{ session_slot.end }}</time>{% endif %}{% endset %}
+        {% set slot_status = { cancelled: 'Cancelled'|t, moved: 'Moved'|t, delayed: 'Delayed'|t }[session_slot.status|default('')]|default('') %}
         {% set details = [
+          { label: 'Schedule change'|t, value: slot_status is not empty and session_slot.status_note ? slot_status ~ ': ' ~ session_slot.status_note : slot_status, modifier: 'status' },
           { label: 'Day'|t, value: session_slot.day ?: (session_is_keynote ? tbc), modifier: 'day' },
           { label: 'Time'|t, value: slot_time|trim ?: content.field_time_slot|render|striptags|trim ?: (session_is_keynote ? tbc), modifier: 'time' },
           { label: 'Room'|t, value: session_slot.room ?: content.field_r|render|striptags|trim ?: (session_is_keynote ? tbc), modifier: 'room' },
