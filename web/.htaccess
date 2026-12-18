@@ -55,6 +55,9 @@ AddEncoding gzip svgz
 # Add correct encoding for webp.
 AddType image/webp .webp
 
+# Web app manifest.
+AddType application/manifest+json .webmanifest
+
 # Most of the following PHP settings cannot be changed at runtime. See
 # sites/default/default.settings.php and
 # Drupal\Core\DrupalKernel::bootEnvironment() for settings that can be
@@ -77,6 +80,12 @@ AddType image/webp .webp
     # headers set by mod_expires if they want another caching behavior. This may
     # fail if an error occurs early in the bootstrap process, and it may cause
     # problems if a non-Drupal PHP file is installed in a subdirectory.
+    ExpiresActive Off
+  </FilesMatch>
+
+  # Same for the service worker and the app manifest: their names never
+  # change, so browsers must ask for a new version each time (see below).
+  <FilesMatch "^(sw\.js|manifest\.webmanifest)$">
     ExpiresActive Off
   </FilesMatch>
 </IfModule>
@@ -235,6 +244,11 @@ AddType image/webp .webp
   # raise to 31536000 (1 year) once it has run without problems. No
   # includeSubDomains until every subdomain is confirmed to serve https.
   Header always set Strict-Transport-Security "max-age=86400"
+  # The service worker (offline program) and the app manifest keep their
+  # names, so a cached copy would hold back a fix.
+  <FilesMatch "^(sw\.js|manifest\.webmanifest)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
   # Disable Proxy header, since it's an attack vector.
   RequestHeader unset Proxy
 </IfModule>
