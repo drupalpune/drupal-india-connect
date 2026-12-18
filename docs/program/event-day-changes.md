@@ -30,7 +30,10 @@ a block moves.
 A visitor with /program open gets the change within about a minute and a half,
 from 24 hours before the first session until the last one ends. Anyone else
 can get a browser copy up to 15 minutes old, which corrects itself as the page
-loads. Offline, the page says it could not check.
+loads. Once someone has opened /program, their browser always asks for the
+latest version, and keeps a copy of /program, /program-at-a-glance,
+/travel-and-stay and /visa-information. Without a connection they see that
+copy, with a notice on top saying when it was saved.
 
 Nobody is notified: for anything urgent, announce it in the room too.
 

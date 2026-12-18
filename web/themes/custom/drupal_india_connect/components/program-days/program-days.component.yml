@@ -110,6 +110,7 @@ libraryOverrides:
   js:
     program-days.js: {}
     program-live.js: {}
+    program-install.js: {}
   css:
     component:
       program-days.css: {}

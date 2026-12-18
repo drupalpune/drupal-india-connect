@@ -335,6 +335,18 @@ session cookie. `x-litespeed-cache: hit|miss` shows what a request got;
   `drush cr` to deliver it. After a `drush cr` by hand on the server, do the
   same: `curl -s -o /dev/null "https://drupalasia.org/?lscache-purge=$RANDOM"`.
 
+## Offline copies: `web/sw.js`
+
+A service worker, registered from `/program`, keeps the pages listed in its
+`PAGES` readable offline. If one of those aliases changes, change it there.
+
+**Rolling back a release does not remove it from visitors' browsers**, and
+neither does deleting the file. To switch it off, deploy
+`docs/program/sw-off.js` as `web/sw.js` and leave it there.
+
+Debugging a page that looks stale in your own browser: DevTools >
+Application > Service workers > Bypass for network.
+
 ## Syncing the database from production
 
 Use the `db-sync-from-live` skill (`.claude/skills/db-sync-from-live/`)

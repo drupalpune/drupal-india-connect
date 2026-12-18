@@ -52,6 +52,18 @@ function drupal_india_connect_preprocess_html(array &$variables) {
 }
 
 /**
+ * Implements hook_page_attachments_alter().
+ *
+ * The web app manifest, so the site can be added to a phone's home screen,
+ * and the icon iPhones use for that.
+ */
+function drupal_india_connect_page_attachments_alter(array &$attachments): void {
+  $app = base_path() . \Drupal::service('extension.list.theme')->getPath('drupal_india_connect') . '/app';
+  $attachments['#attached']['html_head_link'][] = [['rel' => 'manifest', 'href' => $app . '/manifest.webmanifest']];
+  $attachments['#attached']['html_head_link'][] = [['rel' => 'apple-touch-icon', 'href' => $app . '/apple-touch-icon.png']];
+}
+
+/**
  * Pages whose section headings are set in sentence case, not caps.
  *
  * The panel-discussion session pages, and the Day 3 page built in their
