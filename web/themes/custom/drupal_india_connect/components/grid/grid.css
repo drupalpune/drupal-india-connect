@@ -515,3 +515,22 @@
   padding-top: var(--sp1-5);
   border-top: solid 1px rgb(255 255 255 / 0.14);
 }
+
+/* Joined, no connector: alternatives (e.g. tracks to choose from) as
+   separate cards with a gap, each with its own rounded corners. ---------- */
+.component-grid--joined.component-grid--joined-plain > .info-card:not(:last-child)::after {
+  content: none;
+}
+
+@container style(--lg: true) {
+  .component-grid.component-grid--joined-plain {
+    gap: var(--sp1);
+  }
+
+  .component-grid--joined-plain > .info-card,
+  .component-grid--joined-plain > .info-card:first-child,
+  .component-grid--joined-plain > .info-card:last-child {
+    border-right: 0;
+    border-radius: 0.75rem;
+  }
+}

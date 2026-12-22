@@ -59,12 +59,13 @@ props:
     variant:
       type: string
       title: 'Variant'
-      description: 'Optional. Restyles the cards inside the grid. "Panel" joins Fact rows (inline, on-dark) into one translucent list, e.g. a session''s details beside the hero. "Joined" sets Info Cards side by side as one panel, with an arrow (a sequence) or a plus (connected parts) between them; the pill becomes a large role word. "Steps" turns Info Cards into numbered steps on a line (navy bands). "List" turns Info Cards into numbered rows on hairlines, e.g. a list of questions. "Seats" sets a People Card beside Info Cards drawn as dashed placeholder places, e.g. a moderator and panelists still to be announced.'
+      description: 'Optional. Restyles the cards inside the grid. "Panel" joins Fact rows (inline, on-dark) into one translucent list, e.g. a session''s details beside the hero. "Joined" sets Info Cards side by side as one panel, with an arrow (a sequence), a plus (connected parts) or nothing (alternatives, e.g. tracks to choose from) between them; the pill becomes a large role word. "Steps" turns Info Cards into numbered steps on a line (navy bands). "List" turns Info Cards into numbered rows on hairlines, e.g. a list of questions. "Seats" sets a People Card beside Info Cards drawn as dashed placeholder places, e.g. a moderator and panelists still to be announced.'
       enum:
         - default
         - panel
         - joined-arrow
         - joined-plus
+        - joined
         - steps
         - list
         - seats
@@ -73,6 +74,7 @@ props:
         panel: 'Panel (fact list)'
         joined-arrow: 'Joined, arrows (sequence)'
         joined-plus: 'Joined, plus (connected parts)'
+        joined: 'Joined, no connector (alternatives)'
         steps: 'Steps on a line'
         list: 'Numbered list'
         seats: 'Seats (people and placeholders)'

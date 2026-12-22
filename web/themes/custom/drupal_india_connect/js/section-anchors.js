@@ -93,6 +93,21 @@
     'from kickoff to demo in one day': 'day',
     'there’s more than one way to contribute': 'who',
     'the contribution sprint': 'sprint',
+    // /hackathon (Day 3 hackathon page). Its jump links point at these.
+    'from ticket to demo, in six steps': 'process',
+    'building from the first hour': 'kit',
+    'three ways to pick what you build': 'choose',
+    'how the time is split': 'day',
+    'what a finished entry looks like': 'done',
+    'your checklist for the day': 'bring',
+    // FAQ band on both Day 3 detail pages.
+    'before you ask': 'faq',
+    // /contribution-sprint (Day 3 sprint page).
+    'start where you are': 'tracks',
+    'from your first comment to credit': 'process',
+    'there’s more than one way to help': 'ways',
+    'before you come': 'ready',
+    'how the day runs': 'day',
     // /keynote (the keynote page). Its jump links point at these.
     'from how people decide to what teams build': 'speaker',
     'what it’s about': 'keynote',
