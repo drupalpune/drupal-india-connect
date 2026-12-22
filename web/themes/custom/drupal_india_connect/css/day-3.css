@@ -1,9 +1,11 @@
 /*
- * Day 3 landing page (/contribution-innovation-day), body class dac-day3.
+ * Day 3 pages, body class dac-day3: the landing page
+ * (/contribution-innovation-day) and its detail pages (/hackathon,
+ * /contribution-sprint, mockups in docs/day-3/pages/).
  *
  * Brings the built Canvas page to its approved mockup
  * (docs/day-3/hackathon-page/index.html), which follows the panel pages'
- * prototype styles (docs/panel-revamp/panel.css). Scoped to this one page
+ * prototype styles (docs/panel-revamp/panel.css). Scoped to these pages
  * so the Day 2 and AI Summit panel pages keep their current look.
  *
  * Sections are targeted by what they contain, since Canvas sections carry
@@ -329,14 +331,15 @@
   align-self: center;
 }
 
-/* "What you'll work with": the label, then the tools as chips. */
-.dac-day3 main .eh-section:has(.dac-photo--5-4) .eh-text:has(ul) {
+/* "What you'll work with": the label, then the tools as chips. Also under
+   the icon list of the hackathon page's starter kit. */
+.dac-day3 main :is(.eh-section:has(.dac-photo--5-4), .eh-section:has(.info-card--plain)) .eh-text:has(ul) {
   margin-top: 1.75rem;
   max-width: none;
   line-height: 1;
 }
 
-.dac-day3 main .eh-section:has(.dac-photo--5-4) .eh-text:has(ul) p strong {
+.dac-day3 main :is(.eh-section:has(.dac-photo--5-4), .eh-section:has(.info-card--plain)) .eh-text:has(ul) p strong {
   color: var(--d3-muted);
   font-size: 0.75rem;
   font-weight: 700;
@@ -344,7 +347,7 @@
   text-transform: uppercase;
 }
 
-.dac-day3 main .eh-section:has(.dac-photo--5-4) .eh-text ul {
+.dac-day3 main :is(.eh-section:has(.dac-photo--5-4), .eh-section:has(.info-card--plain)) .eh-text ul {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
@@ -353,7 +356,7 @@
   list-style: none;
 }
 
-.dac-day3 main .eh-section:has(.dac-photo--5-4) .eh-text li {
+.dac-day3 main :is(.eh-section:has(.dac-photo--5-4), .eh-section:has(.info-card--plain)) .eh-text li {
   margin: 0;
   padding: 0.35rem 0.75rem;
   border: 1px solid var(--d3-hairline);
@@ -365,7 +368,7 @@
   line-height: 1.55;
 }
 
-.dac-day3 main .eh-section:has(.dac-photo--5-4) .eh-text li:nth-child(-n + 2) {
+.dac-day3 main :is(.eh-section:has(.dac-photo--5-4), .eh-section:has(.info-card--plain)) .eh-text li:nth-child(-n + 2) {
   border-color: var(--color--primary-50);
   color: var(--color--primary-40);
   background-color: var(--color--primary-80);
@@ -445,25 +448,27 @@
 }
 
 /* ------------------------------------------------------------------ */
-/* 3b. Who it's for: six audiences on hairlines, icon chips, no cards  */
+/* 3b. Who it's for: six audiences on hairlines, icon chips, no cards. */
+/* Its heading-and-lede split is shared with the detail pages' joined */
+/* alternatives ("Choosing a challenge").                              */
 /* ------------------------------------------------------------------ */
-.dac-day3 main .eh-section:has(.info-card--plain) .eh-section__grid--cols-50-50 {
+.dac-day3 main :is(.eh-section:has(.info-card--plain), .eh-section:has(.component-grid--joined-plain)) .eh-section__grid--cols-50-50 {
   gap: 1rem 4rem;
 }
 
 @container style(--lg: false) {
-  .dac-day3 main .eh-section:has(.info-card--plain) .eh-section__grid--cols-50-50 {
+  .dac-day3 main :is(.eh-section:has(.info-card--plain), .eh-section:has(.component-grid--joined-plain)) .eh-section__grid--cols-50-50 {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @container style(--lg: true) {
-  .dac-day3 main .eh-section:has(.info-card--plain) .eh-section__grid--cols-50-50 > .eh-text {
+  .dac-day3 main :is(.eh-section:has(.info-card--plain), .eh-section:has(.component-grid--joined-plain)) .eh-section__grid--cols-50-50 > .eh-text {
     margin-top: 1.6rem;
   }
 }
 
-.dac-day3 main .eh-section:has(.info-card--plain) .eh-section__grid > .eh-text {
+.dac-day3 main :is(.eh-section:has(.info-card--plain), .eh-section:has(.component-grid--joined-plain)) .eh-section__grid > .eh-text {
   max-width: 60ch;
   color: var(--d3-text);
   font-size: calc(var(--d3-body-size) * 1.15);
@@ -666,4 +671,210 @@
 
 .dac-day3 main .dac-closing-cta--open .dac-closing-cta__note {
   line-height: 1.6;
+}
+
+/* ------------------------------------------------------------------ */
+/* 7. Detail pages (/hackathon, /contribution-sprint)                 */
+/* Built from the same sections as above; these rules cover what the  */
+/* landing page doesn't have.                                         */
+/* ------------------------------------------------------------------ */
+
+/* Joined cards that are alternatives: a link at the foot of a card, and a
+   closing line under the cards. */
+.dac-day3 main .component-grid--joined .info-card__link {
+  color: var(--color--primary-50);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.dac-day3 main .component-grid--joined + .eh-text {
+  max-width: 70ch;
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+  color: var(--d3-text);
+}
+
+/* A statement on the orange rule, without quote marks when it has no
+   attribution (the hackathon's "what you hand in"). */
+.dac-day3 main .eh-blockquote:not(:has(.eh-blockquote__footer)) .eh-blockquote__text::before,
+.dac-day3 main .eh-blockquote:not(:has(.eh-blockquote__footer)) .eh-blockquote__text::after {
+  content: none;
+}
+
+/* Checklists: the icon list in two columns instead of three. */
+@container style(--lg: true) {
+  .dac-day3 main .eh-section:has(.info-card--plain) .component-grid.component-grid--columns-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* The day's timetable: the numbered list on a navy band, the time on the
+   left, the length on the right. Building rows (accent secondary) get an
+   orange dot. */
+.dac-day3 main .eh-section--dark-background:has(.component-grid--list) .eh-section__grid {
+  row-gap: 0;
+}
+
+.dac-day3 main .eh-section--dark-background:has(.component-grid--list) .eh-section__grid > .eh-group {
+  max-width: 34rem;
+}
+
+.dac-day3 main .eh-section--dark-background:has(.component-grid--list) .dac-photo {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.dac-day3 main .eh-section--dark-background .component-grid--list {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.dac-day3 main .eh-section--dark-background .component-grid--list > .info-card {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.35rem 2rem;
+  padding-block: 1.1rem;
+  border-top-color: var(--d3-rule-dark);
+}
+
+.dac-day3 main .eh-section--dark-background .component-grid--list > .info-card:last-child {
+  border-bottom-color: var(--d3-rule-dark);
+}
+
+.dac-day3 main .eh-section--dark-background .component-grid--list .info-card > * {
+  grid-row: auto;
+  grid-column: 1;
+}
+
+.dac-day3 main .eh-section--dark-background .component-grid--list .info-card__marker {
+  order: 0;
+  color: var(--color--white);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.dac-day3 main .eh-section--dark-background .component-grid--list .info-card__title {
+  color: var(--color--white);
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.dac-day3 main .eh-section--dark-background .component-grid--list .info-card--secondary .info-card__title::after {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-left: 0.6rem;
+  border-radius: 50%;
+  background-color: var(--color--secondary-50);
+  vertical-align: middle;
+  content: "";
+}
+
+.dac-day3 main .eh-section--dark-background .component-grid--list .info-card__body {
+  color: var(--d3-on-dark-body);
+  font-size: 0.95rem;
+}
+
+.dac-day3 main .eh-section--dark-background .component-grid--list .info-card__body p {
+  margin: 0;
+}
+
+.dac-day3 main .eh-section--dark-background .component-grid--list .info-card__pill {
+  color: var(--d3-on-dark-accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@container style(--md: true) {
+  .dac-day3 main .eh-section--dark-background .component-grid--list > .info-card {
+    grid-template-columns: 9.5rem minmax(0, 1fr) auto;
+    align-items: baseline;
+  }
+
+  .dac-day3 main .eh-section--dark-background .component-grid--list .info-card > * {
+    grid-column: 2;
+  }
+
+  .dac-day3 main .eh-section--dark-background .component-grid--list .info-card__marker {
+    grid-row: 1 / span 2;
+    grid-column: 1;
+  }
+
+  .dac-day3 main .eh-section--dark-background .component-grid--list .info-card__pill {
+    grid-row: 1;
+    grid-column: 3;
+    justify-self: end;
+  }
+}
+
+.dac-day3 main .eh-section--dark-background .component-grid--list + .eh-text {
+  margin-top: 1rem;
+  color: var(--d3-on-dark-body);
+  font-size: 0.85rem;
+}
+
+.dac-day3 main .eh-section--dark-background .component-grid--list + .eh-text p {
+  font-size: inherit;
+}
+
+/* Questions: the accordion on hairlines, a round toggle, no fills. */
+.dac-day3 main .eh-accordion-container {
+  max-width: 60rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.dac-day3 main .eh-accordion {
+  border-bottom: solid 1px var(--d3-hairline);
+}
+
+.dac-day3 main .eh-accordion:first-child {
+  border-top: solid 1px var(--d3-hairline);
+}
+
+.dac-day3 main .eh-accordion__trigger {
+  padding: 1.15rem 0;
+  color: var(--color--night-5);
+  background: none;
+  font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem);
+  font-weight: 600;
+}
+
+.dac-day3 main .eh-accordion__trigger:hover {
+  color: var(--color--primary-50);
+  background: none;
+}
+
+.dac-day3 main .eh-accordion__trigger:focus-visible {
+  outline-offset: 4px;
+}
+
+.dac-day3 main .eh-accordion__icon {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  color: var(--color--primary-50);
+  background-color: var(--color--primary-80);
+}
+
+.dac-day3 main .eh-accordion__icon svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.dac-day3 main .eh-accordion__content-inner {
+  padding-inline: 0;
+}
+
+.dac-day3 main .eh-accordion--open .eh-accordion__content-inner {
+  padding-block: 0 1.25rem;
+}
+
+.dac-day3 main .eh-accordion__content-inner .eh-text {
+  max-width: 70ch;
+  color: var(--d3-text);
 }
