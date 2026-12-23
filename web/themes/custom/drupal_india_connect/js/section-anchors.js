@@ -87,6 +87,11 @@
     'how to apply': 'apply',
     // FAQ band on all three pages above.
     'frequently asked questions': 'faq',
+    // /acquia-certification. Built like /sponsored-student-pass, so its
+    // "Who can apply?", "How to apply" and FAQ bands use the entries above.
+    'make your drupal experience count': 'opportunity',
+    'choose the certification that fits your experience': 'certifications',
+    'prepare for your exam': 'prepare',
     // /contribution-innovation-day (Day 3 page)
     'real problems, solved as drupal tools': 'theme',
     'get ahead on the api drupal is moving to': 'why',
