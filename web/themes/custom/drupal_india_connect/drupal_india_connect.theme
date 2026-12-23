@@ -1221,6 +1221,8 @@ function _drupal_india_connect_program_slot(\Drupal\node\NodeInterface $node): ?
       'start' => (string) ($inputs['start'] ?? ''),
       'end' => (string) ($inputs['end'] ?? ''),
       'room' => (string) ($inputs['room'] ?? ''),
+      'status' => (string) ($inputs['status'] ?? ''),
+      'status_note' => (string) ($inputs['status_note'] ?? ''),
     ]) ?: NULL;
   }
   return NULL;
