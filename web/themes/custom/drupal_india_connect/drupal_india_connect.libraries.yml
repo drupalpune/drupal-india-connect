@@ -49,6 +49,12 @@ keynote:
     theme:
       css/keynote.css: {}
 
+mascot-contest:
+  version: 1.x
+  css:
+    theme:
+      css/mascot-contest.css: {}
+
 session-ratings:
   version: 1.x
   css:

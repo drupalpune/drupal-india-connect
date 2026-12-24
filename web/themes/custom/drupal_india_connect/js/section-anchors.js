@@ -118,6 +118,11 @@
     'what it’s about': 'keynote',
     'four parts, one story': 'unfolds',
     'anyone who decides what gets built': 'who',
+    // /mascot-contest (the mascot contest page). Its hero button points at
+    // how-to-enter; its FAQ uses 'before you ask' above.
+    'any photo with the mascot in it': 'what-counts',
+    'from photo to winner in four steps': 'how-to-enter',
+    'round 2, start to finish': 'key-dates',
   };
 
   // Views block class => anchor id. Only used as a fallback: landing on the

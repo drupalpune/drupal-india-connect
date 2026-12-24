@@ -25,7 +25,7 @@ function drupal_india_connect_preprocess_html(array &$variables) {
   // Pages whose bands share one left edge like the panel pages, but keep
   // their headings' case: sections without a background lose their second
   // inset (global.css).
-  if (in_array(\Drupal::service('path_alias.manager')->getAliasByPath(\Drupal::service('path.current')->getPath()), ['/conference/after-party'], TRUE)) {
+  if (in_array(\Drupal::service('path_alias.manager')->getAliasByPath(\Drupal::service('path.current')->getPath()), ['/conference/after-party', '/mascot-contest'], TRUE)) {
     $variables['attributes']['class'][] = 'dac-aligned-bands';
   }
   // The Day 3 pages carry their approved mockups' finer styling
@@ -39,6 +39,12 @@ function drupal_india_connect_preprocess_html(array &$variables) {
   if (\Drupal::service('path_alias.manager')->getAliasByPath(\Drupal::service('path.current')->getPath()) === '/keynote') {
     $variables['attributes']['class'][] = 'dac-keynote';
     $variables['#attached']['library'][] = 'drupal_india_connect/keynote';
+  }
+  // The mascot contest page (/mascot-contest) carries its approved mockup's
+  // styling (docs/mascot-contest/index.html), scoped to that one page.
+  if (\Drupal::service('path_alias.manager')->getAliasByPath(\Drupal::service('path.current')->getPath()) === '/mascot-contest') {
+    $variables['attributes']['class'][] = 'dac-mascot';
+    $variables['#attached']['library'][] = 'drupal_india_connect/mascot-contest';
   }
   $variables['#cache']['contexts'][] = 'url.path';
 
@@ -66,6 +72,8 @@ function _drupal_india_connect_panel_page_aliases(): array {
     ...array_values(_drupal_india_connect_day3_aliases()),
     // Keynote page, built from the same components.
     '/keynote',
+    // Mascot contest page, built from the same components.
+    '/mascot-contest',
   ];
 }
 
