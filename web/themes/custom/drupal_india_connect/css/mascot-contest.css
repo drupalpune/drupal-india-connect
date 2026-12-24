@@ -1,0 +1,516 @@
+/*
+ * Mascot contest page, body class dac-mascot: /mascot-contest.
+ *
+ * Brings the built Canvas page to its approved mockup
+ * (docs/mascot-contest/index.html, css/mascot.css there). The page keeps
+ * the design system but has its own section layouts, on a photo-contest
+ * theme: photos as instant prints, dates as calendar pages. Scoped to this
+ * page so the components keep their look everywhere else.
+ *
+ * Sections are targeted by what they contain, since Canvas sections carry
+ * no ids: the hero holds the Photo, What counts the icon cards, How to
+ * enter the tinted band, Key dates the stat markers, Questions the plain
+ * cards. The page is also a dac-panel-page (sentence-case headings) and
+ * dac-aligned-bands (one left edge).
+ *
+ * Accent text keeps the theme's darker AA steps (secondary-40 on white,
+ * -30 on tints); the lighter orange (secondary-60) only on navy.
+ */
+
+.dac-mascot {
+  --mc-on-dark-body: hsl(var(--color--primary-hue) 40% 83%);
+  --mc-on-dark-accent: hsl(var(--color--primary-hue) 85% 77%);
+  --mc-rule-dark: rgb(255 255 255 / 0.14);
+  --mc-hairline: hsl(var(--color--primary-hue) 30% 92%);
+  --mc-tint: hsl(var(--color--primary-hue) 92% 96%);
+  --mc-band-pad: clamp(3.5rem, 2rem + 5vw, 5.5rem);
+  --mc-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+/* Band rhythm and colours. */
+.dac-mascot main .eh-section.eh-section--pt-64 {
+  padding-top: var(--mc-band-pad);
+}
+
+.dac-mascot main .eh-section.eh-section--pb-64 {
+  padding-bottom: var(--mc-band-pad);
+}
+
+.dac-mascot main :is(.eh-section--bg-accent, .eh-section__bg-overlay--accent) {
+  background-color: var(--mc-tint);
+}
+
+/* Eyebrows: a short rule before the label. */
+.dac-mascot main .eh-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  letter-spacing: 0.15em;
+}
+
+.dac-mascot main .eh-eyebrow::before {
+  width: 1.5rem;
+  height: 2px;
+  background-color: currentColor;
+  content: "";
+}
+
+.dac-mascot main .eh-section__footer {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+/* TBC tags: dashed, in the accent colour. */
+.dac-mascot main .tbc-tag {
+  border: 1px dashed var(--color--secondary-40);
+  color: var(--color--secondary-30);
+  background-color: var(--color--secondary-80);
+}
+
+/* ------------------------------------------------------------------ */
+/* 1. Hero: copy, Hamish as a tilted print with a round sticker, and   */
+/* a fact strip on hairlines.                                          */
+/* ------------------------------------------------------------------ */
+.dac-mascot main .eh-section:has(.dac-photo) {
+  overflow: clip;
+  padding-top: clamp(3rem, 2rem + 4vw, 5rem);
+}
+
+@container style(--lg: true) {
+  .dac-mascot main .eh-section:has(.dac-photo) .eh-section__grid--cols-67-33 {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: clamp(3rem, 6vw, 5rem);
+  }
+}
+
+.dac-mascot main .eh-section:has(.dac-photo) h1.eh-heading {
+  margin-top: 0.5rem;
+  font-size: clamp(2.6rem, 1.4rem + 4.6vw, 5rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.dac-mascot main .eh-section:has(.dac-photo) .eh-heading__highlight {
+  color: var(--color--secondary-60);
+}
+
+.dac-mascot main .eh-section:has(.dac-photo) .eh-text--size-lg {
+  max-width: 44ch;
+  color: var(--mc-on-dark-body);
+  font-size: 1.2rem;
+}
+
+.dac-mascot main .eh-section:has(.dac-photo) .eh-group > .eh-group {
+  margin-top: 1rem;
+}
+
+.dac-mascot main .eh-section:has(.dac-photo) .eh-text--size-sm {
+  color: var(--mc-on-dark-accent);
+}
+
+.dac-mascot main .eh-section:has(.dac-photo) .eh-text--size-sm a {
+  color: var(--color--white);
+}
+
+/* The print: white border, square image, a slight tilt. */
+.dac-mascot main .eh-section:has(.dac-photo) .dac-photo {
+  --dac-photo-ratio: 1;
+  width: min(100%, 26rem);
+  justify-self: center;
+  padding: 0.75rem 0.75rem 3rem;
+  border-radius: var(--radius-sm, 0.25rem);
+  background-color: var(--color--white);
+  box-shadow: var(--mc-shadow);
+  transform: rotate(3deg);
+}
+
+@container style(--lg: true) {
+  .dac-mascot main .eh-section:has(.dac-photo) .dac-photo {
+    justify-self: end;
+    margin-right: 1.5rem;
+  }
+}
+
+.dac-mascot main .eh-section:has(.dac-photo) .dac-photo__figure {
+  position: static;
+  overflow: visible;
+}
+
+/* The tag becomes a round orange sticker on the print's corner. */
+.dac-mascot main .eh-section:has(.dac-photo) .dac-photo__tag {
+  position: absolute;
+  z-index: 1;
+  top: -1.5rem;
+  bottom: auto;
+  left: -1.5rem;
+  display: grid;
+  place-content: center;
+  gap: 0.3rem;
+  width: 8rem;
+  max-width: none;
+  height: 8rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--neutral-dark);
+  background-color: var(--color--secondary-50);
+  box-shadow: var(--mc-shadow);
+  text-align: center;
+  transform: rotate(-15deg);
+}
+
+.dac-mascot main .eh-section:has(.dac-photo) .dac-photo__tag span {
+  font-size: 1.6rem;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-transform: none;
+}
+
+.dac-mascot main .eh-section:has(.dac-photo) .dac-photo__tag b {
+  color: inherit;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@container style(--md: false) {
+  .dac-mascot main .eh-section:has(.dac-photo) .dac-photo__tag {
+    position: absolute;
+    left: -0.5rem;
+    width: 6.5rem;
+    height: 6.5rem;
+  }
+
+  .dac-mascot main .eh-section:has(.dac-photo) .dac-photo__tag span {
+    font-size: 1.3rem;
+  }
+}
+
+/* Fact strip: four statements on hairlines, closing the hero. */
+.dac-mascot main .eh-section:has(.dac-photo) .component-grid {
+  gap: 0;
+  border-top: 1px solid var(--mc-rule-dark);
+}
+
+.dac-mascot main .eh-section:has(.dac-photo) .eh-fact--on-dark {
+  padding: 1.5rem 1.5rem 1.75rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--mc-rule-dark);
+  background-color: transparent;
+}
+
+@container style(--lg: true) {
+  .dac-mascot main .eh-section:has(.dac-photo) .eh-fact--on-dark {
+    padding-left: 1.5rem;
+    border-bottom: 0;
+    border-left: 1px solid var(--mc-rule-dark);
+  }
+
+  .dac-mascot main .eh-section:has(.dac-photo) .eh-fact--on-dark:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+.dac-mascot main .eh-section:has(.dac-photo) .eh-fact__title {
+  color: var(--mc-on-dark-accent);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.dac-mascot main .eh-section:has(.dac-photo) .eh-fact__text {
+  margin-top: 0.4rem;
+  color: var(--color--white);
+  font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.dac-mascot main .eh-section:has(.dac-photo) .eh-fact__note {
+  margin-top: 0.5rem;
+  color: var(--mc-on-dark-body);
+  font-size: 0.9rem;
+  letter-spacing: 0;
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------------ */
+/* 2. What counts: centred head, three cards drawn as instant prints.  */
+/* ------------------------------------------------------------------ */
+.dac-mascot main .eh-section:has(.component-grid--columns-3) .eh-section__header :is(.eh-heading, .eh-text) {
+  max-width: 60ch;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.dac-mascot main .component-grid--columns-3 {
+  max-width: 64rem;
+  margin-inline: auto;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.dac-mascot main .component-grid--columns-3 > .info-card {
+  align-items: stretch;
+  gap: 0;
+  padding: 0.75rem 0.75rem 1.25rem;
+  border: 0;
+  border-radius: var(--radius-sm, 0.25rem);
+  box-shadow: var(--mc-shadow);
+  text-align: center;
+  transform: rotate(-2.5deg);
+}
+
+.dac-mascot main .component-grid--columns-3 > .info-card:nth-child(2) {
+  transform: rotate(1.5deg);
+}
+
+.dac-mascot main .component-grid--columns-3 > .info-card:nth-child(3) {
+  transform: rotate(-1deg);
+}
+
+.dac-mascot main .component-grid--columns-3 .info-card__icon {
+  width: auto;
+  height: auto;
+  aspect-ratio: 1;
+  margin-bottom: 1rem;
+  border-radius: 0;
+  color: var(--color--primary-50);
+  background-color: var(--color--sky-94);
+}
+
+.dac-mascot main .component-grid--columns-3 .info-card--secondary .info-card__icon {
+  color: var(--color--secondary-40);
+  background-color: var(--color--secondary-80);
+}
+
+.dac-mascot main .component-grid--columns-3 .info-card__icon .ph-icon {
+  display: grid;
+  place-items: center;
+  width: 34%;
+  height: auto;
+}
+
+.dac-mascot main .component-grid--columns-3 .info-card__icon .ph-icon svg {
+  width: 100%;
+  height: auto;
+}
+
+.dac-mascot main .component-grid--columns-3 .info-card__title {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.dac-mascot main .component-grid--columns-3 .info-card__body {
+  max-width: 26ch;
+  margin: 0.25rem auto 0;
+  color: var(--color--night-40);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+@container style(--md: false) {
+  .dac-mascot main .component-grid--columns-3 {
+    max-width: 17rem;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 3. How to enter: white cards, outlined numerals, an accent foot.    */
+/* ------------------------------------------------------------------ */
+.dac-mascot main .eh-section--bg-accent .info-card {
+  border: 0;
+  border-bottom: 4px solid var(--color--primary-50);
+  border-radius: var(--radius-xl, 0.75rem);
+  box-shadow: none;
+}
+
+.dac-mascot main .eh-section--bg-accent .info-card--secondary {
+  border-bottom-color: var(--color--secondary-50);
+}
+
+.dac-mascot main .eh-section--bg-accent .info-card__marker {
+  color: transparent;
+  font-size: clamp(3rem, 2.4rem + 2vw, 4.25rem);
+  letter-spacing: -0.04em;
+  -webkit-text-stroke: 2px var(--color--primary-60);
+}
+
+.dac-mascot main .eh-section--bg-accent .info-card--secondary .info-card__marker {
+  -webkit-text-stroke-color: var(--color--secondary-50);
+}
+
+/* The date pill sits under the text, not above the title. */
+.dac-mascot main .eh-section--bg-accent .info-card__pill {
+  order: 4;
+  margin-top: 0.5rem;
+}
+
+.dac-mascot main .eh-section--bg-accent .info-card--secondary .info-card__pill {
+  color: var(--color--secondary-30);
+  background-color: var(--color--secondary-80);
+}
+
+.dac-mascot main .eh-section--bg-accent .info-card .tbc-tag {
+  order: 3;
+}
+
+.dac-mascot main .eh-section--bg-accent .info-card__body {
+  color: var(--color--night-30);
+  font-size: 0.95rem;
+}
+
+.dac-mascot main .eh-section--bg-accent .eh-section__footer > .eh-group {
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+  gap: 0.75rem 1.5rem;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.dac-mascot main .eh-section--bg-accent .eh-section__footer .eh-text--size-sm {
+  color: var(--color--night-40);
+}
+
+/* ------------------------------------------------------------------ */
+/* 4. Key dates: calendar pages on a dashed line, on navy.             */
+/* ------------------------------------------------------------------ */
+.dac-mascot main .eh-section:has(.info-card__marker--stat) .component-grid {
+  position: relative;
+  gap: 2rem 1.5rem;
+}
+
+@container style(--lg: true) {
+  .dac-mascot main .eh-section:has(.info-card__marker--stat) .component-grid::before {
+    position: absolute;
+    top: 3.1rem;
+    right: 0;
+    left: 0;
+    border-top: 2px dashed var(--mc-rule-dark);
+    content: "";
+  }
+}
+
+.dac-mascot main .eh-section:has(.info-card__marker--stat) .info-card {
+  position: relative;
+  gap: 0.35rem;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+/* The page: month strip on top, the day below. */
+.dac-mascot main .info-card__marker--stat {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: stretch;
+  width: 7rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.65rem;
+  overflow: hidden;
+  border-radius: var(--radius-lg, 0.5rem);
+  color: var(--color--night-5);
+  background-color: var(--color--white);
+  box-shadow: var(--mc-shadow);
+  font-size: clamp(1.65rem, 1.4rem + 1vw, 2.4rem);
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.dac-mascot main .info-card--secondary .info-card__marker--stat {
+  color: var(--color--night-5);
+}
+
+.dac-mascot main .info-card__marker--stat .info-card__marker-suffix {
+  margin-bottom: 0.6rem;
+  padding: 0.4rem 0;
+  color: var(--color--white);
+  background-color: var(--color--primary-50);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.dac-mascot main .info-card--secondary .info-card__marker--stat .info-card__marker-suffix {
+  color: var(--neutral-dark);
+  background-color: var(--color--secondary-50);
+}
+
+.dac-mascot main .eh-section--dark-background .info-card__title {
+  color: var(--color--white);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.dac-mascot main .eh-section--dark-background .info-card__body {
+  color: var(--mc-on-dark-body);
+  font-size: 0.95rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* 5. Questions: an open two-column grid on hairlines, a Q chip each.  */
+/* ------------------------------------------------------------------ */
+.dac-mascot main .eh-section:has(.info-card--plain) .component-grid {
+  row-gap: 0;
+  column-gap: clamp(2rem, 5vw, 4rem);
+}
+
+.dac-mascot main .info-card.info-card--plain {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  align-content: start;
+  gap: 0.4rem 0.9rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--mc-hairline);
+}
+
+.dac-mascot main .info-card--plain .info-card__marker {
+  display: grid;
+  grid-row: span 2;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-md, 0.375rem);
+  color: var(--color--secondary-30);
+  background-color: var(--color--secondary-80);
+  font-size: 0.95rem;
+}
+
+.dac-mascot main .info-card--plain .info-card__title {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.dac-mascot main .info-card--plain .info-card__body {
+  grid-column: 2;
+}
+
+.dac-mascot main .info-card--plain .info-card__body a {
+  color: var(--color--primary-50);
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------------ */
+/* 6. Closing: the open closing band on pale orange.                   */
+/* ------------------------------------------------------------------ */
+.dac-mascot .dac-closing-cta--open {
+  background-color: var(--color--secondary-80);
+}
+
+.dac-mascot .dac-closing-cta--open :is(.dac-closing-cta__eyebrow, .dac-closing-cta__highlight, .dac-closing-cta__date-day) {
+  color: var(--color--secondary-30);
+}
+
+.dac-mascot .dac-closing-cta--open .dac-closing-cta__perks .ph-icon {
+  color: var(--color--secondary-40);
+}
+
+.dac-mascot .dac-closing-cta--open :is(.dac-closing-cta__note, .dac-closing-cta__date) {
+  border-color: var(--color--secondary-60);
+}
+
+.dac-mascot .dac-closing-cta--open :is(.dac-closing-cta__text, .dac-closing-cta__date-text small, .dac-closing-cta__note) {
+  color: var(--color--night-30);
+}
