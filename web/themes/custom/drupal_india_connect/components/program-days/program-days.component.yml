@@ -1,6 +1,6 @@
 '$schema': 'https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json'
 name: 'Program days'
-description: 'The program split into three day tabs. Each tab has a label and date; each day has a heading, an optional line of detail beside it, and a slot for its timeline (or a "to be announced" callout). Without JavaScript the three days show one after another.'
+description: 'The program split into three day tabs. Each tab has a label and date; each day has a heading, an optional line of detail beside it, and a slot for its timeline (or a "to be announced" callout). On the event days it shows what is on now and next, and visitors can save sessions to a personal list. Without JavaScript the three days show one after another.'
 group: 'Drupal Connect'
 status: stable
 props:
@@ -109,6 +109,11 @@ slots:
 libraryOverrides:
   js:
     program-days.js: {}
+    program-live.js: {}
+  css:
+    component:
+      program-days.css: {}
+      program-live.css: {}
   dependencies:
     - core/drupal
     - core/once

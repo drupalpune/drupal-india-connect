@@ -1,7 +1,7 @@
 # DrupalAsia Connect
 
 Website for **DrupalAsia Connect 2027** — the first pan-Asia Drupal event, at
-IIT Bombay, Powai, Mumbai, 21–23 January 2027.
+IIT Bombay, Powai, Mumbai, 28–30 January 2027.
 
 Production: <https://drupalasia.org>
 

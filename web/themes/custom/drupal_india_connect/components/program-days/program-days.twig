@@ -10,6 +10,29 @@
 ] %}
 
 <div class="program-days" data-program-days data-default-day="day-{{ default_day|default('1') }}">
+  {# Filled in and revealed by program-live.js. #}
+  <div class="program-live" data-program-live hidden>
+    <div class="program-live__panel" data-program-live-panel hidden></div>
+    <div class="program-live__bar">
+      <button class="program-live__button" type="button" data-program-live-mine aria-pressed="false">
+        {% include 'drupal_india_connect:icon' ignore missing with { icon: 'bookmark-simple', icon_size: 'extra-small' } only %}
+        {{ 'My sessions'|t }} <span data-program-live-count>0</span>
+      </button>
+      <button class="program-live__button" type="button" data-program-live-jump hidden>
+        {% include 'drupal_india_connect:icon' ignore missing with { icon: 'clock', icon_size: 'extra-small' } only %}
+        {{ 'Jump to now'|t }}
+      </button>
+      <p class="program-live__updated" data-program-live-updated></p>
+    </div>
+    <p class="program-live__message" role="status" data-program-live-message></p>
+    <template data-program-live-save>
+      <button class="program-live__save" type="button">
+        {% include 'drupal_india_connect:icon' ignore missing with { icon: 'bookmark-simple', icon_size: 'extra-small' } only %}
+        <span data-program-live-save-label></span><span class="visually-hidden" data-program-live-save-hint></span>
+      </button>
+    </template>
+  </div>
+
   <div class="program-days__tabs" role="tablist" aria-label="{{ 'Program days'|t }}" hidden>
     {% for day in days %}
       <button class="program-days__tab" type="button" role="tab" id="day-{{ day.n }}-tab" aria-controls="day-{{ day.n }}" aria-selected="false" tabindex="-1">
