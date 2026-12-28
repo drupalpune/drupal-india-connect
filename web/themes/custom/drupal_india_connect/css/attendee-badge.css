@@ -1,0 +1,86 @@
+/**
+ * "I'm attending" badge section on a user's own profile page
+ * (templates/includes/attendee-badge.html.twig). The badge itself is drawn
+ * on the canvas by js/attendee-badge.js. Heading type comes from
+ * speaker-detail.css, which the page already loads.
+ */
+.dac-badge {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp2);
+  margin-top: var(--sp3);
+  padding: var(--sp1-5);
+  border-top: solid 3px var(--color--primary-50);
+  border-radius: 0.75rem;
+  background-color: var(--color--sky-97);
+
+  @container style(--md: true) {
+    grid-template-columns: 20rem minmax(0, 1fr);
+    align-items: center;
+    padding: var(--sp2);
+  }
+
+  &[hidden],
+  & [hidden] {
+    display: none;
+  }
+
+  & p {
+    margin-block: 0 var(--sp1);
+  }
+
+  & a:not(.eh-button) {
+    color: var(--color--primary-50);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+.dac-badge__preview {
+  display: block;
+  width: 100%;
+  max-width: 20rem;
+  height: auto;
+  margin-inline: auto;
+  border: solid 1px var(--color--sky-90);
+  border-radius: 0.75rem;
+  background-color: var(--color--white);
+}
+
+.dac-badge__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp0-75);
+  margin-bottom: var(--sp1-5);
+}
+
+.dac-badge__label {
+  display: block;
+  margin-bottom: var(--sp0-5);
+  font-weight: 600;
+}
+
+.dac-badge__caption {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  margin-bottom: var(--sp0-75);
+  padding: var(--sp0-75);
+  border: solid 1px var(--color--night-50);
+  border-radius: 0.5rem;
+  background-color: var(--color--white);
+  color: var(--color--night-5);
+  font: inherit;
+  line-height: 1.5;
+  resize: vertical;
+
+  &:focus-visible {
+    outline: solid 2px var(--focus-ring-color);
+    outline-offset: 2px;
+  }
+}
+
+.dac-badge .dac-badge__status {
+  min-height: 1.5em;
+  margin-block: var(--sp0-5) 0;
+}

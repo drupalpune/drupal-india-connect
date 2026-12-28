@@ -72,3 +72,14 @@ session-card:
   css:
     theme:
       css/session-card.css: {}
+
+attendee-badge:
+  version: 1.x
+  css:
+    theme:
+      css/attendee-badge.css: {}
+  js:
+    js/attendee-badge.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
