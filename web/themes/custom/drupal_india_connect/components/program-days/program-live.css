@@ -168,6 +168,27 @@
   font-weight: 600;
 }
 
+/* ---------- Offer to add the site to the home screen ---------- */
+
+.program-install {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp0-5);
+  margin-top: var(--sp1);
+  padding: var(--sp1);
+  border-radius: 0.75rem;
+  background-color: var(--color--sky-97);
+}
+
+.program-install__text {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--color--night-20);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
 /* ---------- In the program ---------- */
 
 /* Track | length, save: the length moves over to sit beside the button. */

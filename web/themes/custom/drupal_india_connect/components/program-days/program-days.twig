@@ -24,6 +24,16 @@
       </button>
       <p class="program-live__updated" data-program-live-updated></p>
     </div>
+    {# Revealed by program-install.js on phones that can install the site. #}
+    <div class="program-install" data-program-install hidden>
+      <p class="program-install__text">
+        <strong>{{ 'Keep the program on your phone.'|t }}</strong>
+        {{ 'Add it to your home screen and read it without a connection.'|t }}
+        <span data-program-install-steps hidden>{{ 'Tap Share, then “Add to Home Screen”. Do this before you save sessions: the app keeps its own list.'|t }}</span>
+      </p>
+      <button class="program-live__button" type="button" data-program-install-add hidden>{{ 'Add to home screen'|t }}</button>
+      <button class="program-live__button" type="button" data-program-install-dismiss>{{ 'Not now'|t }}</button>
+    </div>
     <p class="program-live__message" role="status" data-program-live-message></p>
     <template data-program-live-save>
       <button class="program-live__save" type="button">

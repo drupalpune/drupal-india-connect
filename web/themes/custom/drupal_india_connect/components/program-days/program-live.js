@@ -393,6 +393,8 @@
               message.textContent = Drupal.t('The program changed at @time.', { '@time': clock(Date.now()) });
             }
             lastSuccess = Date.now();
+            // Opened from the copy sw.js keeps, and now up to date.
+            document.querySelector('.dac-offline')?.remove();
             updated.textContent = Drupal.t('Checked at @time', { '@time': clock(lastSuccess) });
           } finally {
             refreshing = false;
