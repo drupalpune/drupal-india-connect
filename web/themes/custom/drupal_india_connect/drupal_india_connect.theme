@@ -1339,6 +1339,7 @@ function _drupal_india_connect_featured_speaker(array &$variables): void {
  * - speaker_slack: the Drupal Slack username, shown as text (Slack has no
  *   public profile URL by username).
  * - speaker_bio / speaker_sessions: as on the Featured Speaker page.
+ * - badge: the social media badge, on the account owner's own page only.
  */
 function drupal_india_connect_preprocess_user(array &$variables): void {
   if (($variables['elements']['#view_mode'] ?? '') !== 'full') {
@@ -1393,6 +1394,102 @@ function drupal_india_connect_preprocess_user(array &$variables): void {
   if ($view && $view->access('embed_speaker_page')) {
     $variables['speaker_sessions'] = $view->buildRenderable('embed_speaker_page', [$account->id()]);
   }
+
+  // Only the account's owner gets the badge, so the page varies per user.
+  $variables['#cache']['contexts'][] = 'user';
+  if ((int) $account->id() === (int) \Drupal::currentUser()->id()) {
+    $variables['badge'] = _drupal_india_connect_attendee_badge($account, $speaker !== NULL, $variables);
+  }
+}
+
+/**
+ * Data for the attendee's social media badge (attendee-badge.html.twig).
+ *
+ * Every account gets "I'm Attending". "I'm Speaking" does not follow the
+ * speaker role: ECA's process_register_speaker gives that role to every new
+ * account so it can propose sessions. It follows an accepted or confirmed
+ * session (those states are published) or a published Featured Speaker
+ * node. "I'm Volunteering" follows the volunteer role, which organisers
+ * assign.
+ */
+function _drupal_india_connect_attendee_badge(\Drupal\user\UserInterface $account, bool $is_featured, array &$variables): ?array {
+  $term = _drupal_india_connect_current_event_term();
+  $start = $term?->get('field_dates')->value;
+  if (!$start) {
+    return NULL;
+  }
+  $variables['#cache']['tags'] = array_merge($variables['#cache']['tags'], $term->getCacheTags(), ['node_list:session']);
+
+  $is_speaking = $is_featured || (bool) \Drupal::entityQuery('node')
+    ->accessCheck(TRUE)
+    ->condition('type', 'session')
+    ->condition('status', 1)
+    ->condition('field_speakers', $account->id())
+    ->range(0, 1)
+    ->execute();
+  $is_volunteering = $account->hasRole('volunteer');
+
+  $labels = [['lead' => t('I’m'), 'main' => t('Attending')]];
+  if ($is_speaking) {
+    $labels[] = ['lead' => t('I’m'), 'main' => t('Speaking')];
+  }
+  if ($is_volunteering) {
+    $labels[] = ['lead' => t('I’m'), 'main' => t('Volunteering')];
+  }
+
+  // "28–30 January 2027": the first date drops what both dates share.
+  $start = strtotime($start);
+  $end = strtotime($term->get('field_dates')->end_value ?: $term->get('field_dates')->value);
+  $dates = date('j F Y', $end);
+  if (date('Y-m-d', $start) !== date('Y-m-d', $end)) {
+    $dates = date('Y-m', $start) === date('Y-m', $end)
+      ? date('j', $start) . '–' . $dates
+      : date('j F', $start) . ' – ' . $dates;
+  }
+  // The term's short location is the campus only.
+  $venue = $term->get('field_location_short')->value . ', Mumbai';
+
+  $photo = NULL;
+  if ($file = $account->get('user_picture')->entity) {
+    $style = \Drupal\image\Entity\ImageStyle::load('1_1_960x960_focal_point_webp');
+    $url = $style ? $style->buildUrl($file->getFileUri()) : $file->createFileUrl(FALSE);
+    // Root-relative, so the canvas never treats it as another origin.
+    $photo = \Drupal::service('file_url_generator')->transformRelative($url);
+  }
+
+  $args = [
+    '@dates' => $dates,
+    '@venue' => $venue,
+    '@url' => \Drupal\Core\Url::fromRoute('<front>', [], ['absolute' => TRUE])->toString(TRUE)->getGeneratedUrl(),
+  ];
+  $caption = match (TRUE) {
+    $is_speaking && $is_volunteering => t("I'm attending DrupalAsia Connect India 2027 as a speaker and volunteer! @dates, @venue. Join me: @url", $args),
+    $is_speaking => t("I'm attending DrupalAsia Connect India 2027 as a speaker! @dates, @venue. Join me: @url", $args),
+    $is_volunteering => t("I'm attending DrupalAsia Connect India 2027 as a volunteer! @dates, @venue. Join me: @url", $args),
+    default => t("I'm attending DrupalAsia Connect India 2027! @dates, @venue. Join me: @url", $args),
+  };
+
+  $theme_path = base_path() . \Drupal::service('extension.list.theme')->getPath('drupal_india_connect');
+  return [
+    'data' => [
+      'labels' => $labels,
+      'photo' => $photo,
+      'dates' => $dates,
+      'venue' => $venue,
+      'filename' => 'drupalasia-connect-india-2027-badge.png',
+      'assets' => [
+        'logo' => $theme_path . '/logo.svg',
+        'drop' => $theme_path . '/icons/brand/drupal-drop.svg',
+        'avatar' => $theme_path . '/icons/phosphor/regular/user.svg',
+        'ticket' => $theme_path . '/icons/phosphor/regular/ticket.svg',
+      ],
+    ],
+    'alt' => t('Your badge: @labels. DrupalAsia Connect India 2027, @dates, @venue.', $args + [
+      '@labels' => implode(', ', array_map(fn(array $label) => $label['lead'] . ' ' . $label['main'], $labels)),
+    ]),
+    'caption' => $caption,
+    'edit_url' => $photo ? NULL : $account->toUrl('edit-form')->toString(),
+  ];
 }
 
 /**

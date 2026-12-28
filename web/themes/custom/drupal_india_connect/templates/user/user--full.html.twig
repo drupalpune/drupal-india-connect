@@ -8,7 +8,8 @@
  * (node--featured-speaker--full.html.twig): photo beside the name (h1),
  * designation and profile links; then the bio and the person's sessions
  * as cards. profile, speaker_links, speaker_slack, speaker_bio and
- * speaker_sessions come from drupal_india_connect_preprocess_user().
+ * speaker_sessions come from drupal_india_connect_preprocess_user(), and so
+ * does badge, set only when people look at their own profile.
  */
 #}
 {{ attach_library('drupal_india_connect/speaker-detail') }}
@@ -39,6 +40,10 @@
       {% endif %}
     </div>
   </header>
+
+  {% if badge %}
+    {% include '@drupal_india_connect/includes/attendee-badge.html.twig' with { badge: badge } only %}
+  {% endif %}
 
   {% set bio = speaker_bio|render %}
   {% if bio|striptags|trim is not empty %}

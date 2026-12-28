@@ -1,0 +1,45 @@
+{#
+/**
+ * @file
+ * "I'm attending" badge on the account owner's own profile page.
+ *
+ * js/attendee-badge.js draws the badge on the canvas from the data-badge
+ * JSON, so the preview is the exact image that is downloaded. The section
+ * stays hidden without JavaScript, which it can't work without.
+ *
+ * Available variables, from _drupal_india_connect_attendee_badge():
+ * - badge.data: what the script draws (labels, photo, dates, assets).
+ * - badge.alt: text alternative for the preview.
+ * - badge.caption: ready-made post text with the event URL.
+ * - badge.edit_url: profile edit form, only when there is no picture.
+ */
+#}
+{{ attach_library('drupal_india_connect/attendee-badge') }}
+<section class="dac-badge" aria-labelledby="dac-badge-heading" data-badge="{{ badge.data|json_encode }}" hidden>
+  <canvas class="dac-badge__preview" width="1080" height="1350" role="img" aria-label="{{ badge.alt }}"></canvas>
+
+  <div class="dac-badge__body">
+    <h2 id="dac-badge-heading" class="speaker-detail__sessions-heading">{{ "Share that you're part of DrupalAsia Connect India 2027!"|t }}</h2>
+    <p>{{ 'Download your badge and post it on LinkedIn, Instagram, X, Facebook or WhatsApp. Only you can see this section.'|t }}</p>
+
+    {% if badge.edit_url %}
+      <p>{{ 'Your badge has no photo yet.'|t }} <a href="{{ badge.edit_url }}">{{ 'Add a profile picture'|t }}</a></p>
+    {% endif %}
+
+    <div class="dac-badge__actions">
+      <span data-badge-download>
+        {% include 'event_horizon:button' with { label: 'Download Badge'|t, variant: 'primary', size: 'medium', icon: 'download', icon_first: true } only %}
+      </span>
+      <span data-badge-share hidden>
+        {% include 'event_horizon:button' with { label: 'Share'|t, variant: 'secondary', size: 'medium' } only %}
+      </span>
+    </div>
+
+    <label class="dac-badge__label" for="dac-badge-caption">{{ 'Text to post with it'|t }}</label>
+    <textarea id="dac-badge-caption" class="dac-badge__caption" rows="4" readonly>{{ badge.caption }}</textarea>
+    <span data-badge-copy>
+      {% include 'event_horizon:button' with { label: 'Copy text and link'|t, variant: 'secondary', size: 'small' } only %}
+    </span>
+    <p class="dac-badge__status" role="status"></p>
+  </div>
+</section>
